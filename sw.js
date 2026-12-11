@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vua-os-pwa-v2';
+const CACHE_NAME = 'vua-os-pwa-v5';
 const APP_SHELL = [
   './',
   './index.html',
