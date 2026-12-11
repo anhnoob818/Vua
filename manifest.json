@@ -1,24 +1,26 @@
 {
-  "name": "Liên Quân Mobile",
-  "short_name": "Liên Quân",
+  "name": "Vua",
+  "short_name": "Vua",
+  "description": "Hệ điều hành rèn tư duy chiến lược, đọc tâm lý, quan sát tinh tế, giao tiếp EQ cao và tầm nhìn xa 6 tháng.",
+  "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#09090B",
-  "theme_color": "#09090B",
+  "orientation": "portrait",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
+      "src": "icon.png",
+      "sizes": "256x256",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
+      "src": "icon.png",
+      "sizes": "256x256",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
