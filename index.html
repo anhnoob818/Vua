@@ -168,98 +168,91 @@
     #mainScrollArea {
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding-bottom: calc(104px + env(safe-area-inset-bottom));
-      scroll-padding-bottom: 112px;
+      touch-action: pan-y;
+      transform: translateZ(0);
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      scroll-padding-bottom: 116px;
     }
-    /* iOS 26 Liquid Glass Refraction & Ambient Orbs */
+    /* iOS 26 High-Tier Liquid Glass: Pre-feathered 120Hz Ambient Light Pools (Zero Blur Repaint Thrash) */
     .liquid-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(68px);
       pointer-events: none;
       transform: translateZ(0);
-      will-change: transform;
-      animation: orbFloat 16s ease-in-out infinite alternate;
     }
     .liquid-orb-gold {
-      width: 260px;
-      height: 260px;
-      top: -65px;
-      right: -60px;
-      background: radial-gradient(circle, rgba(226, 184, 87, 0.28) 0%, rgba(226, 184, 87, 0) 72%);
+      width: 380px;
+      height: 380px;
+      top: -120px;
+      right: -110px;
+      background: radial-gradient(circle, rgba(226, 184, 87, 0.26) 0%, rgba(226, 184, 87, 0.09) 38%, rgba(226, 184, 87, 0) 70%);
     }
     .liquid-orb-violet {
-      width: 280px;
-      height: 280px;
-      top: 34%;
-      left: -100px;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, rgba(124, 58, 237, 0) 72%);
-      animation-delay: -5s;
+      width: 420px;
+      height: 420px;
+      top: 28%;
+      left: -170px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(124, 58, 237, 0.07) 40%, rgba(124, 58, 237, 0) 70%);
     }
     .liquid-orb-cyan {
-      width: 260px;
-      height: 260px;
-      bottom: -40px;
-      right: -75px;
-      background: radial-gradient(circle, rgba(14, 165, 233, 0.17) 0%, rgba(14, 165, 233, 0) 72%);
-      animation-delay: -10s;
-    }
-    @keyframes orbFloat {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(14px, -18px, 0) scale(1.07); }
-      100% { transform: translate3d(-12px, 14px, 0) scale(0.96); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .liquid-orb { animation: none !important; }
+      width: 380px;
+      height: 380px;
+      bottom: -90px;
+      right: -130px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(14, 165, 233, 0.06) 40%, rgba(14, 165, 233, 0) 70%);
     }
     .ios-glass, .liquid-header {
-      background: linear-gradient(180deg, rgba(26, 26, 36, 0.78) 0%, rgba(12, 12, 18, 0.64) 100%);
-      backdrop-filter: blur(32px) saturate(195%);
-      -webkit-backdrop-filter: blur(32px) saturate(195%);
+      background: linear-gradient(180deg, rgba(28, 28, 39, 0.74) 0%, rgba(14, 14, 21, 0.64) 100%);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
     }
     .liquid-header {
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 -1px 0 rgba(226, 184, 87, 0.12), 0 12px 30px -12px rgba(0, 0, 0, 0.66);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(226, 184, 87, 0.12), 0 10px 28px -12px rgba(0, 0, 0, 0.62);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    #domainQuickBar {
-      max-height: 52px;
-      opacity: 1;
-      transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, margin-top 0.24s ease;
-    }
-    #appTopHeader.header-condensed #domainQuickBar {
-      max-height: 0;
-      opacity: 0;
-      margin-top: 0 !important;
-      overflow: hidden;
-      pointer-events: none;
+    #appTopHeader.header-scrolled {
+      border-bottom-color: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(226, 184, 87, 0.20), 0 16px 36px -10px rgba(0, 0, 0, 0.78);
     }
     .liquid-dock {
-      background: linear-gradient(165deg, rgba(40, 40, 52, 0.70) 0%, rgba(14, 14, 21, 0.82) 100%);
-      backdrop-filter: blur(36px) saturate(205%);
-      -webkit-backdrop-filter: blur(36px) saturate(205%);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      border-radius: 28px;
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 0 rgba(226, 184, 87, 0.14), 0 18px 44px -8px rgba(0, 0, 0, 0.84);
+      background: linear-gradient(165deg, rgba(44, 44, 58, 0.66) 0%, rgba(15, 15, 23, 0.78) 100%);
+      backdrop-filter: blur(32px) saturate(220%);
+      -webkit-backdrop-filter: blur(32px) saturate(220%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 30px;
+      box-shadow:
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.40),
+        inset 1px 0 0 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 0 rgba(226, 184, 87, 0.18),
+        0 20px 46px -8px rgba(0, 0, 0, 0.86);
+      transform: translateZ(0);
     }
     .nav-btn {
       position: relative;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, color 0.18s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.18s ease, box-shadow 0.2s ease;
     }
     .nav-btn.is-active {
-      background: linear-gradient(180deg, rgba(244, 213, 131, 0.24) 0%, rgba(226, 184, 87, 0.10) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 0 12px rgba(226, 184, 87, 0.16), 0 4px 12px -2px rgba(226, 184, 87, 0.20);
-      color: #f4d583;
+      background: linear-gradient(180deg, rgba(244, 213, 131, 0.30) 0%, rgba(226, 184, 87, 0.12) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.46),
+        inset 0 0 14px rgba(226, 184, 87, 0.20),
+        0 6px 16px -3px rgba(226, 184, 87, 0.26);
+      color: #f7de95;
     }
-    /* Glass Surfaces across all 7 tabs, 80 Lab & cards (excluding .fc-face for clean WebKit 3D flip) */
-    #mainScrollArea :is(.bg-ink-900, .bg-ink-900\/90, .bg-ink-900\/95):not(.fc-face),
+    /* High-Tier 120Hz Optical Liquid Glass Cards (Zero Scroll-Jank GPU Specular Refraction) */
+    #mainScrollArea :is(.bg-ink-900, .bg-ink-900\/80, .bg-ink-900\/90, .bg-ink-900\/95):not(.fc-face),
     .liquid-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(22, 22, 31, 0.64) 42%, rgba(12, 12, 18, 0.76) 100%) !important;
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 0 rgba(226, 184, 87, 0.08), 0 14px 34px -12px rgba(0, 0, 0, 0.64);
+      background: linear-gradient(148deg, rgba(255, 255, 255, 0.105) 0%, rgba(30, 30, 42, 0.72) 28%, rgba(14, 14, 21, 0.84) 100%) !important;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 1px 0 0 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 0 rgba(226, 184, 87, 0.10),
+        0 14px 32px -12px rgba(0, 0, 0, 0.68);
+      contain: layout style paint;
     }
-    #mainScrollArea :is(.bg-ink-900, .bg-ink-900\/90, .bg-ink-900\/95, .bg-ink-950).border-ink-800 {
-      border-color: rgba(255, 255, 255, 0.145) !important;
+    #mainScrollArea :is(.bg-ink-900, .bg-ink-900\/80, .bg-ink-900\/90, .bg-ink-900\/95, .bg-ink-950).border-ink-800 {
+      border-color: rgba(255, 255, 255, 0.16) !important;
     }
     :is(#mainScrollArea, .liquid-sheet) .bg-ink-950 {
       background: linear-gradient(180deg, rgba(8, 8, 13, 0.56) 0%, rgba(15, 15, 22, 0.68) 100%) !important;
@@ -741,6 +734,73 @@
       border-color: rgba(148, 163, 184, 0.20) !important;
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45) !important;
     }
+  
+    /* ── VUA AI OMNIBUS HUB & 1-TAP ACTION CHIPS ── */
+    .ai-omnibus-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.065), rgba(255,255,255,0.02));
+      border: 1px solid rgba(226, 184, 87, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 24px rgba(0,0,0,0.22);
+      contain: layout style paint;
+    }
+    .ai-cmd-chip {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e4e4e7;
+      transition: transform 0.16s cubic-bezier(.22,1,.36,1), background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .ai-cmd-chip:hover {
+      background: rgba(226, 184, 87, 0.14);
+      border-color: rgba(226, 184, 87, 0.42);
+      color: #fde68a;
+    }
+    .ai-cmd-chip:active {
+      transform: scale(0.95);
+    }
+    .ai-action-chip {
+      background: linear-gradient(135deg, rgba(226,184,87,0.15), rgba(255,255,255,0.05));
+      border: 1px solid rgba(226,184,87,0.34);
+      color: #fde68a;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .ai-action-chip:hover {
+      background: rgba(226,184,87,0.24);
+    }
+    .ai-action-chip:active {
+      transform: scale(0.95);
+    }
+    .ai-action-chip-save {
+      background: rgba(16,185,129,0.12);
+      border: 1px solid rgba(16,185,129,0.32);
+      color: #6ee7b7;
+    }
+    .ai-action-chip-save:hover {
+      background: rgba(16,185,129,0.22);
+    }
+    body.theme-basic_eye_paper .ai-omnibus-card {
+      background: linear-gradient(145deg, rgba(255,252,244,0.96), rgba(247,241,227,0.94)) !important;
+      border-color: rgba(138, 106, 46, 0.28) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 14px rgba(40,30,15,0.07) !important;
+    }
+    body.theme-basic_eye_paper .ai-cmd-chip {
+      background: rgba(138, 106, 46, 0.08) !important;
+      border-color: rgba(138, 106, 46, 0.24) !important;
+      color: #2b2419 !important;
+    }
+    body.theme-basic_eye_paper .ai-cmd-chip:hover {
+      background: rgba(138, 106, 46, 0.16) !important;
+      color: #1c160e !important;
+    }
+    body.theme-basic_eye_paper .ai-action-chip {
+      background: rgba(168, 118, 28, 0.12) !important;
+      border-color: rgba(168, 118, 28, 0.34) !important;
+      color: #6d4708 !important;
+    }
+    body.theme-basic_eye_paper .ai-action-chip-save {
+      background: rgba(16, 125, 86, 0.1) !important;
+      border-color: rgba(16, 125, 86, 0.3) !important;
+      color: #0e5f41 !important;
+    }
+
   </style>
 </head>
 <body class="bg-ink-950 text-ink-100 min-h-screen overflow-x-hidden iphone-frame-mode">
@@ -784,25 +844,25 @@
         </button>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button id="openVault30TopBtn" type="button" class="px-2.5 h-[32px] rounded-full bg-violet-500/20 backdrop-blur-md active:scale-95 border border-violet-400/35 text-violet-200 text-[11px] font-semibold flex items-center gap-1 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.24)] whitespace-nowrap">
+          <button id="openVault30TopBtn" type="button" class="px-2.5 h-[32px] rounded-full bg-violet-500/22 active:scale-95 border border-violet-300/35 text-violet-100 text-[11px] font-semibold flex items-center gap-1 transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.34)] whitespace-nowrap">
             <i data-lucide="cpu" class="w-3.5 h-3.5 shrink-0"></i>
             <span>100 Lab</span>
           </button>
-          <button id="mobileResetBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-amber-500/20 backdrop-blur-md active:scale-95 border border-amber-400/35 text-amber-200 text-[11px] font-semibold flex items-center justify-center gap-1 transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]" title="Tĩnh tâm 60s" aria-label="Tĩnh tâm">
+          <button id="mobileResetBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-amber-500/22 active:scale-95 border border-amber-300/35 text-amber-100 text-[11px] font-semibold flex items-center justify-center gap-1 transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.34)]" title="Tĩnh tâm 60s" aria-label="Tĩnh tâm">
             <i data-lucide="wind" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="hidden">Tĩnh tâm</span>
           </button>
-          <button id="quickEyeComfortBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-white/10 backdrop-blur-md active:scale-95 border border-white/15 text-ink-100 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]" title="Bật/Tắt nhanh Chế độ Cơ bản Dịu mắt" aria-label="Chế độ dịu mắt">
+          <button id="quickEyeComfortBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-white/12 active:scale-95 border border-white/20 text-ink-100 flex items-center justify-center transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.34)]" title="Bật/Tắt nhanh Chế độ Cơ bản Dịu mắt" aria-label="Chế độ dịu mắt">
             <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-300"></i>
           </button>
-          <button id="openGlobalSearchBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-white/10 backdrop-blur-md active:scale-95 border border-white/15 text-ink-100 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]" title="Tìm kiếm toàn app (Ctrl/Cmd + K)" aria-label="Tìm kiếm toàn app">
+          <button id="openGlobalSearchBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-white/12 active:scale-95 border border-white/20 text-ink-100 flex items-center justify-center transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.34)]" title="Tìm kiếm toàn app (Ctrl/Cmd + K)" aria-label="Tìm kiếm toàn app">
             <i data-lucide="search" class="w-3.5 h-3.5 text-gold-400"></i>
           </button>
-          <button id="openApiModalBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-white/10 backdrop-blur-md active:scale-95 border border-white/15 text-ink-100 flex items-center justify-center relative shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]" aria-label="Cấu hình API">
+          <button id="openApiModalBtn" type="button" class="w-[32px] h-[32px] rounded-full bg-white/12 active:scale-95 border border-white/20 text-ink-100 flex items-center justify-center relative transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.34)]" aria-label="Cấu hình API">
             <i data-lucide="key-round" class="w-3.5 h-3.5 text-gold-400"></i>
             <span id="sidebarApiStatusDot" class="w-2 h-2 rounded-full bg-amber-400 absolute top-0.5 right-0.5 border border-ink-950"></span>
           </button>
-          <button id="toggleFrameModeBtn" type="button" class="hidden md:flex w-[32px] h-[32px] rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-ink-200 items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]" title="Chuyển chế độ iPhone 15 Pro Max / Toàn màn hình" aria-label="Đổi kích thước hiển thị">
+          <button id="toggleFrameModeBtn" type="button" class="hidden md:flex w-[32px] h-[32px] rounded-full bg-white/12 hover:bg-white/18 border border-white/20 text-ink-200 items-center justify-center transition-transform shadow-[inset_0_1px_0_rgba(255,255,255,0.30)]" title="Chuyển chế độ iPhone 15 Pro Max / Toàn màn hình" aria-label="Đổi kích thước hiển thị">
             <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -1406,8 +1466,34 @@
         <div id="personaGrid" class="flex gap-2 overflow-x-auto no-scrollbar ios-chip-rail pb-1"></div>
       </div>
 
+      <!-- AI Omnibus Hub: Đồng bộ 100% tính năng Vua vào AI -->
+      <div id="aiOmnibusHub" class="ai-omnibus-card rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="text-[11px] font-semibold text-gold-300 truncate">Trung tâm Điều phối AI · Đồng bộ 100% Vua</span>
+          </div>
+          <span id="aiSyncTelemetry" class="text-[10px] font-mono text-ink-400 truncate">Đang đồng bộ toàn bộ hồ sơ...</span>
+        </div>
+        <div id="aiOmnibusRail" class="flex gap-1.5 overflow-x-auto no-scrollbar ios-chip-rail pb-0.5">
+          <button type="button" data-ai-cmd="scan_all" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">📊 Quét toàn bộ tiến độ</button>
+          <button type="button" data-ai-cmd="today_plan" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🎯 Hôm nay làm gì?</button>
+          <button type="button" data-ai-cmd="recommend_lab" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🧪 Chọn Lab (100 Lab)</button>
+          <button type="button" data-ai-cmd="open_sixlens" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🔄 Soi 6 Lăng kính</button>
+          <button type="button" data-ai-cmd="open_boss" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">⚔️ Đấu Boss 3 Vòng</button>
+          <button type="button" data-ai-cmd="open_flashcards" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🃏 Flashcard Đọc vị</button>
+          <button type="button" data-ai-cmd="open_scenarios" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🎭 Luyện Tình huống</button>
+          <button type="button" data-ai-cmd="open_roadmap" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🗺️ Lộ trình 6 Chặng</button>
+          <button type="button" data-ai-cmd="open_sos" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🚨 Mật chỉ 30s</button>
+          <button type="button" data-ai-cmd="open_breath" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🧘 Tĩnh tâm 60s</button>
+          <button type="button" data-ai-cmd="prefill_habit" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">✅ + Thói quen qua AI</button>
+          <button type="button" data-ai-cmd="prefill_decision" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">📝 + Quyết định qua AI</button>
+          <button type="button" data-ai-cmd="prefill_obs" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">👁️ + Quan sát EQ qua AI</button>
+        </div>
+      </div>
+
       <!-- Chat Window -->
-      <div class="bg-ink-900 border border-ink-800 rounded-3xl flex flex-col h-[calc(100dvh-295px)] min-h-[380px] max-h-[620px] overflow-hidden">
+      <div class="bg-ink-900 border border-ink-800 rounded-3xl flex flex-col h-[calc(100dvh-348px)] min-h-[340px] max-h-[580px] overflow-hidden">
         <!-- Active Persona Header -->
         <div id="activePersonaBar" class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-white/[0.03]"></div>
 
@@ -1419,7 +1505,7 @@
 
         <!-- Input -->
         <form id="chatForm" class="p-3 border-t border-white/10 flex gap-2 items-end bg-black/25">
-          <textarea id="chatInput" rows="1" placeholder="Chia sẻ điều bạn đang nghĩ, một tình huống khó xử, hoặc cảm xúc hiện tại..." class="flex-1 bg-ink-950 border border-ink-800 focus:border-gold-400 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder-ink-500 focus:outline-none resize-none max-h-[116px] leading-snug"></textarea>
+          <textarea id="chatInput" rows="1" placeholder="Hỏi AI hoặc gõ lệnh: thêm thói quen..., ghi quyết định..., ghi quan sát..., mở lab..." class="flex-1 bg-ink-950 border border-ink-800 focus:border-gold-400 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder-ink-500 focus:outline-none resize-none max-h-[116px] leading-snug"></textarea>
           <button id="chatSendBtn" type="submit" class="min-h-[44px] px-4 py-2.5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-ink-950 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all active:scale-95">
             <span>Gửi</span>
             <i data-lucide="send" class="w-3.5 h-3.5"></i>
@@ -4704,6 +4790,7 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
       document.getElementById('includeCompassToggle').checked = !!state.includeCompass;
       const ddToggle = document.getElementById('deepDecodeToggle');
       if (ddToggle) ddToggle.checked = !!(state.royalPerks && state.royalPerks.deepDecodeEnabled);
+      if (typeof updateAiSyncTelemetry === 'function') updateAiSyncTelemetry();
 
       // Messages
       const msgContainer = document.getElementById('chatMessages');
@@ -4728,6 +4815,15 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
                 </div>
               </div>
               <div class="text-sm text-ink-200 leading-relaxed whitespace-pre-wrap">${renderSafeMarkdown(m.content)}</div>
+              ${Array.isArray(m.actions) && m.actions.length ? `
+                <div class="pt-2 mt-1.5 border-t border-white/10 flex flex-wrap gap-1.5">
+                  ${m.actions.map((act, aIdx) => `
+                    <button type="button" data-ai-action-msg="${mIdx}" data-ai-action-idx="${aIdx}" class="${act.variant === 'save' ? 'ai-action-chip-save' : 'ai-action-chip'} px-2.5 py-1 rounded-full text-[11px] font-medium flex items-center gap-1 active:scale-95 transition-transform">
+                      <span>${escapeHtml(act.label)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
             </div>
           </div>
         `;
@@ -9168,6 +9264,539 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
     // ===========================
     // 5. AI ENGINE (LIVE API + SMART FALLBACK)
     // ===========================
+    // ===========================
+    // VUA AI OMNIBUS ENGINE (100% APP INTEGRATION)
+    // ===========================
+    function getVuaSnapshot() {
+      const rpg = (typeof computeRpgProfile === 'function') ? computeRpgProfile() : { level: 1, xp: 0, realm: { name: 'Khởi Nguyên', title: 'Hành Giả' } };
+      const sc = (typeof computePillarScores === 'function') ? computePillarScores() : { strategy: 0, communication: 0, thinking: 0, wealth: 0, tech: 0, psychology: 0 };
+      const pillars = [
+        { key: 'strategy', label: 'Mưu lược', val: sc.strategy || 0 },
+        { key: 'communication', label: 'Đọc vị', val: sc.communication || 0 },
+        { key: 'thinking', label: '4 Tư duy', val: sc.thinking || 0 },
+        { key: 'wealth', label: 'Tài chính', val: sc.wealth || 0 },
+        { key: 'tech', label: 'Công nghệ', val: sc.tech || 0 },
+        { key: 'psychology', label: 'Đạo tâm', val: sc.psychology || 0 }
+      ];
+      const sorted = [...pillars].sort((a, b) => a.val - b.val);
+      const weakest = sorted[0];
+      const strongest = sorted[sorted.length - 1];
+      const habits = state.habits || [];
+      const doneHabits = habits.filter(h => h.done);
+      const pendingHabits = habits.filter(h => !h.done);
+      const usedLabs = (state.vault30 && state.vault30.usedModules) ? state.vault30.usedModules : [];
+      const pinnedLabs = (state.vault30 && state.vault30.pinnedModules) ? state.vault30.pinnedModules : [];
+      const phase = (typeof getSixMonthPhase === 'function') ? getSixMonthPhase(state.missionDay || 1) : { month: 1, title: 'Nền tảng' };
+      const solvedCount = Object.keys(state.solvedScenarios || {}).length;
+      const bossCount = (state.defeatedBosses || []).length;
+      const fcMastered = (state.masteredFlashcards || []).length;
+      const lessonsDone = (state.completedLessons || []).length;
+      const decisions = state.decisions || [];
+      const observations = state.observationLogs || [];
+      return {
+        rpg, sc, pillars, weakest, strongest,
+        habits, doneHabits, pendingHabits,
+        usedLabs, pinnedLabs, phase,
+        solvedCount, bossCount, fcMastered, lessonsDone,
+        decisions, observations
+      };
+    }
+
+    function updateAiSyncTelemetry() {
+      const el = document.getElementById('aiSyncTelemetry');
+      if (!el) return;
+      const snap = getVuaSnapshot();
+      el.textContent = `Lv.${snap.rpg.level} · Ngày ${state.missionDay || 1}/180 · ${snap.doneHabits.length}/${snap.habits.length} thói quen · ${snap.usedLabs.length}/100 Lab`;
+    }
+
+    function buildFullVuaAiContext() {
+      const snap = getVuaSnapshot();
+      const lines = [
+        `[HỒ SƠ ĐỒNG BỘ TOÀN APP VUA — DỮ LIỆU THỰC TẾ CỦA NGƯỜI DÙNG]:`,
+        `- Hành giả: ${state.playerName || 'Vua'} | Cảnh giới: ${snap.rpg.realm?.name || 'Khởi Nguyên'} (Lv.${snap.rpg.level}, ${snap.rpg.xp} XP, Chuỗi 🔥 ${state.habitStreak || 0} ngày)`,
+        `- Lĩnh vực trọng tâm: ${state.activeDomain || 'Tất cả'} | Lộ trình 6 tháng: Ngày ${state.missionDay || 1}/180 (Chặng ${snap.phase?.month || 1}: ${snap.phase?.title || 'Nền tảng'})`,
+        `- 6 Trụ cột năng lực: ${snap.pillars.map(p => `${p.label} ${p.val}/100`).join(', ')} (Mạnh nhất: ${snap.strongest.label} ${snap.strongest.val}; Cần bù nhất: ${snap.weakest.label} ${snap.weakest.val})`,
+        `- Tiến độ thực chiến: ${snap.lessonsDone} bài Tâm Pháp/Tư duy, ${snap.fcMastered} Flashcard Đọc vị, ${snap.solvedCount} Tình huống, ${snap.bossCount} Boss 3 Vòng, ${snap.usedLabs.length}/100 Lab đã dùng`,
+        `- Kỷ luật hôm nay: ${snap.doneHabits.length}/${snap.habits.length} xong` + (snap.pendingHabits.length ? ` (Chưa xong: ${snap.pendingHabits.slice(0, 3).map(h => h.text).join('; ')})` : ' (Đã hoàn thành 100%!)')
+      ];
+      if (snap.decisions.length) {
+        lines.push(`- Quyết định gần nhất: ${snap.decisions.slice(0, 2).map(d => `"${d.title}" (Plan B: ${d.planB || 'chưa ghi'})`).join(' | ')}`);
+      }
+      if (snap.observations.length) {
+        lines.push(`- Quan sát EQ gần nhất: ${snap.observations.slice(0, 2).map(o => `${o.target || 'Đối tượng'}: ${o.cues || o.motive || ''}`).join(' | ')}`);
+      }
+      if (state.vault30 && Array.isArray(state.vault30.constitution) && state.vault30.constitution.length) {
+        lines.push(`- Hiến pháp cá nhân: ${state.vault30.constitution.slice(0, 3).join(' / ')}`);
+      }
+      if (state.includeCompass && state.compass) {
+        const c = state.compass;
+        const cParts = [];
+        if (c.pain) cParts.push(`Nỗi đau: ${c.pain}`);
+        if (c.values) cParts.push(`Giá trị: ${c.values}`);
+        if (c.goal) cParts.push(`Mục tiêu 6 tháng: ${c.goal}`);
+        if (c.identity) cParts.push(`Hình mẫu: ${c.identity}`);
+        if (cParts.length) lines.push(`- La bàn bản thân: ${cParts.join(' | ')}`);
+      }
+      lines.push(`- Khả năng liên kết công cụ Vua: Bạn có thể gợi ý người dùng mở đúng công cụ trong 100 Lab theo mã #ID (VD: Lab #14 Quét Ẩn ý Tin nhắn, Lab #26 Tường lửa Nhận thức, Lab #7 Pre-Mortem, Lab #20 Lãi kép Tài sản, Lab #23 Kính AR Đọc Vị, Lab #31 Giải Mã Động Cơ Ẩn) hoặc mở Soi 6 Lăng kính, Đấu Boss 3 Vòng, Tĩnh tâm 60s, Mật chỉ 30s.`);
+      return lines.join('\n');
+    }
+
+    function normalizeViText(str) {
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    }
+
+    function findMatchingVaultModules(queryText, limit = 2) {
+      if (!Array.isArray(VAULT_30_MODULES)) return [];
+      const q = normalizeViText(queryText);
+      // Direct #ID or "lab 14" match first
+      const idMatches = [];
+      const idRegex = /(?:lab\s*#?|#)(\d{1,3})\b/gi;
+      let m;
+      while ((m = idRegex.exec(queryText)) !== null) {
+        const num = Number(m[1]);
+        const found = VAULT_30_MODULES.find(x => x.id === num);
+        if (found && !idMatches.some(x => x.id === found.id)) idMatches.push(found);
+      }
+      if (idMatches.length >= limit) return idMatches.slice(0, limit);
+
+      const keywordHints = [
+        { ids: [14, 31], keys: ['tin nhan', 'an y', 'nhin nguoi', 'dong co', 'noi doi', 'doc vi', 'doc tam'] },
+        { ids: [26, 16], keys: ['thao tung', 'gaslight', 'bay', 'nguy bien', 'lua', 'diem mu'] },
+        { ids: [7, 25], keys: ['quyet dinh', 'rui ro', 'that bai', 'chon', 'nhan qua', 'tuong lai', 'du doan'] },
+        { ids: [23, 6], keys: ['cu chi', 'mat', 'giong', 'baseline', 'vi bieu cam', 'ngon ngu co the'] },
+        { ids: [20, 3], keys: ['tien', 'tai chinh', 'dau tu', 'lai kep', 'dam phan', 'hop tac', 'kinh doanh'] },
+        { ids: [2, 22], keys: ['nong voi', 'stress', 'lo lang', 'gian', 'binh tinh', 'kiem soat', 'cam xuc'] },
+        { ids: [1, 10], keys: ['tu duy', 'phan bien', 'hoc', 'ghi nho', 'kien thuc', 'logic'] },
+        { ids: [12, 15], keys: ['giao tiep', 'eq', 'tu choi', 'kheo', 'noi chuyen', 'thuyet phuc'] }
+      ];
+
+      const scored = new Map();
+      idMatches.forEach(mod => scored.set(mod.id, 100));
+
+      keywordHints.forEach(h => {
+        const hit = h.keys.some(k => q.includes(k));
+        if (hit) {
+          h.ids.forEach((id, idx) => scored.set(id, (scored.get(id) || 0) + (idx === 0 ? 18 : 12)));
+        }
+      });
+
+      const tokens = q.split(/[^a-z0-9]+/).filter(w => w.length >= 3);
+      VAULT_30_MODULES.forEach(mod => {
+        const hay = normalizeViText(`${mod.title} ${mod.short} ${mod.eraLabel}`);
+        let pts = scored.get(mod.id) || 0;
+        tokens.forEach(tok => { if (hay.includes(tok)) pts += 4; });
+        if (pts > 0) scored.set(mod.id, pts);
+      });
+
+      return [...scored.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([id]) => VAULT_30_MODULES.find(x => x.id === id))
+        .filter(Boolean);
+    }
+
+    function buildAiActionChips(userText, replyText) {
+      const combined = `${userText || ''} ${replyText || ''}`;
+      const q = normalizeViText(combined);
+      const actions = [];
+      const addUnique = (act) => {
+        if (actions.length >= 4) return;
+        if (!actions.some(a => a.type === act.type && String(a.payload) === String(act.payload))) {
+          actions.push(act);
+        }
+      };
+
+      // 1. Match up to 2 exact 100 Lab tools
+      const labs = findMatchingVaultModules(combined, 2);
+      labs.forEach(mod => {
+        addUnique({ type: 'open_lab', payload: mod.id, label: `🧪 Lab #${mod.id}: ${mod.title}` });
+      });
+
+      // 2. Context-aware Vua feature triggers
+      if (q.includes('6 lang kinh') || q.includes('da chieu') || q.includes('quyet dinh') || q.includes('phan van') || q.includes('nen chon')) {
+        addUnique({ type: 'open_sixlens', payload: (userText || '').slice(0, 120), label: '🔄 Soi 6 Lăng kính' });
+      }
+      if (q.includes('nong voi') || q.includes('ap luc') || q.includes('stress') || q.includes('lo lang') || q.includes('binh tinh') || q.includes('tinh tam')) {
+        addUnique({ type: 'open_breath', payload: '', label: '🧘 Tĩnh tâm 60s' });
+      }
+      if (q.includes('cuu nguy') || q.includes('mat chi') || q.includes('gap') || q.includes('bi ep') || q.includes('khung hoang')) {
+        addUnique({ type: 'open_sos', payload: '', label: '🚨 Mật chỉ 30s' });
+      }
+      if (q.includes('boss') || q.includes('tinh huong') || q.includes('thuc chien') || q.includes('dam phan')) {
+        addUnique({ type: 'open_boss', payload: '', label: '⚔️ Đấu Boss 3 Vòng' });
+      }
+      if (q.includes('flashcard') || q.includes('cu chi') || q.includes('doc vi') || q.includes('vi bieu cam')) {
+        addUnique({ type: 'open_flashcards', payload: '', label: '🃏 Flashcard Đọc vị' });
+      }
+      if (q.includes('lo trinh') || q.includes('6 thang') || q.includes('180 ngay') || q.includes('tien do')) {
+        addUnique({ type: 'open_roadmap', payload: '', label: '🗺️ Lộ trình 6 Chặng' });
+      }
+
+      // 3. Always include 1-tap Save to Vua Journal (Decision or Observation) if room remains
+      if (q.includes('quan sat') || q.includes('cu chi') || q.includes('doi phuong') || q.includes('doc vi') || q.includes('eq')) {
+        addUnique({ type: 'save_obs', variant: 'save', payload: (userText || '').slice(0, 140), label: '👁️ Lưu Sổ Quan sát (+15 XP)' });
+      } else {
+        addUnique({ type: 'save_decision', variant: 'save', payload: (userText || '').slice(0, 140), label: '💾 Lưu Nhật ký Quyết định (+25 XP)' });
+      }
+      return actions;
+    }
+
+    function buildOmnibusProgressReport(mode) {
+      const snap = getVuaSnapshot();
+      const pendingText = snap.pendingHabits.length
+        ? snap.pendingHabits.slice(0, 3).map((h, i) => `${i + 1}. ${h.text}`).join('\n')
+        : 'Tất cả thói quen hôm nay đã hoàn thành xuất sắc!';
+
+      const pillarRecMap = {
+        strategy: { labId: 7, note: 'dùng Pre-Mortem (#7) & Đấu Boss 3 Vòng để sắc bén nước đi' },
+        communication: { labId: 14, note: 'dùng Quét Ẩn ý Tin nhắn (#14) & lật 5 Flashcard Đọc vị' },
+        thinking: { labId: 1, note: 'dùng Phản biện Socrates (#1) & Soi 6 Lăng kính cho 1 vấn đề thật' },
+        wealth: { labId: 20, note: 'dùng Đòn bẩy & Lãi kép (#20) để rà soát Tài sản vs. Tiêu sản' },
+        tech: { labId: 10, note: 'dùng Mạng lưới Zettelkasten (#10) & chia nhỏ 1 bài toán hệ thống' },
+        psychology: { labId: 2, note: 'dùng Tự tỉnh Marcus Aurelius (#2) & Tĩnh tâm 60s giữ Đạo tâm' }
+      };
+      const rec = pillarRecMap[snap.weakest.key] || pillarRecMap.strategy;
+      const recLab = VAULT_30_MODULES.find(m => m.id === rec.labId) || VAULT_30_MODULES[0];
+
+      if (mode === 'today_plan') {
+        return {
+          text: `### 🎯 Kế hoạch 15 Phút Tối ưu Hôm nay (Ngày ${state.missionDay || 1}/180 · ${snap.phase?.title || 'Lộ trình 6 Tháng'})\n\n` +
+            `- **Trạng thái hiện tại:** Lv.${snap.rpg.level} (${snap.rpg.realm?.name || 'Khởi Nguyên'}) · 🔥 Chuỗi ${state.habitStreak || 0} ngày · Trụ cột cần kéo mạnh nhất: **${snap.weakest.label} (${snap.weakest.val}/100)**.\n` +
+            `- **Bước 1 (3 phút · Kỷ luật):** Chốt ngay thói quen đang chờ:\n${pendingText}\n` +
+            `- **Bước 2 (7 phút · Bù trụ cột yếu):** Mở **Lab #${recLab.id} — ${recLab.title}** (${rec.note}).\n` +
+            `- **Bước 3 (5 phút · Thực chứng):** Ghi 1 dòng vào Sổ Quan sát EQ hoặc Nhật ký Quyết định ngay trong chat này bằng lệnh \`ghi quan sát ...\` hoặc \`ghi quyết định ...\`.`,
+          actions: [
+            { type: 'open_lab', payload: recLab.id, label: `🧪 Mở Lab #${recLab.id}: ${recLab.title}` },
+            { type: 'open_roadmap', payload: '', label: '🗺️ Lộ trình 6 Chặng' },
+            { type: 'open_journal', payload: '', label: '✅ Mở Kỷ luật hôm nay' },
+            { type: 'open_boss', payload: '', label: '⚔️ Đấu Boss 3 Vòng' }
+          ]
+        };
+      }
+
+      if (mode === 'recommend_lab') {
+        const unusedPinned = snap.pinnedLabs
+          .map(id => VAULT_30_MODULES.find(m => m.id === id))
+          .filter(Boolean)
+          .slice(0, 2);
+        const picks = [recLab, ...unusedPinned.filter(x => x.id !== recLab.id)].slice(0, 3);
+        return {
+          text: `### 🧪 Đề xuất Công cụ 100 Lab khớp 100% Hồ sơ của bạn\n\n` +
+            `Bạn đã trải nghiệm **${snap.usedLabs.length}/100 Lab**. Dựa trên lĩnh vực **${state.activeDomain}** và trụ cột **${snap.weakest.label} (${snap.weakest.val}/100)**, 3 công cụ đem lại đòn bẩy cao nhất lúc này:\n` +
+            picks.map((m, i) => `${i + 1}. **Lab #${m.id} — ${m.title}:** ${m.short}`).join('\n') +
+            `\n\nBạn có thể bấm trực tiếp nút bên dưới để mở ngay, hoặc gõ \`mở lab <từ khóa/số>\` (VD: \`mở lab 26\` hoặc \`mở lab đọc vị\`).`,
+          actions: [
+            ...picks.map(m => ({ type: 'open_lab', payload: m.id, label: `🧪 Lab #${m.id}: ${m.title}` })),
+            { type: 'open_vault_tab', payload: '', label: '🗂️ Xem toàn bộ 100 Lab' }
+          ]
+        };
+      }
+
+      // scan_all
+      return {
+        text: `### 📊 Quét Toàn bộ Hồ sơ Vua (${state.playerName || 'Vua'})\n\n` +
+          `- **Cảnh giới RPG:** Lv.${snap.rpg.level} — **${snap.rpg.realm?.name || 'Khởi Nguyên'}** (${snap.rpg.xp} XP · 🔥 Chuỗi ${state.habitStreak || 0} ngày)\n` +
+          `- **6 Trụ cột:** ${snap.pillars.map(p => `${p.label} **${p.val}**`).join(' · ')}\n` +
+          `- **Điểm mạnh / Điểm cần bù:** Mạnh nhất **${snap.strongest.label} (${snap.strongest.val})** · Cần nâng **${snap.weakest.label} (${snap.weakest.val})**\n` +
+          `- **Thực chiến toàn App:** Ngày **${state.missionDay || 1}/180** · **${snap.doneHabits.length}/${snap.habits.length}** thói quen · **${snap.fcMastered}** Flashcards · **${snap.solvedCount}** Tình huống · **${snap.bossCount}** Boss · **${snap.usedLabs.length}/100** Lab · **${snap.decisions.length}** Quyết định · **${snap.observations.length}** Quan sát EQ\n\n` +
+          `**Đề xuất đòn bẩy #1 ngay lúc này:** Bù trụ cột **${snap.weakest.label}** bằng **Lab #${recLab.id} (${recLab.title})** hoặc luyện 1 vòng thực chiến ngay dưới đây.`,
+        actions: [
+          { type: 'open_lab', payload: recLab.id, label: `🧪 Lab #${recLab.id}: ${recLab.title}` },
+          { type: 'open_sixlens', payload: '', label: '🔄 Soi 6 Lăng kính' },
+          { type: 'open_boss', payload: '', label: '⚔️ Đấu Boss 3 Vòng' },
+          { type: 'open_flashcards', payload: '', label: '🃏 Flashcard Đọc vị' }
+        ]
+      };
+    }
+
+    function tryExecuteAiDirectCommand(trimmed) {
+      const low = trimmed.toLowerCase();
+      const norm = normalizeViText(trimmed);
+
+      // 1. Add Habit: "thêm thói quen ..." or "tạo thói quen ..."
+      const habitMatch = trimmed.match(/^(?:thêm|them|tạo|tao|\+)\s*thói quen[:\s-]+(.+)$/i) || trimmed.match(/^(?:them|tao)\s*thoi quen[:\s-]+(.+)$/i);
+      if (habitMatch && habitMatch[1].trim()) {
+        const text = habitMatch[1].trim();
+        const targetDomain = state.activeDomain === 'Tất cả' ? 'Nội tâm' : state.activeDomain;
+        state.habits = state.habits || [];
+        state.habits.push({ id: 'h_' + Date.now(), text, domain: targetDomain, done: false });
+        saveState();
+        renderJournalAndHabits();
+        renderDashboard();
+        renderProfileRPG();
+        showToast('✅ Đã thêm thói quen mới qua AI!');
+        return {
+          text: `✅ **Đã thêm thói quen mới vào Kỷ luật hằng ngày:**\n- Nội dung: *"${text}"*\n- Lĩnh vực: **${targetDomain}**\n\nHôm nay bạn có tổng cộng **${state.habits.length} thói quen**. Cố giữ chuỗi 🔥 nhé!`,
+          actions: [
+            { type: 'open_journal', payload: '', label: '✅ Xem danh sách Thói quen' },
+            { type: 'open_roadmap', payload: '', label: '🗺️ Lộ trình 6 Chặng' }
+          ]
+        };
+      }
+
+      // 2. Save Decision: "ghi quyết định ..." / "lưu quyết định ..."
+      const decMatch = trimmed.match(/^(?:ghi|lưu|luu|tạo|tao)\s*(?:nhật ký\s*)?quyết định[:\s-]+(.+)$/i) || trimmed.match(/^(?:ghi|luu)\s*quyet dinh[:\s-]+(.+)$/i);
+      if (decMatch && decMatch[1].trim()) {
+        const title = decMatch[1].trim();
+        state.decisions = state.decisions || [];
+        state.decisions.unshift({
+          id: 'dec_' + Date.now(),
+          date: new Date().toLocaleDateString('vi-VN'),
+          title,
+          domain: state.activeDomain || 'Tất cả',
+          mood: 'Bình tĩnh (Ghi qua AI)',
+          inversion: 'Cần kiểm tra rủi ro bậc 2 trước khi cam kết sâu.',
+          planB: 'Giữ phương án rút lui an toàn & thử bước nhỏ trong 48h.',
+          horizon: '10p / 10 tháng / 10 năm',
+          action: 'Đã ghi nhận qua AI Trung tâm'
+        });
+        saveState();
+        renderJournalAndHabits();
+        renderDashboard();
+        renderProfileRPG();
+        showToast('💾 +25 XP! Đã lưu vào Nhật ký Quyết định.');
+        return {
+          text: `💾 **Đã lưu vào Nhật ký Quyết định (+25 XP):**\n- Quyết định: *"${title}"*\n- Lĩnh vực: **${state.activeDomain || 'Tất cả'}**\n\nBạn muốn xoay ngay quyết định này qua **Soi 6 Lăng kính** hay kiểm nghiệm rủi ro bằng **Lab #7 Pre-Mortem** không?`,
+          actions: [
+            { type: 'open_sixlens', payload: title, label: '🔄 Soi 6 Lăng kính ngay' },
+            { type: 'open_lab', payload: 7, label: '🧪 Lab #7: Pre-Mortem' },
+            { type: 'open_journal', payload: '', label: '📘 Mở Nhật ký Quyết định' }
+          ]
+        };
+      }
+
+      // 3. Save EQ Observation: "ghi quan sát ..." / "lưu quan sát ..."
+      const obsMatch = trimmed.match(/^(?:ghi|lưu|luu|tạo|tao)\s*(?:sổ\s*)?quan sát(?:\s*eq)?[:\s-]+(.+)$/i) || trimmed.match(/^(?:ghi|luu)\s*quan sat[:\s-]+(.+)$/i);
+      if (obsMatch && obsMatch[1].trim()) {
+        const rawObs = obsMatch[1].trim();
+        state.observationLogs = state.observationLogs || [];
+        state.observationLogs.unshift({
+          id: 'obs_' + Date.now(),
+          date: new Date().toLocaleDateString('vi-VN'),
+          domain: state.activeDomain || 'Tất cả',
+          target: 'Ghi nhanh qua AI',
+          cues: rawObs,
+          motive: 'Cần đối chiếu điểm lệch Baseline & lợi ích ngầm.',
+          eqReply: 'Giữ điềm tĩnh, gọi tên cảm xúc và đặt câu hỏi mở.',
+          aiFeedback: ''
+        });
+        saveState();
+        renderJournalAndHabits();
+        renderDashboard();
+        renderProfileRPG();
+        showToast('👁️ +15 XP! Đã lưu vào Sổ Quan sát EQ.');
+        return {
+          text: `👁️ **Đã lưu vào Sổ Quan sát EQ (+15 XP):**\n- Chi tiết quan sát: *"${rawObs}"*\n\nBạn có thể bấm nút bên dưới để bóc tách sâu hơn bằng **Lab #14 Quét Ẩn ý** hoặc **Lab #23 Kính AR Đọc Vị**.`,
+          actions: [
+            { type: 'open_lab', payload: 14, label: '🧪 Lab #14: Quét Ẩn ý' },
+            { type: 'open_lab', payload: 23, label: '🧪 Lab #23: Kính AR Đọc Vị' },
+            { type: 'open_obs_journal', payload: '', label: '👁️ Mở Sổ Quan sát EQ' }
+          ]
+        };
+      }
+
+      // 4. Open Lab by number or keyword: "mở lab ..."
+      const labMatch = trimmed.match(/^(?:mở|mo|chạy|chay|tìm|tim)\s*lab\s*#?(.+)$/i);
+      if (labMatch && labMatch[1].trim()) {
+        const q = labMatch[1].trim();
+        const num = Number(q);
+        if (!Number.isNaN(num) && num >= 1 && num <= 100) {
+          const mod = VAULT_30_MODULES.find(m => m.id === num);
+          if (mod) {
+            setTimeout(() => openVaultModule(mod.id), 180);
+            return {
+              text: `🧪 Đang mở **Lab #${mod.id} — ${mod.title}** (*${mod.short}*).`,
+              actions: [{ type: 'open_lab', payload: mod.id, label: `🧪 Mở lại Lab #${mod.id}` }]
+            };
+          }
+        }
+        const matched = findMatchingVaultModules(q, 3);
+        if (matched.length) {
+          return {
+            text: `🧪 Tìm thấy **${matched.length} công cụ trong 100 Lab** khớp với *"${q}"*:\n` +
+              matched.map((m, i) => `${i + 1}. **Lab #${m.id} — ${m.title}:** ${m.short}`).join('\n'),
+            actions: matched.map(m => ({ type: 'open_lab', payload: m.id, label: `🧪 Lab #${m.id}: ${m.title}` }))
+          };
+        }
+      }
+
+      // 5. Instant Progress / Today Plan / Lab Recommendation
+      if (norm.includes('quet toan bo') || norm.includes('tong ket tien do') || norm.includes('phan tich ho so')) {
+        return buildOmnibusProgressReport('scan_all');
+      }
+      if (norm.includes('hom nay nen lam gi') || norm.includes('hom nay lam gi')) {
+        return buildOmnibusProgressReport('today_plan');
+      }
+      if (norm === 'chon lab' || norm.includes('de xuat lab') || norm.includes('tim lab phu hop')) {
+        return buildOmnibusProgressReport('recommend_lab');
+      }
+
+      // 6. Direct feature launchers via short chat command
+      if (/^(mở|mo)\s*(tĩnh tâm|tinh tam)/i.test(trimmed)) {
+        setTimeout(() => toggleModal('resetModal', true), 150);
+        return { text: '🧘 Đang mở **Nghi thức Tĩnh tâm 60 giây** để hạ nhịp tim và lấy lại sự sáng suốt.', actions: [{ type: 'open_breath', payload: '', label: '🧘 Mở Tĩnh tâm 60s' }] };
+      }
+      if (/^(mở|mo)\s*(mật chỉ|mat chi|cứu nguy|cuu nguy|sos)/i.test(trimmed)) {
+        setTimeout(() => openRoyalSosSheet(), 150);
+        return { text: '🚨 Đang mở **Mật Chỉ Cứu Nguy 30s** cho tình huống khẩn cấp.', actions: [{ type: 'open_sos', payload: '', label: '🚨 Mở Mật chỉ 30s' }] };
+      }
+      if (/^(mở|mo)\s*(boss|đấu boss|dau boss)/i.test(trimmed)) {
+        setTimeout(() => openWeekendBossSheet(), 150);
+        return { text: '⚔️ Đang mở **Đấu Boss 3 Vòng Thực chiến**!', actions: [{ type: 'open_boss', payload: '', label: '⚔️ Đấu Boss 3 Vòng' }] };
+      }
+      if (/^(mở|mo)\s*(hội đồng|hoi dong|hội chẩn|hoi chan)/i.test(trimmed)) {
+        setTimeout(() => summonFourAdvisorsCouncil(), 150);
+        return { text: '👑 Đang triệu tập **Hội đồng 4 Cố vấn** (Trác Phàm · Lý Trường Thọ · Tần Mục · Vương Lâm)!', actions: [] };
+      }
+      if (/^(mở|mo)\s*(6 lăng kính|6 lang kinh)/i.test(trimmed)) {
+        const issue = trimmed.replace(/^(mở|mo)\s*(6 lăng kính|6 lang kinh)[:\s-]*/i, '').trim();
+        setTimeout(() => openSixLensSheet(issue), 150);
+        return { text: `🔄 Đang mở **Soi 6 Lăng kính**${issue ? ` cho: *"${issue}"*` : ''}.`, actions: [{ type: 'open_sixlens', payload: issue, label: '🔄 Mở Soi 6 Lăng kính' }] };
+      }
+
+      return null;
+    }
+
+    function executeAiActionChip(action, msgContent) {
+      if (!action) return;
+      switch (action.type) {
+        case 'open_lab':
+          openVaultModule(Number(action.payload));
+          break;
+        case 'open_vault_tab':
+          switchTab('vault30');
+          break;
+        case 'open_sixlens':
+          openSixLensSheet(action.payload || '');
+          break;
+        case 'open_boss':
+          openWeekendBossSheet();
+          break;
+        case 'open_sos':
+          openRoyalSosSheet();
+          break;
+        case 'open_breath':
+          toggleModal('resetModal', true);
+          break;
+        case 'open_roadmap':
+          openSixMonthRoadmapSheet();
+          break;
+        case 'open_flashcards':
+          state.mindsetSubTab = 'flashcards';
+          saveState();
+          switchTab('mindsets');
+          if (typeof renderMindsets === 'function') renderMindsets();
+          break;
+        case 'open_scenarios':
+          switchTab('scenarios');
+          break;
+        case 'open_journal':
+          state.journalSubTab = 'habits_decisions';
+          saveState();
+          switchTab('journal');
+          renderJournalAndHabits();
+          break;
+        case 'open_obs_journal':
+          state.journalSubTab = 'observations';
+          saveState();
+          switchTab('journal');
+          renderJournalAndHabits();
+          break;
+        case 'save_decision': {
+          const title = (action.payload || 'Phân tích từ AI Cố vấn').trim();
+          state.decisions = state.decisions || [];
+          state.decisions.unshift({
+            id: 'dec_' + Date.now(),
+            date: new Date().toLocaleDateString('vi-VN'),
+            title,
+            domain: state.activeDomain || 'Tất cả',
+            mood: 'Đã tham vấn AI',
+            inversion: 'Rà soát từ phiên tư vấn AI',
+            planB: (msgContent || '').replace(/[#*_`]/g, '').slice(0, 180),
+            horizon: '10p / 10 tháng / 10 năm',
+            action: 'Lưu 1 chạm từ AI'
+          });
+          saveState();
+          renderJournalAndHabits();
+          renderDashboard();
+          renderProfileRPG();
+          showToast('💾 +25 XP! Đã lưu vào Nhật ký Quyết định.');
+          break;
+        }
+        case 'save_obs': {
+          const cues = (action.payload || 'Tình huống phân tích cùng AI').trim();
+          state.observationLogs = state.observationLogs || [];
+          state.observationLogs.unshift({
+            id: 'obs_' + Date.now(),
+            date: new Date().toLocaleDateString('vi-VN'),
+            domain: state.activeDomain || 'Tất cả',
+            target: 'Ghi từ AI Cố vấn',
+            cues,
+            motive: 'Bóc tách cùng AI Vua',
+            eqReply: (msgContent || '').replace(/[#*_`]/g, '').slice(0, 180),
+            aiFeedback: ''
+          });
+          saveState();
+          renderJournalAndHabits();
+          renderDashboard();
+          renderProfileRPG();
+          showToast('👁️ +15 XP! Đã lưu vào Sổ Quan sát EQ.');
+          break;
+        }
+      }
+    }
+
+    function handleAiOmnibusCmd(cmd) {
+      const inp = document.getElementById('chatInput');
+      switch (cmd) {
+        case 'scan_all':
+          sendChatMessage('Quét toàn bộ tiến độ và hồ sơ Vua của tôi');
+          break;
+        case 'today_plan':
+          sendChatMessage('Hôm nay nên làm gì để tăng mạnh nhất?');
+          break;
+        case 'recommend_lab':
+          sendChatMessage('Đề xuất Lab phù hợp nhất trong 100 Lab cho tôi');
+          break;
+        case 'open_sixlens':
+          openSixLensSheet((inp && inp.value.trim()) || '');
+          break;
+        case 'open_boss':
+          openWeekendBossSheet();
+          break;
+        case 'open_flashcards':
+          state.mindsetSubTab = 'flashcards';
+          saveState();
+          switchTab('mindsets');
+          if (typeof renderMindsets === 'function') renderMindsets();
+          break;
+        case 'open_scenarios':
+          switchTab('scenarios');
+          break;
+        case 'open_roadmap':
+          openSixMonthRoadmapSheet();
+          break;
+        case 'open_sos':
+          openRoyalSosSheet();
+          break;
+        case 'open_breath':
+          toggleModal('resetModal', true);
+          break;
+        case 'prefill_habit':
+          if (inp) { inp.value = 'Thêm thói quen: '; inp.focus(); }
+          showToast('Gõ nội dung thói quen rồi bấm Gửi!');
+          break;
+        case 'prefill_decision':
+          if (inp) { inp.value = 'Ghi quyết định: '; inp.focus(); }
+          showToast('Gõ quyết định cần lưu rồi bấm Gửi (+25 XP)!');
+          break;
+        case 'prefill_obs':
+          if (inp) { inp.value = 'Ghi quan sát: '; inp.focus(); }
+          showToast('Gõ cử chỉ/tình huống EQ rồi bấm Gửi (+15 XP)!');
+          break;
+      }
+    }
+
     function generateSimulatedReply(userText, persona) {
       const t = userText.toLowerCase();
       const compassNote = state.compass.goal ? ` (bám sát mục tiêu 6 tháng của bạn: "${state.compass.goal}")` : '';
@@ -9491,6 +10120,22 @@ Người dùng viết: "${userQuestion.trim()}"`;
       const activeP = PERSONAS.find(p => p.id === state.activePersona) || PERSONAS[0];
       const activeRoom = ensurePersonaChat(activeP.id);
       activeRoom.push({ role: 'user', content: trimmed, time: formatTime() });
+
+      // Check direct all-app AI command first (instant execution across Vua)
+      const directResult = (typeof tryExecuteAiDirectCommand === 'function') ? tryExecuteAiDirectCommand(trimmed) : null;
+      if (directResult) {
+        activeRoom.push({
+          role: 'assistant',
+          personaId: activeP.id,
+          content: directResult.text,
+          actions: directResult.actions || [],
+          time: formatTime()
+        });
+        saveState();
+        renderAIWorkspace();
+        return;
+      }
+
       saveState();
       renderAIWorkspace();
 
@@ -9515,7 +10160,7 @@ Người dùng viết: "${userQuestion.trim()}"`;
 
       if (apiKey && apiKey.trim()) {
         try {
-          let sysPrompt = activeP.systemPrompt + `\nLĩnh vực người dùng đang tập trung: ${state.activeDomain}.`;
+          let sysPrompt = activeP.systemPrompt + `\nLĩnh vực người dùng đang tập trung: ${state.activeDomain}.\n` + buildFullVuaAiContext();
           if (state.royalPerks && state.royalPerks.deepDecodeEnabled) {
             sysPrompt += `\n[ĐẶC QUYỀN GIẢI PHẪU TẦNG NGẦM ĐANG BẬT]: Cuối câu trả lời, bắt buộc thêm mục "### 【👑 Đặc Quyền Giải Phẫu Tầng Ngầm】" gồm 3 gạch đầu dòng ngắn gọn: 1) Động cơ/lợi ích ngầm có thể tồn tại, 2) Cán cân vị thế hai bên, 3) 1 câu thoại EQ cao sắc bén dùng ngay.`;
           }
@@ -9549,7 +10194,8 @@ Người dùng viết: "${userQuestion.trim()}"`;
       const typingEl = document.getElementById(typingId);
       if (typingEl) typingEl.remove();
 
-      activeRoom.push({ role: 'assistant', personaId: activeP.id, content: replyText, time: formatTime() });
+      const smartActions = (typeof buildAiActionChips === 'function') ? buildAiActionChips(trimmed, replyText) : [];
+      activeRoom.push({ role: 'assistant', personaId: activeP.id, content: replyText, actions: smartActions, time: formatTime() });
       saveState();
       sendBtn.disabled = false;
       sendBtn.classList.remove('opacity-60');
@@ -10317,14 +10963,30 @@ Người dùng viết: "${userQuestion.trim()}"`;
         switchTab(state.prevTab || 'dashboard');
       });
 
-      // FIX 7: Copy AI chat reply on 1 tap
+      // FIX 7: Copy AI chat reply & Execute 1-Tap AI Action Chips
       document.getElementById('chatMessages').addEventListener('click', e => {
         const cp = e.target.closest('[data-copy-chat-idx]');
         if (cp) {
           const msg = ensurePersonaChat(state.activePersona)[Number(cp.dataset.copyChatIdx)];
           if (msg) copyTextToClipboard(msg.content);
+          return;
+        }
+        const actBtn = e.target.closest('[data-ai-action-msg]');
+        if (actBtn) {
+          const msg = ensurePersonaChat(state.activePersona)[Number(actBtn.dataset.aiActionMsg)];
+          const act = msg && Array.isArray(msg.actions) ? msg.actions[Number(actBtn.dataset.aiActionIdx)] : null;
+          if (act) executeAiActionChip(act, msg.content);
         }
       });
+
+      // AI Omnibus Rail 1-tap command delegation
+      const omnibusRail = document.getElementById('aiOmnibusRail');
+      if (omnibusRail) {
+        omnibusRail.addEventListener('click', e => {
+          const btn = e.target.closest('[data-ai-cmd]');
+          if (btn) handleAiOmnibusCmd(btn.dataset.aiCmd);
+        });
+      }
 
       // Flashcard List Sub-tabs (Daily / History / All) & Jump by ID
       ['Daily', 'History', 'All'].forEach(mode => {
@@ -10385,7 +11047,7 @@ Người dùng viết: "${userQuestion.trim()}"`;
         if (hasOpenModalOverlay() || isInsideHorizontalZone(target)) return;
         const dx = endX - navStartX;
         const dy = endY - navStartY;
-        if (Math.abs(dx) > 74 && Math.abs(dx) > Math.abs(dy) * 1.65) {
+        if (Math.abs(dx) > 96 && Math.abs(dy) < 42 && Math.abs(dx) > Math.abs(dy) * 2.4) {
           const curIdx = MAIN_TAB_ORDER.indexOf(state.activeTab);
           if (curIdx === -1) return;
           const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
@@ -11383,18 +12045,21 @@ Người dùng viết: "${userQuestion.trim()}"`;
         }, { passive: true });
       });
 
-      // 2) Smart Auto-Condensing Top Bar Domain Rail while scrolling on iPhone 15 Pro Max
+      // 2) Zero-Jank Liquid Glass Top Bar Depth on Scroll (No Layout Shift)
       const topHeaderEl = document.getElementById('appTopHeader');
       if (scrollArea && topHeaderEl) {
-        let lastScrollY = 0;
+        let isScrolled = false;
+        let scrollRaf = 0;
         scrollArea.addEventListener('scroll', () => {
-          const y = scrollArea.scrollTop;
-          if (y > 90 && y - lastScrollY > 10) {
-            topHeaderEl.classList.add('header-condensed');
-          } else if (y < 36 || lastScrollY - y > 18) {
-            topHeaderEl.classList.remove('header-condensed');
-          }
-          lastScrollY = y;
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = 0;
+            const next = scrollArea.scrollTop > 14;
+            if (next !== isScrolled) {
+              isScrolled = next;
+              topHeaderEl.classList.toggle('header-scrolled', next);
+            }
+          });
         }, { passive: true });
       }
 
