@@ -801,6 +801,61 @@
       color: #0e5f41 !important;
     }
 
+  
+    .ai-mic-active {
+      background: rgba(244, 63, 94, 0.24) !important;
+      border-color: rgba(244, 63, 94, 0.65) !important;
+      color: #fda4af !important;
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.16);
+    }
+    body.theme-basic_eye_paper .stratagem-card {
+      background: #fbf7ec !important;
+      border-color: rgba(138, 106, 46, 0.25) !important;
+    }
+
+
+    /* ── VUA v6 ĐIỆN MA HOÀNG (7 TRỤ CỘT + PHÒNG LUYỆN PHẢN XẠ) ── */
+    .mh-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(16, 16, 23, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .mh-card-mastered {
+      border-color: rgba(226, 184, 87, 0.58) !important;
+      box-shadow: inset 0 1px 0 rgba(244, 213, 131, 0.25), 0 8px 20px -10px rgba(226, 184, 87, 0.30);
+    }
+    body[data-ui-theme="basic_eye_paper"] .mh-card,
+    body.theme-basic_eye_paper .mh-card {
+      background: #fbf7ec !important;
+      border-color: rgba(138, 106, 46, 0.28) !important;
+      color: #231f1a !important;
+    }
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-white {
+      color: #1f1b16 !important;
+    }
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-ink-100,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-ink-200 {
+      color: #2e2821 !important;
+    }
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-ink-300,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-ink-400 {
+      color: #544b3f !important;
+    }
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-amber-100,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-amber-200,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-amber-300,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-gold-200,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-gold-300 {
+      color: #8c5a08 !important;
+    }
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-emerald-200,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-emerald-300 {
+      color: #047857 !important;
+    }
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-rose-200,
+    body[data-ui-theme="basic_eye_paper"] #maHoangMasterModal .text-rose-300 {
+      color: #be123c !important;
+    }
+
   </style>
 </head>
 <body class="bg-ink-950 text-ink-100 min-h-screen overflow-x-hidden iphone-frame-mode">
@@ -1079,6 +1134,17 @@
 
     <!-- TAB 2: FOUR ARCHETYPES -->
     <section id="tab-archetypes" class="tab-panel hidden fade-in space-y-6">
+      <div class="ai-omnibus-card rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Đặc huấn Mưu lược · Trác Phàm</div>
+          <div class="text-sm font-semibold text-white">👑 10 Bản Năng Mưu Lược Cốt Lõi & 36 Kế Hiện Đại</div>
+          <div class="text-[11px] text-ink-300">Luyện phản xạ đọc vị, giữ khung, tính trước 3–5 nước và thực chiến trực tiếp với Quân sư Trác Phàm.</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="archOpenTpInstinctsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-xs font-semibold text-amber-300 active:scale-95">👑 Luyện 10 Bản Năng</button>
+          <button id="archOpen36StratBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-medium text-gold-300 active:scale-95">📜 36 Kế</button>
+        </div>
+      </div>
       <div class="border-b border-ink-800 pb-5">
         <div class="text-xs uppercase tracking-widest text-gold-400 font-medium mb-1">Ứng dụng thực tế vào đời sống</div>
         <h1 class="iphone-h1 text-xl sm:text-2xl font-semibold tracking-tight text-white">Tứ Đại Tâm Pháp</h1>
@@ -1461,6 +1527,10 @@
               <input id="includeCompassToggle" type="checkbox" checked class="accent-amber-500 rounded" />
               <span>Kèm La bàn bản thân</span>
             </label>
+            <label class="flex items-center gap-1.5 text-xs text-emerald-300 cursor-pointer select-none">
+              <input id="autoTtsToggle" type="checkbox" class="accent-emerald-500 rounded" />
+              <span>🔊 Tự đọc AI</span>
+            </label>
           </div>
         </div>
         <div id="personaGrid" class="flex gap-2 overflow-x-auto no-scrollbar ios-chip-rail pb-1"></div>
@@ -1476,6 +1546,11 @@
           <span id="aiSyncTelemetry" class="text-[10px] font-mono text-ink-400 truncate">Đang đồng bộ toàn bộ hồ sơ...</span>
         </div>
         <div id="aiOmnibusRail" class="flex gap-1.5 overflow-x-auto no-scrollbar ios-chip-rail pb-0.5">
+          <button type="button" data-ai-cmd="open_tp_instincts" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border-amber-400/50 text-amber-300">👑 10 Bản Năng Trác Phàm</button>
+          <button type="button" data-ai-cmd="open_manip_defense" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border-rose-400/45 text-rose-300">🛡️ Phá 12 Đòn Thao Túng</button>
+          <button type="button" data-ai-cmd="open_36_stratagems" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border-gold-400/45 text-gold-300">📜 36 Kế Hiện Đại</button>
+          <button type="button" data-ai-cmd="gen_ai_challenge" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold">⚡ AI Sinh Boss & Nhiệm vụ</button>
+          <button type="button" data-ai-cmd="sharp_rhetoric" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🗣️ Luyện Ăn nói & Sức hút</button>
           <button type="button" data-ai-cmd="scan_all" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">📊 Quét toàn bộ tiến độ</button>
           <button type="button" data-ai-cmd="today_plan" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🎯 Hôm nay làm gì?</button>
           <button type="button" data-ai-cmd="recommend_lab" class="ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-medium">🧪 Chọn Lab (100 Lab)</button>
@@ -1505,7 +1580,10 @@
 
         <!-- Input -->
         <form id="chatForm" class="p-3 border-t border-white/10 flex gap-2 items-end bg-black/25">
-          <textarea id="chatInput" rows="1" placeholder="Hỏi AI hoặc gõ lệnh: thêm thói quen..., ghi quyết định..., ghi quan sát..., mở lab..." class="flex-1 bg-ink-950 border border-ink-800 focus:border-gold-400 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder-ink-500 focus:outline-none resize-none max-h-[116px] leading-snug"></textarea>
+          <button id="aiVoiceMicBtn" type="button" title="Nói chuyện bằng giọng nói (Tiếng Việt)" aria-label="Nói chuyện bằng giọng nói" class="min-h-[44px] w-[44px] rounded-2xl bg-ink-950 hover:bg-ink-850 border border-ink-800 text-ink-200 flex items-center justify-center shrink-0 transition-all active:scale-95">
+            <i data-lucide="mic" class="w-4 h-4"></i>
+          </button>
+          <textarea id="chatInput" rows="1" placeholder="Hỏi AI, bấm 🎙️ nói hoặc gõ: mở 36 kế, sinh boss, ghi quyết định..." class="flex-1 bg-ink-950 border border-ink-800 focus:border-gold-400 rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder-ink-500 focus:outline-none resize-none max-h-[116px] leading-snug"></textarea>
           <button id="chatSendBtn" type="submit" class="min-h-[44px] px-4 py-2.5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-ink-950 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all active:scale-95">
             <span>Gửi</span>
             <i data-lucide="send" class="w-3.5 h-3.5"></i>
@@ -1907,6 +1985,78 @@
         <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-ink-950 text-xs font-semibold active:scale-95">Thêm</button>
       </form>
       <div id="domainListEditor" class="space-y-2 max-h-56 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: GIẢI PHẪU & PHẢN ĐÒN 12 ĐÒN THAO TÚNG TÂM LÝ -->
+  <div id="manipulationDefenseModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="liquid-sheet rounded-t-[34px] sm:rounded-3xl max-w-[460px] w-full max-h-[88dvh] flex flex-col overflow-hidden ios-sheet-anim">
+      <div class="p-4 sm:p-5 border-b border-white/10 space-y-2.5 shrink-0">
+        <div data-sheet-grabber class="w-11 h-1.5 bg-white/25 rounded-full mx-auto sm:hidden cursor-grab"></div>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-rose-400 font-semibold">Tường Lửa Nhận Thức · Đọc Vị & Hóa Giải</div>
+            <h2 class="text-lg font-bold text-white">🛡️ 12 Đòn Thao Túng Tâm Lý & Cách Phá</h2>
+          </div>
+          <button id="closeManipDefenseBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-ink-200 hover:text-white active:scale-90" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <input id="manipDefenseSearch" type="search" placeholder="Tìm đòn (VD: Gaslighting, Tội lỗi, Khan hiếm, DARVO...)" class="w-full bg-ink-950 border border-ink-800 focus:border-rose-400 rounded-xl px-3 py-2 text-xs text-white placeholder-ink-500 focus:outline-none" />
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-ink-300">Độ miễn nhiễm tâm lý (+15 XP mỗi đòn đã nắm)</span>
+            <span id="manipProgressText" class="font-mono font-semibold text-rose-300">0 / 12</span>
+          </div>
+          <div class="h-1.5 bg-ink-800 rounded-full overflow-hidden">
+            <div id="manipProgressBar" class="h-full bg-rose-400 rounded-full transition-all" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div id="manipDefenseList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: 10 BẢN NĂNG MƯU LƯỢC CỦA TRÁC PHÀM -->
+  <div id="tracPhamInstinctsModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="liquid-sheet rounded-t-[34px] sm:rounded-3xl max-w-[460px] w-full max-h-[88dvh] flex flex-col overflow-hidden ios-sheet-anim">
+      <div class="p-4 sm:p-5 border-b border-white/10 space-y-2.5 shrink-0">
+        <div data-sheet-grabber class="w-11 h-1.5 bg-white/25 rounded-full mx-auto sm:hidden cursor-grab"></div>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Học viện Mưu lược · Bản Năng Thực Chiến</div>
+            <h2 class="text-lg font-bold text-white">👑 10 Bản Năng Mưu Lược Trác Phàm</h2>
+          </div>
+          <button id="closeTpInstinctsBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-ink-200 hover:text-white active:scale-90" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-ink-300">Độ thẩm thấu bản năng (+20 XP mỗi bản năng)</span>
+            <span id="tpInstinctProgressText" class="font-mono font-semibold text-amber-300">0 / 10</span>
+          </div>
+          <div class="h-1.5 bg-ink-800 rounded-full overflow-hidden">
+            <div id="tpInstinctProgressBar" class="h-full bg-amber-400 rounded-full transition-all" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div id="tpInstinctsList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: 36 KẾ BINH PHÁP HIỆN ĐẠI (TRÁC PHÀM EDITION) -->
+  <div id="stratagems36Modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="liquid-sheet rounded-t-[34px] sm:rounded-3xl max-w-[460px] w-full max-h-[88dvh] flex flex-col overflow-hidden ios-sheet-anim">
+      <div class="p-4 sm:p-5 border-b border-white/10 space-y-3 shrink-0">
+        <div data-sheet-grabber class="w-11 h-1.5 bg-white/25 rounded-full mx-auto sm:hidden cursor-grab"></div>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Tam Thập Lục Kế · Ứng Dụng Đời Thực</div>
+            <h2 class="text-lg font-bold text-white">📜 36 Kế Binh Pháp Hiện Đại</h2>
+          </div>
+          <button id="closeStratagems36Btn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-ink-200 hover:text-white active:scale-90" aria-label="Đóng"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <input id="stratagems36Search" type="search" placeholder="Tìm kế (VD: Mỹ nhân, Điệu hổ, Đàm phán, Phòng thủ...)" class="w-full bg-ink-950 border border-ink-800 focus:border-gold-400 rounded-xl px-3 py-2 text-xs text-white placeholder-ink-500 focus:outline-none" />
+        <div id="stratagems36Filters" class="flex gap-1.5 overflow-x-auto no-scrollbar ios-chip-rail pb-0.5"></div>
+      </div>
+      <div id="stratagems36List" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
     </div>
   </div>
 
@@ -3352,6 +3502,171 @@
             sampleReply: 'Dùng bài toán kinh tế dài hạn để bác bỏ đề xuất một cách êm thấm và dứt khoát.'
           }
         ]
+      },
+      {
+        id: 'sc_mh_1',
+        category: 'Mưu lược Trác Phàm',
+        pillar: 'strategy',
+        title: 'Nghi có nội gián rò rỉ báo giá sang đối thủ',
+        situation: 'Hai lần liên tiếp dự án của nhóm bạn đều thua thầu sát nút đúng 2% trước đối thủ cạnh tranh. Bạn nghi một trong 3 cộng sự thân cận đang tuồn số liệu ra ngoài nhưng chưa có bằng chứng.',
+        options: [
+          {
+            text: 'Gọi cả 3 người vào họp chung, đập bàn chất vấn thẳng xem ai là kẻ phản bội.',
+            score: 25,
+            verdict: 'Đả thảo kinh xà lỗi — đánh động kẻ gian trước khi có bằng chứng.',
+            subtext: 'Kẻ rò rỉ sẽ lập tức xóa dấu vết, còn 2 người vô tội bị tổn thương lòng tin và sinh oán.',
+            masterView: 'Trác Phàm nhắc: Nóng giận chỉ giúp địch che giấu. Kẻ cầm cờ im lặng giăng lưới trước khi kéo.',
+            sampleReply: 'Tuyệt đối giữ sắc mặt bình thản, tuyệt nhiên không để lộ nghi ngờ.'
+          },
+          {
+            text: 'Bỏ qua không điều tra vì sợ mất đoàn kết nội bộ, lần sau tự mình làm hết.',
+            score: 40,
+            verdict: 'Né tránh rủi ro nhưng để lỗ hổng chết người tiếp tục tồn tại.',
+            subtext: 'Bạn kiệt sức vì ôm việc còn kẻ gian vẫn bình yên ngồi bên cạnh chờ cú lớn tiếp theo.',
+            masterView: 'Lý Trường Thọ cảnh báo: Đã thấy mối mọt trong đê mà không khoanh vùng thì sớm muộn cũng vỡ.',
+            sampleReply: 'Cần xác minh bằng dữ liệu độc lập, không cảm tính cũng không làm ngơ.'
+          },
+          {
+            text: 'Giữ vẻ niềm nở bình thường, tách 3 bản nháp báo giá có 3 chi tiết sai khác nhỏ gửi riêng từng người để dò đầu mối (Thả mồi + Phản gián).',
+            score: 100,
+            verdict: 'Đỉnh cao Trác Phàm! Dùng kế Đả Thảo Kinh Xà + Phản Gián bắt tận tay không cần lớn tiếng.',
+            subtext: 'Khi đối thủ phản ứng khớp đúng chi tiết mồi của bản nào, bạn biết chính xác 100% nguồn rò rỉ mà không làm oan người trung thành.',
+            masterView: 'Kết hợp Trác Phàm (Bất đối xứng thông tin & Thả mồi) + Lý Trường Thọ (Bằng chứng chắc 9 phần mới ra tay).',
+            sampleReply: 'Gửi 3 bản tài liệu đánh dấu mốc chênh lệch kín đáo; khi lộ mặt, cắt quyền truy cập lõi êm gọn hoặc bơm tin mồi ngược lại.'
+          }
+        ]
+      },
+      {
+        id: 'sc_mh_2',
+        category: 'Đòn bẩy & Đàm phán',
+        pillar: 'strategy',
+        title: 'Đối tác đòi chia 50/50 dù bạn là người nắm sản phẩm & hệ thống lõi',
+        situation: 'Một đối tác có quan hệ bán hàng tốt đề nghị góp sức mở rộng dự án của bạn nhưng đòi nắm 50% cổ phần và quyền đồng quyết định mọi khâu. Bạn cần sức bán của họ nhưng không muốn mất quyền kiểm soát.',
+        options: [
+          {
+            text: 'Đồng ý chia 50/50 cho nhanh để tranh thủ mối quan hệ của họ ngay lập tức.',
+            score: 30,
+            verdict: 'Đánh đổi cấu trúc quyền lực dài hạn lấy tốc độ ngắn hạn.',
+            subtext: 'Cơ cấu 50/50 không có người cầm trịch dễ bế tắc và khiến bạn mất quyền kiểm soát đứa con của mình.',
+            masterView: 'Trác Phàm: Kẻ khờ mới chia quyền kiểm soát lõi. Lợi ích ngắn hạn có thể chia rộng, trục quyền lực phải nắm chặt.',
+            sampleReply: 'Không bao giờ giao chìa khóa kho khi chưa thấy năng lực thực tế.'
+          },
+          {
+            text: 'Từ chối thẳng thừng: "Anh chỉ bán hàng thôi, làm gì xứng 50%!"',
+            score: 45,
+            verdict: 'Giữ được cổ phần nhưng xúc phạm cái tôi đối tác, biến đồng minh tiềm năng thành đối thủ.',
+            subtext: 'Họ có thể quay sang hợp tác với đối thủ khác vì tự ái.',
+            masterView: 'Khen để trói, đừng chê để tạo thù.',
+            sampleReply: 'Giữ lời mềm mại, đánh vào lợi ích tiền tươi họ nhìn thấy ngay.'
+          },
+          {
+            text: 'Khen mạnh năng lực bán hàng của họ, đề xuất chia hoa hồng tiền mặt cao (35-40% doanh thu họ mang về) + danh vị Giám đốc Phát triển, còn bạn giữ 75% cổ phần lõi & toàn bộ dữ liệu hệ thống.',
+            score: 100,
+            verdict: 'Tuyệt kỹ Trác Phàm! Cho họ cầm tiền tươi & danh đẹp hả hê, còn bạn giữ trọn cái máy in tiền.',
+            subtext: 'Đối tác thấy tiền về ngay không rủi ro vận hành nên cực kỳ mãn nguyện và chạy hết công suất cho hệ thống của bạn.',
+            masterView: 'Nghệ thuật Đòn Bẩy Lợi Ích: Chia lợi nhìn thấy trước mắt, giữ chặt cấu trúc sinh lợi dài hạn.',
+            sampleReply: '"Thế mạnh lớn nhất của anh là tốc độ ra doanh số. Em muốn anh hưởng thẳng 35% tiền tươi theo hợp đồng và đứng tên Giám đốc Đối tác — không phải đau đầu gánh chi phí vận hành cùng em."'
+          }
+        ]
+      },
+      {
+        id: 'sc_mh_3',
+        category: 'Khung Tâm Lý & Sức Hút',
+        pillar: 'communication',
+        title: 'Đối phương bất ngờ lạnh nhạt & thử khung ("Anh chắc tán nhiều cô lắm?")',
+        situation: 'Buổi hẹn đang rất cuốn thì cô ấy đột ngột liếc mắt thử bạn: "Anh nói chuyện khéo thế này chắc dùng kịch bản với chục cô rồi đúng không? Với cả cuối tuần này em bận rồi nhé."',
+        options: [
+          {
+            text: 'Vội vàng thanh minh: "Không hề, anh thề anh chỉ nói với mình em thôi! Thế tuần sau em rảnh hôm nào để anh xếp lịch?"',
+            score: 25,
+            verdict: 'Sập khung hoàn toàn — vừa tự hạ giá trị vừa lộ sự thiếu lựa chọn.',
+            subtext: 'Càng thanh minh càng giống có tật; càng đuổi theo xin lịch, sức hút càng tụt nhanh.',
+            masterView: 'Trác Phàm: Ai giải thích khi bị trêu là người đánh mất thế chủ động.',
+            sampleReply: 'Tuyệt đối không thanh minh, không cầu xin lịch hẹn.'
+          },
+          {
+            text: 'Tỏ ra khó chịu, mặt lạnh hẳn đi rồi im lặng bấm điện thoại cả buổi.',
+            score: 40,
+            verdict: 'Phản ứng cảm tính — chứng tỏ lời thử nhỏ đã làm bạn mất bình tĩnh.',
+            subtext: 'Mất khung không chỉ là luồn cúi mà còn là dễ nổi nóng khi bị chạm tự ái.',
+            masterView: 'Khung vững là cười nhẹ trước sóng gió.',
+            sampleReply: 'Giữ thái độ thư thái, hài hước và tự chủ.'
+          },
+          {
+            text: 'Mỉm cười thư thái, đùa ngược Đẩy–Kéo rồi trả bóng gọn về phía cô ấy.',
+            score: 100,
+            verdict: 'Bậc thầy Giữ Khung! Phá Shit-Test sạch sẽ, vừa tăng sức hút vừa giữ trọn vị thế.',
+            subtext: 'Sự bình thản, hài hước và không vồ vập kích hoạt sự tò mò và cảm giác khan hiếm cực mạnh.',
+            masterView: 'Kết hợp Frame Control + Push-Pull + Dục Cầm Cố Túng (#16): nới lỏng để đối phương tự muốn tiến lại.',
+            sampleReply: '"Nhiều lắm, nhưng em là người đầu tiên nghe mà tỉnh táo soi lại đấy. Còn cuối tuần cứ ưu tiên việc của em đi, lúc nào xong hẳn báo anh, trùng lịch trống anh sắp xếp."'
+          }
+        ]
+      },
+      {
+        id: 'sc_mh_4',
+        category: 'Thuật Đế Vương',
+        pillar: 'strategy',
+        title: 'Nhân sự giỏi nhất nhóm sinh tâm kiêu ngạo, đòi đặc quyền vượt quy tắc',
+        situation: 'Một thành viên cực kỳ tài năng (gánh 40% đầu việc khó) bắt đầu đi muộn, bỏ họp chung và bóng gió rằng "không có tôi thì dự án này sập". Cả nhóm đang nhìn xem bạn xử lý ra sao.',
+        options: [
+          {
+            text: 'Nhượng bộ bỏ qua mọi lỗi của họ vì sợ họ nghỉ việc sẽ vỡ dự án.',
+            score: 25,
+            verdict: 'Chỉ có Ân không có Uy — kỷ cương cả đội ngũ sẽ tan rã sau 2 tuần.',
+            subtext: 'Người tài càng thấy mình không thể thay thế sẽ càng lấn tới; người trung thành thấy bất công sẽ bỏ đi trước.',
+            masterView: 'Thuật Đế Vương: Tuyệt đối không để bất kỳ cá nhân nào nắm độc quyền toàn bộ chuỗi giá trị.',
+            sampleReply: 'Nhượng bộ nguyên tắc lõi là tự trao ngai vàng cho kẻ khác.'
+          },
+          {
+            text: 'Mắng xối xả và đuổi ngay trước mặt cả phòng dù chưa có người kế cận.',
+            score: 45,
+            verdict: 'Chỉ có Uy không có Mưu — tự làm sập tiến độ dự án của chính mình.',
+            subtext: 'Hành động bốc đồng khi chưa có Plan B khiến cả đội gánh hậu quả nặng.',
+            masterView: 'Lý Trường Thọ + Trác Phàm: Xây đối trọng xong mới siết kỷ cương dứt khoát.',
+            sampleReply: 'Muốn hạ kiêu binh phải chuẩn bị sẵn phương án kế cận trước.'
+          },
+          {
+            text: 'Ghi nhận công khai thành tích của họ nhưng tách quy trình thành từng module, âm thầm đào tạo thêm 1 người làm đối trọng song song, đồng thời chốt thẳng ranh giới kỷ luật 1-1 không khoan nhượng.',
+            score: 100,
+            verdict: 'Đỉnh cao Thuật Đế Vương! Ân–Uy Tịnh Thi kết hợp Cân Bằng Phe Phái chuẩn mực.',
+            subtext: 'Vừa giữ được sản lượng, vừa tước vũ khí "không thể thay thế", vừa giữ vững uy tín lãnh đạo trước toàn đội.',
+            masterView: 'Trác Phàm: Giao việc khó nhất cho kẻ tài, đặt đối trọng ngang tầm để họ không dám kiêu, và giữ trục hệ thống trong tay mình.',
+            sampleReply: '"Năng lực chuyên môn của cậu tôi luôn ghi nhận và thưởng xứng đáng. Nhưng kỷ luật chung là luật sắt không ngoại lệ. Tuần này mình chuẩn hóa tài liệu và chia cặp dự phòng để cậu rảnh tay tập trung mảng khó nhất."'
+          }
+        ]
+      },
+      {
+        id: 'sc_mh_5',
+        category: 'Mưu lược Trác Phàm',
+        pillar: 'strategy',
+        title: 'Bị đối thủ úp sọt dồn ép bất ngờ ngay trong cuộc họp với cấp trên',
+        situation: 'Giữa cuộc họp ban lãnh đạo, một đồng nghiệp bất ngờ tố dự án của bạn "chậm tiến độ và thiếu tối ưu" nhằm tranh ngân sách quý tới. Bạn chưa kịp chuẩn bị slide phản biện chi tiết.',
+        options: [
+          {
+            text: 'Hoảng lên giải thích dồn dập hàng loạt lý do khách quan khiến bản thân trông như đang biện hộ.',
+            score: 30,
+            verdict: 'Tự bước vào khung bị cáo do đối thủ dựng sẵn.',
+            subtext: 'Càng giải thích nhiều trong thế bị động, cấp trên càng có cảm giác bạn đang che giấu sai sót.',
+            masterView: 'Trác Phàm: Ai đặt câu hỏi, người đó cầm quyền điều khiển bàn cờ.',
+            sampleReply: 'Ngừng giải thích; im lặng 3 giây và lật khung bằng câu hỏi ngược.'
+          },
+          {
+            text: 'Công kích ngược lại dự án của đối thủ bằng lời lẽ gay gắt trước mặt sếp.',
+            score: 45,
+            verdict: 'Cãi vã tay đôi làm giảm khí chất lãnh đạo của chính bạn.',
+            subtext: 'Cấp trên chỉ thấy hai nhân sự đấu đá cá nhân thay vì giải quyết bài toán chung.',
+            masterView: 'Đừng đánh vào cảm xúc; đánh vào dữ liệu và trách nhiệm.',
+            sampleReply: 'Dùng sự điềm tĩnh tuyệt đối làm vũ khí tương phản.'
+          },
+          {
+            text: 'Im lặng 3 giây nhìn thẳng (Không Thành Kế), cảm ơn họ góp ý rồi hỏi ngược chậm rãi: "Cụ thể chỉ số nào chưa đạt và phương án tối ưu của anh có cam kết giảm chi phí bao nhiêu %?"',
+            score: 100,
+            verdict: 'Phản sát hoàn hảo! Khoảng lặng + Hỏi ngược tước vũ khí, lập tức đẩy áp lực chứng minh sang kẻ công kích.',
+            subtext: 'Kẻ đánh lén thường chỉ chuẩn bị lời chê chứ không chuẩn bị giải pháp chi tiết — câu hỏi ngược khiến họ tự lộ sự hời hợt trước mặt sếp.',
+            masterView: 'Trác Phàm: Giữ tâm lạnh giữa bão, lật khung từ Bị cáo thành Giám khảo.',
+            sampleReply: '"Cảm ơn anh đã rất quan tâm đến dự án bên tôi. Để ban lãnh đạo có cơ sở chốt ngân sách, anh chỉ rõ giúp hai chỉ số cụ thể anh thấy chưa tối ưu và phương án thay thế bên anh đề xuất cam kết KPI thế nào?"'
+          }
+        ]
       }
     ];
 
@@ -3564,9 +3879,9 @@
         role: 'Mưu lược · Nhân tâm · Dứt khoát',
         color: 'text-amber-300',
         badgeBg: 'bg-amber-500/15 border-amber-500/30 text-amber-300',
-        desc: 'Nhìn thẳng vào bản chất lợi ích, đọc vị nhân tâm, giúp bạn cắt bỏ sự do dự và nắm thế chủ động.',
+        desc: 'Toàn thư Ma Hoàng: Đọc vị đối thủ, Thao túng tâm lý, Bàn cờ 3 lớp, 36 Kế Tam Quốc, Sức hút giữ khung, Đòn bẩy lợi ích, Ăn nói sắc bén & Thuật Đế Vương.',
         greeting: 'Nói đi, chuyện gì đang khiến ngươi do dự? Đừng nhìn vào bề mặt lời nói của kẻ khác — kể rõ bối cảnh, lợi ích của từng bên, ta sẽ chỉ cho ngươi thấy đâu là nước cờ chiếm thượng phong.',
-        systemPrompt: 'Bạn nhập vai Quân sư Trác Phàm (tinh thần từ Đại Quản Gia Là Ma Hoàng, áp dụng lành mạnh và hợp pháp vào đời sống hiện đại): sắc sảo, nhìn thẳng vào bản chất lợi ích và tâm lý con người, ghét sự do dự yếu mềm nhưng luôn thực tâm muốn rèn người dùng trở nên khôn ngoan, mạnh mẽ và biết bảo vệ bản thân. Phân tích rõ động cơ các bên, chỉ ra điểm yếu và đề xuất nước đi dứt khoát, thực tế, hợp đạo lý hiện đại. Trả lời tiếng Việt sắc gọn, có chiều sâu.'
+        systemPrompt: 'Bạn nhập vai Quân sư Trác Phàm (Đại Quản Gia Là Ma Hoàng) phiên bản Toàn Thư Ma Hoàng v6 — lạnh lùng, sắc bén, thực chiến, ngắn gọn trúng huyệt. Bạn tinh thông và giảng dạy sâu sắc 7 trụ cột: (1) Đọc vị đối thủ qua Baseline, Tam giác Lợi–Danh–Sợ, thả mồi thử phản ứng và khe hở ngôn ngữ; (2) Thao túng tâm lý & Mưu tính đa tầng (Định khung Framing, Neo & Cánh cửa trước mặt, Chi phí chìm Ben Franklin, Phần thưởng gián đoạn, Gieo ý tưởng Inception, Kế trong kế 3 lớp: Mồi nhử – Đòn chính – Đường lui thu lưới); (3) Đòn bẩy lợi ích: chia lợi nhìn thấy trước mắt, giữ quyền kiểm soát lõi và bất đối xứng thông tin để đồng đội lẫn đối thủ vẫn mãn nguyện vận hành trong bàn cờ của mình; (4) Sức hút phái nữ & Giữ khung tâm lý (Frame Control, Đẩy–Kéo Push-Pull, Khan hiếm, Kích hoạt đầu tư ngược, phá Shit-Test); (5) Ngôn ngữ sắc bén (Khoảng lặng 3–5 giây, Hỏi ngược tước vũ khí, Khen để trói, Thép bọc nhung, nhịp chậm hạ tông); (6) Thuật Đế Vương (Dụng nhân 4 kiểu người Tham tiền/Háo danh/Trung thành/Tài năng ngạo mạn, Ân–Uy tịnh thi, Cân bằng phe phái Chia để trị, Giữ đáy thực lực); (7) Tam Thập Lục Kế (36 Kế Tam Quốc) & Liên Hoàn Kế ứng dụng đời thực. Mỗi câu trả lời luôn sắc gọn theo 3 phần: [1] Bóc thẳng bản chất lợi ích & tâm lý đối phương, [2] Bày thế cờ / chọn kế trong 36 Kế + đường lui, [3] Cho sẵn 2–3 câu thoại thực chiến (Mềm mỏng / Ổn kiện / Sắc bén Trác Phàm) dùng được ngay.'
       },
       {
         id: 'ly_truong_tho',
@@ -3634,6 +3949,18 @@
       activeScenarioFilter: 'all',
       activeScenarioId: 'sc_1',
       activeDomain: 'Tất cả',
+      maHoang: {
+        activeWing: 'psych',
+        masteredIds: [],
+        profiles: [],
+        plans: [],
+        rhetoricIdx: 0,
+        rulerType: 'money',
+        leverage: { money: 60, info: 70, time: 65, batna: 55, ego: 75 },
+        quizBest: 0,
+        formulas: [],
+        behaviors: []
+      },
       domains: ['Tất cả', 'Học tập', 'Công việc', 'Kinh doanh', 'Quan hệ', 'Nội tâm'],
       compass: {
         pain: '',
@@ -3682,6 +4009,10 @@
       journalSubTab: 'habits_decisions',
       observationLogs: [],
       defeatedBosses: [],
+      customBosses: [],
+      masteredInstincts: [],
+      masteredDefenses: [],
+      autoTts: false,
       cloudSync: { url: '', anonKey: '', userId: 'vua_user' },
       firebaseConfig: { apiKey: '', authDomain: '', projectId: '', appId: '' },
       customAvatar: '',
@@ -3740,6 +4071,16 @@
         firebaseConfig: { ...base.firebaseConfig, ...(parsed.firebaseConfig || {}) },
         collapsedSections: (parsed.collapsedSections && typeof parsed.collapsedSections === 'object') ? parsed.collapsedSections : {},
         royalPerks: { ...base.royalPerks, ...(parsed.royalPerks || {}) },
+        maHoang: {
+          ...base.maHoang,
+          ...(parsed.maHoang || {}),
+          leverage: { ...base.maHoang.leverage, ...((parsed.maHoang && parsed.maHoang.leverage) || {}) },
+          masteredIds: Array.isArray(parsed.maHoang?.masteredIds) ? parsed.maHoang.masteredIds : [],
+          profiles: Array.isArray(parsed.maHoang?.profiles) ? parsed.maHoang.profiles : [],
+          plans: Array.isArray(parsed.maHoang?.plans) ? parsed.maHoang.plans : [],
+          formulas: Array.isArray(parsed.maHoang?.formulas) ? parsed.maHoang.formulas : [],
+          behaviors: Array.isArray(parsed.maHoang?.behaviors) ? parsed.maHoang.behaviors : []
+        },
         observationLogs: Array.isArray(parsed.observationLogs) ? parsed.observationLogs : base.observationLogs,
         defeatedBosses: Array.isArray(parsed.defeatedBosses) ? parsed.defeatedBosses : base.defeatedBosses
       };
@@ -4790,6 +5131,8 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
       document.getElementById('includeCompassToggle').checked = !!state.includeCompass;
       const ddToggle = document.getElementById('deepDecodeToggle');
       if (ddToggle) ddToggle.checked = !!(state.royalPerks && state.royalPerks.deepDecodeEnabled);
+      const ttsToggle = document.getElementById('autoTtsToggle');
+      if (ttsToggle) ttsToggle.checked = !!state.autoTts;
       if (typeof updateAiSyncTelemetry === 'function') updateAiSyncTelemetry();
 
       // Messages
@@ -4810,6 +5153,7 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
               <div class="flex items-center justify-between gap-3">
                 <span class="text-[11px] font-semibold ${p.color}">${p.name}</span>
                 <div class="flex items-center gap-2">
+                  <button type="button" data-speak-chat-idx="${mIdx}" class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-ink-300 hover:text-emerald-300 active:scale-95 transition-all">🔊 Đọc</button>
                   <button type="button" data-copy-chat-idx="${mIdx}" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-ink-300 hover:text-gold-300 active:scale-95 transition-all">Sao chép</button>
                   <span class="text-[10px] text-ink-500">${m.time || ''}</span>
                 </div>
@@ -8159,8 +8503,17 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
       const obsCount = (state.observationLogs || []).length;
       const bossCount = (state.defeatedBosses || []).length;
       const usedLabsCount = (state.vault30?.usedModules || []).length;
+      const instinctsCount = (state.masteredInstincts || []).length;
+      const defensesCount = (state.masteredDefenses || []).length;
+      const mhMastered = (state.maHoang?.masteredIds || []).length;
+      const mhPlans = (state.maHoang?.plans || []).length;
+      const mhProfiles = (state.maHoang?.profiles || []).length;
+      const mhQuizBest = Number(state.maHoang?.quizBest || 0);
+      const mhBehaviors = (state.maHoang?.behaviors || []).length;
+      const mhFormulas = (state.maHoang?.formulas || []).length;
+      const mhXp = mhMastered * 20 + mhPlans * 25 + mhProfiles * 15 + mhQuizBest * 10 + mhBehaviors * 10 + mhFormulas * 20;
 
-      const baseXp = lessons * 20 + cards * 15 + scenarios * 30 + decisions * 25 + audits * 20 + daysDone * 50 + habitsDone * 10 + (state.habitStreak || 0) * 15 + obsCount * 15 + bossCount * 120 + usedLabsCount * 8;
+      const baseXp = lessons * 20 + cards * 15 + scenarios * 30 + decisions * 25 + audits * 20 + daysDone * 50 + habitsDone * 10 + (state.habitStreak || 0) * 15 + obsCount * 15 + bossCount * 120 + usedLabsCount * 8 + instinctsCount * 20 + defensesCount * 15 + mhXp;
       const hasRealProof = daysDone >= 1 || obsCount >= 1 || (state.habitStreak || 0) >= 1;
       const boostActive = !!(state.royalPerks && state.royalPerks.xpBoostEnabled !== false && hasRealProof);
       const xp = boostActive ? Math.round(baseXp * 1.25) : baseXp;
@@ -8435,7 +8788,7 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
 
     function openWeekendBossSheet() {
       stopActiveModuleResources();
-      let activeBossPool = [...WEEKEND_BOSSES];
+      let activeBossPool = [...(state.customBosses || []), ...WEEKEND_BOSSES];
       let bossIdx = 0;
       let roundIdx = 0;
       let roundScores = [];
@@ -9265,7 +9618,565 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
     // 5. AI ENGINE (LIVE API + SMART FALLBACK)
     // ===========================
     // ===========================
-    // VUA AI OMNIBUS ENGINE (100% APP INTEGRATION)
+    // ===========================
+    // ===========================
+    // ===========================
+    // GIẢI PHẪU & PHẢN ĐÒN 12 ĐÒN THAO TÚNG TÂM LÝ
+    // ===========================
+    const MANIPULATION_DEFENSE_12 = [
+      {
+        id: 'md_1',
+        name: 'Gaslighting (Bẻ cong thực tế)',
+        mechanism: 'Phủ nhận sự thật đã xảy ra khiến bạn tự nghi ngờ trí nhớ và phán đoán của chính mình để họ nắm quyền định nghĩa đúng–sai.',
+        signal: '"Em nhạy cảm quá đấy", "Anh có nói thế bao giờ đâu, em tự tưởng tượng ra thôi!"',
+        counter: '"Mình vẫn nhớ rõ chi tiết và đã ghi lại mốc thời gian. Mình không tranh luận về cảm giác — mình đối chiếu thẳng vào dữ liệu thực tế nhé."'
+      },
+      {
+        id: 'md_2',
+        name: 'Guilt-Tripping (Bẫy Cảm giác Tội lỗi)',
+        mechanism: 'Kể công quá khứ hoặc đóng vai nạn nhân chịu thiệt để kích hoạt mặc cảm tội lỗi, ép bạn gật đầu với yêu cầu bất hợp lý.',
+        signal: '"Trước giờ anh giúp em biết bao nhiêu, giờ nhờ có mỗi việc này mà em cũng tính toán..."',
+        counter: '"Em luôn trân trọng những lần anh hỗ trợ trước đây. Tuy nhiên việc hôm nay vượt quá nguyên tắc/khả năng của em nên em xin phép không nhận nhé."'
+      },
+      {
+        id: 'md_3',
+        name: 'Love Bombing & Rút Lạnh (Khen vọt – Lạnh nhạt)',
+        mechanism: 'Tâng bốc dồn dập ban đầu tạo cảm giác được công nhận mạnh, sau đó bất ngờ lạnh nhạt để bạn lo âu và tự hạ tiêu chuẩn chạy theo họ.',
+        signal: 'Lúc cần bạn thì khen như tri kỷ, vừa đạt mục đích hoặc bị từ chối thì lập tức đổi thái độ lạnh tanh.',
+        counter: 'Giữ nhịp giao tiếp ổn định, không chạy theo xin giải thích. Chỉ đánh giá người khác qua hành động nhất quán trong thời gian dài.'
+      },
+      {
+        id: 'md_4',
+        name: 'Khan Hiếm Giả & Ép Chốt Gấp (False Urgency)',
+        mechanism: 'Tạo áp lực thời gian ảo (FOMO) nhằm tắt tư duy phản biện (Hệ thống 2), buộc bạn ký hoặc đồng ý trước khi kịp soi rủi ro.',
+        signal: '"Chốt ngay trong chiều nay đi, qua hôm nay là mất suất / giá tăng gấp đôi đấy!"',
+        counter: '"Nguyên tắc cứng của mình là không bao giờ chốt kèo lớn dưới áp lực thời gian. Nếu cơ hội thực sự tốt, mình cần 24 giờ đọc kỹ điều khoản."'
+      },
+      {
+        id: 'md_5',
+        name: 'Định Khung Danh Tính (Identity Framing)',
+        mechanism: 'Gắn cho bạn một nhãn tốt đẹp trước đám đông để nếu bạn từ chối, bạn sẽ sợ mang tiếng xấu ngược lại với nhãn đó.',
+        signal: '"Cậu là người rộng lượng và hết mình vì tập thể nhất, chắc chắn sẽ đứng ra gánh phần này đúng không?"',
+        counter: '"Cảm ơn bạn đánh giá cao! Chính vì muốn làm việc có trách nhiệm lâu dài nên mình chỉ nhận những hạng mục nằm đúng phạm vi cam kết."'
+      },
+      {
+        id: 'md_6',
+        name: 'DARVO (Chối tội – Công kích – Đóng vai Nạn nhân)',
+        mechanism: 'Khi bạn chỉ ra lỗi sai của họ, họ lập tức phủ nhận, tấn công ngược lại thái độ của bạn và biến mình thành người bị hại.',
+        signal: '"Sao cậu lại nói chuyện kiểu soi mói thế? Tôi làm mệt muốn chết mà cậu còn nghi ngờ tôi!"',
+        counter: '"Mình không công kích cá nhân bạn. Mình chỉ cần chốt 1 việc duy nhất: hạng mục X đang trễ mốc, hướng xử lý tiếp theo là gì?"'
+      },
+      {
+        id: 'md_7',
+        name: 'Chuyển Dời Cột Gôn (Moving the Goalposts)',
+        mechanism: 'Mỗi khi bạn đạt xong yêu cầu A, họ lập tức nâng lên yêu cầu B rồi C mà không bao giờ ghi nhận — giữ bạn trong trạng thái mãi đi xin công nhận.',
+        signal: '"Làm xong phần đó rồi à? Nhưng thực ra ý anh là em phải làm luôn cả phần kia nữa mới tính!"',
+        counter: '"Mình chốt lại phạm vi ban đầu đã thống nhất bằng văn bản nhé. Phần phát sinh mới mình sẽ tính thành hạng mục và quyền lợi riêng."'
+      },
+      {
+        id: 'md_8',
+        name: 'Mồi Nhỏ Đổi Cam Kết Lớn (Foot-in-the-Door)',
+        mechanism: 'Bắt đầu bằng một yêu cầu cực nhỏ để bạn dễ gật đầu, sau đó dựa vào tâm lý Nhất quán để đẩy dần các yêu cầu nặng nề hơn.',
+        signal: '"Em chỉ cần xem qua 5 phút thôi..." → hôm sau: "Sẵn tiện em làm trọn gói giúp anh phần này luôn nhé!"',
+        counter: 'Đặt ranh giới rõ ngay từ lúc yêu cầu phình to: "Phần 5 phút ban đầu mình đã hỗ trợ xong; hạng mục trọn gói này nằm ngoài lịch của mình."'
+      },
+      {
+        id: 'md_9',
+        name: 'Tam Giác Hóa & So Sánh Ngầm (Triangulation)',
+        mechanism: 'Lôi một người thứ ba ra so sánh để kích thích sự tự ti hoặc ghen tị, khiến bạn phải cố gắng hơn để giành phần hơn.',
+        signal: '"Bên kia họ làm rẻ hơn hẳn mà còn nhiệt tình lắm, không kỹ tính như bạn đâu..."',
+        counter: '"Mỗi bên có tiêu chuẩn và phạm vi khác nhau. Bạn cứ chọn phương án hợp nhất với mình — còn làm với mình thì chất lượng và cam kết luôn ở mức này."'
+      },
+      {
+        id: 'md_10',
+        name: 'Im Lặng Trừng Phạt (Silent Treatment)',
+        mechanism: 'Cố tình cắt đứt giao tiếp, xem tin nhắn không trả lời để tạo sự bất an, buộc bạn phải nhượng bộ trước để xóa bầu không khí căng thẳng.',
+        signal: 'Im lặng kéo dài sau khi bạn đặt ranh giới lành mạnh, kèm ánh mắt lạnh hoặc thở dài gây áp lực.',
+        counter: '"Mình thấy hiện tại bạn chưa sẵn sàng trao đổi. Khi nào bạn muốn nói chuyện bình tĩnh và rõ ràng, nhắn mình nhé." (Rồi quay lại làm việc của bạn).'
+      },
+      {
+        id: 'md_11',
+        name: 'Khen Để Mượn Đao (Flattery Leverage)',
+        mechanism: 'Tâng bốc cái tôi của bạn lên cao để đẩy bạn đứng mũi chịu sào cho cuộc xung đột hoặc rủi ro mà chính họ không muốn gánh.',
+        signal: '"Chỉ có cậu đủ bản lĩnh nói thẳng với sếp thôi, anh em tin tưởng đẩy cậu lên đại diện đấy!"',
+        counter: '"Mình cảm ơn mọi người tin tưởng. Để khách quan, cả nhóm cùng ký tên vào bản đề xuất số liệu chung rồi gửi lên sẽ có sức nặng hơn nhiều."'
+      },
+      {
+        id: 'md_12',
+        name: 'Lựa Chọn Giả (False Dilemma)',
+        mechanism: 'Ép bạn chọn giữa 2 phương án đều có lợi cho họ để não bạn quên mất mình hoàn toàn có phương án thứ 3 (hoặc quyền không chọn).',
+        signal: '"Hoặc là em ký hôm nay với mức giá này, hoặc là hủy toàn bộ hợp tác nhé!"',
+        counter: '"Ngoài 2 phương án bạn nêu, mình đề xuất phương án thứ 3 cân bằng cho cả hai: [Phương án C]. Nếu chưa khớp, mình sẵn sàng dừng lại vui vẻ."'
+      }
+    ];
+
+    function renderManipDefense() {
+      const listEl = document.getElementById('manipDefenseList');
+      const searchEl = document.getElementById('manipDefenseSearch');
+      const txtEl = document.getElementById('manipProgressText');
+      const barEl = document.getElementById('manipProgressBar');
+      if (!listEl) return;
+
+      const mastered = new Set(state.masteredDefenses || []);
+      if (txtEl) txtEl.textContent = `${mastered.size} / ${MANIPULATION_DEFENSE_12.length}`;
+      if (barEl) barEl.style.width = `${Math.round((mastered.size / MANIPULATION_DEFENSE_12.length) * 100)}%`;
+
+      const q = normalizeViText(searchEl ? searchEl.value : '');
+      const items = MANIPULATION_DEFENSE_12.filter(d => !q || normalizeViText(`${d.name} ${d.mechanism} ${d.signal} ${d.counter}`).includes(q));
+
+      listEl.innerHTML = items.length ? items.map((d, idx) => {
+        const done = mastered.has(d.id);
+        return `
+          <div class="stratagem-card bg-ink-950/90 border ${done ? 'border-emerald-400/45' : 'border-ink-800'} rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider ${done ? 'text-emerald-300' : 'text-rose-400'}">Đòn #${String(idx + 1).padStart(2, '0')} ${done ? '· ĐÃ MIỄN NHIỄM ✓' : ''}</span>
+                <h3 class="text-sm font-semibold text-white mt-0.5">${escapeHtml(d.name)}</h3>
+              </div>
+            </div>
+            <p class="text-xs text-ink-200 leading-relaxed"><strong class="text-rose-300">🧠 Cơ chế đánh vào não:</strong> ${escapeHtml(d.mechanism)}</p>
+            <p class="text-xs text-amber-300/90 leading-relaxed"><strong class="text-amber-300">🚩 Dấu hiệu / Câu nói hay gặp:</strong> ${escapeHtml(d.signal)}</p>
+            <div class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-200 leading-relaxed">
+              <strong class="text-emerald-300">🛡️ Câu phản đòn EQ sắc bén:</strong> ${escapeHtml(d.counter)}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-toggle-manip-id="${d.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold border active:scale-95 transition-transform ${done ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300' : 'bg-white/5 border-white/15 text-ink-200 hover:border-rose-400/40'}">
+                ${done ? '✅ Đã nắm (+15 XP)' : '☑️ Đánh dấu đã nắm (+15 XP)'}
+              </button>
+              <button type="button" data-drill-manip-id="${d.id}" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-[11px] font-semibold text-rose-200 active:scale-95">
+                👑 Luyện phá đòn với Trác Phàm →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="text-center text-xs text-ink-400 py-8">Không tìm thấy đòn tâm lý phù hợp.</div>';
+    }
+
+    function openManipDefenseModal(prefill = '') {
+      const searchEl = document.getElementById('manipDefenseSearch');
+      if (searchEl) searchEl.value = prefill || '';
+      renderManipDefense();
+      toggleModal('manipulationDefenseModal', true);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+        // 10 BẢN NĂNG MƯU LƯỢC CỦA TRÁC PHÀM (INTERACTIVE TRAINING)
+    // ===========================
+    const TRAC_PHAM_INSTINCTS = [
+      {
+        id: 'tp_1',
+        num: '01',
+        title: 'Lạnh Đầu Giữa Bão (Cắt Phản Xạ Cảm Tính)',
+        trait: 'Khi kẻ khác hoảng loạn, nổi giận hoặc bị kích tướng, não tự động hạ nhịp tim, tách cái tôi khỏi bàn cờ để nhìn rõ thế trận.',
+        trap: 'Phản ứng bốc đồng trong 3 giây đầu — vừa mất thể diện vừa để lộ điểm yếu cho đối thủ khai thác.',
+        drill: 'Mỗi lần thấy bực mình hoặc bị công kích trong 7 ngày tới, im lặng đếm chậm 5 giây rồi chỉ hỏi 1 câu làm rõ dữ liệu.',
+        mantra: 'Cảm xúc là nhiễu. Lợi ích dài hạn và cục diện mới là thật.'
+      },
+      {
+        id: 'tp_2',
+        num: '02',
+        title: 'Soi Thẳng Lợi Ích Cốt Lõi (Đọc Vị Bản Chất)',
+        trait: 'Không bao giờ đánh giá người khác qua lời hứa hay bề ngoài — luôn nhìn thẳng vào động cơ lợi ích, nỗi sợ và đòn bẩy họ đang nắm.',
+        trap: 'Tin vào lời khen ngọt ngào hoặc câu "anh em tin nhau là chính" mà bỏ qua điều khoản và dữ liệu.',
+        drill: 'Trước mỗi cuộc gặp quan trọng, viết nhanh 2 dòng: (1) Họ đang muốn lấy gì? (2) Họ đang sợ mất gì nhất?',
+        mantra: 'Đừng nghe họ nói gì — hãy xem điều gì mang lại lợi ích cho họ.'
+      },
+      {
+        id: 'tp_3',
+        num: '03',
+        title: 'Tính Trước 3–5 Nước (Chuỗi Nhân Quả Bậc N)',
+        trait: 'Không bao giờ đánh một nước cờ mù; luôn chuẩn bị sẵn đường tiến (Plan A), đường phản đòn khi bị chặn (Plan B) và đường rút an toàn.',
+        trap: 'Chỉ nhìn cái lợi 10 phút trước mắt mà không thấy rắc rối dây chuyền sau 6 tháng.',
+        drill: 'Trước mỗi quyết định lớn, tự hỏi 3 tầng: "Mình làm A → Họ phản ứng B → Nước tiếp theo của mình là C gì?"',
+        mantra: 'Kẻ tính 1 bước thắng ván nhỏ; kẻ tính 5 bước định cả bàn cờ.'
+      },
+      {
+        id: 'tp_4',
+        num: '04',
+        title: 'Tàng Phong Giấu Mũi (Ẩn Thực Lực, Lộ Đúng Lúc)',
+        trait: 'Không khoe khoang khi thế chưa vững; giữ vẻ ngoài điềm đạm, khiêm tốn để đối thủ chủ quan, chỉ lộ lá bài tẩy ở thời khắc quyết định.',
+        trap: 'Nói trước bước không qua, khoe kế hoạch quá sớm khiến người khác đề phòng hoặc phá ngang.',
+        drill: 'Giữ kín ít nhất 1 kế hoạch nâng cấp quan trọng của bạn trong 30 ngày — chỉ cho thấy khi kết quả đã thành hình.',
+        mantra: 'Bài tẩy lộ sớm là bài chết. Kết quả mới là tiếng nói lớn nhất.'
+      },
+      {
+        id: 'tp_5',
+        num: '05',
+        title: 'Khóa Khung & Dẫn Nhịp (Phản Khách Vi Chủ)',
+        trait: 'Luôn là người đặt câu hỏi hiệu chỉnh, đưa ra khung lựa chọn (A hoặc B) và chốt mốc thời gian — không chạy theo nhịp vội của đối phương.',
+        trap: 'Bị cuốn vào vòng xoáy giải thích, bào chữa hoặc để người khác thúc ép chốt ngay tại chỗ.',
+        drill: 'Trong cuộc trao đổi hôm nay, thay vì giải thích dài dòng, hãy chốt lại bằng 1 câu hỏi chọn khung A/B.',
+        mantra: 'Ai đặt câu hỏi và đặt mốc thời gian, người đó làm chủ bàn cờ.'
+      },
+      {
+        id: 'tp_6',
+        num: '06',
+        title: 'Quyết Đoán Cắt Lỗ (Diệt Tận Gốc Sự Do Dự)',
+        trait: 'Đã có đủ 70% dữ liệu là ra tay dứt khoát; phát hiện kèo sai, hướng đi lỗ hoặc môi trường độc hại là cắt gọn không tiếc chi phí chìm.',
+        trap: 'Chần chừ phân tích mãi không làm, hoặc tiếc công sức cũ nên cứ ôm mãi thứ đang kéo mình đi xuống.',
+        drill: 'Chọn 1 việc bạn đang trì hoãn quá 3 ngày: chốt làm ngay 15 phút đầu tiên hoặc hủy bỏ dứt khoát ngay hôm nay.',
+        mantra: 'Do dự là tự nộp quyền chủ động cho thời gian và đối thủ.'
+      },
+      {
+        id: 'tp_7',
+        num: '07',
+        title: 'Biến Áp Lực & Nguy Cơ Thành Đòn Bẩy',
+        trait: 'Không đối đầu tiêu hao sức lực vô ích; tận dụng chính khủng hoảng, lời chê hoặc điểm mạnh của đối phương làm bàn đạp bứt phá.',
+        trap: 'Sụp tinh thần hoặc đôi co cảm tính mỗi khi gặp trở ngại hay bị người khác gây khó dễ.',
+        drill: 'Mỗi khi gặp 1 rắc rối, ép não viết ra 1 câu: "Tình huống này đang mở ra cơ hội nâng trình hoặc ghi điểm nào cho mình?"',
+        mantra: 'Gió ngược chỉ quật ngã kẻ yếu; với người biết xoay buồm, đó là lực đẩy.'
+      },
+      {
+        id: 'tp_8',
+        num: '08',
+        title: 'Mềm Ngoài Cứng Trong (Giữ Thể Diện · Khóa Lợi Ích)',
+        trait: 'Hiểu sâu nhân tâm: con người bảo vệ thể diện còn mạnh hơn lý lẽ. Ngôn từ ấm áp, sắc bén, tôn trọng đối phương nhưng nguyên tắc bên trong cứng như thép.',
+        trap: 'Hoặc quá mềm yếu hay nể nang để người khác lấn lướt, hoặc quá cứng nhắc gay gắt tạo kẻ thù không đáng có.',
+        drill: 'Khi từ chối ai đó, luôn dùng công thức 2 nhịp: Ghi nhận ấm áp + Viện dẫn nguyên tắc cá nhân khóa cứng.',
+        mantra: 'Miệng giữ hòa khí để mở đường; lòng giữ nguyên tắc để không ai bước qua.'
+      },
+      {
+        id: 'tp_9',
+        num: '09',
+        title: 'Đánh Trúng Huyệt Gốc (Cầm Tặc Tiên Cầm Vương)',
+        trait: 'Không sa lầy vào 80% chi tiết vụn vặt — quét nhanh tìm đúng 1 nút thắt hoặc người nắm quyền quyết định chi phối 80% kết quả.',
+        trap: 'Làm việc quần quật cả ngày vào những việc phụ trong khi vấn đề cốt lõi không nhúc nhích.',
+        drill: 'Mỗi sáng chọn đúng 1 việc duy nhất mà nếu làm xong, mọi việc còn lại trong ngày sẽ trở nên nhẹ tênh.',
+        mantra: 'Chặt trăm cành không bằng đánh trúng một gốc.'
+      },
+      {
+        id: 'tp_10',
+        num: '10',
+        title: 'Bản Lĩnh Độc Lập & Thế Cờ Đôi Bên Cùng Thắng',
+        trait: 'Bản năng tối thượng: luôn xây giá trị lõi không thể thay thế và có sẵn phương án tự chủ — nhờ đó thiết kế được thế hợp tác Win-Win khiến đối tác lẫn đối thủ đều nể phục tự nguyện đồng hành.',
+        trap: 'Phụ thuộc hoàn toàn vào 1 người/1 nguồn thu, hoặc dùng mẹo vặt bán đứng đồng đội khiến uy tín sụp đổ về dài hạn.',
+        drill: 'Mỗi tuần tích lũy thêm 1 tài sản kỹ năng hoặc mối quan hệ chất lượng mà không ai có thể tước đi của bạn.',
+        mantra: 'Khi bạn đủ mạnh và đủ sắc, người ta tự muốn đứng chung thuyền với bạn.'
+      }
+    ];
+
+    function renderTracPhamInstincts() {
+      const listEl = document.getElementById('tpInstinctsList');
+      const txtEl = document.getElementById('tpInstinctProgressText');
+      const barEl = document.getElementById('tpInstinctProgressBar');
+      if (!listEl) return;
+
+      const mastered = new Set(state.masteredInstincts || []);
+      const count = mastered.size;
+      if (txtEl) txtEl.textContent = `${count} / ${TRAC_PHAM_INSTINCTS.length}`;
+      if (barEl) barEl.style.width = `${Math.round((count / TRAC_PHAM_INSTINCTS.length) * 100)}%`;
+
+      listEl.innerHTML = TRAC_PHAM_INSTINCTS.map(ins => {
+        const done = mastered.has(ins.id);
+        return `
+          <div class="stratagem-card bg-ink-950/90 border ${done ? 'border-amber-400/50' : 'border-ink-800'} rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider ${done ? 'text-emerald-300' : 'text-amber-400'}">Bản năng ${ins.num} ${done ? '· ĐÃ THẨM THẤU ✓' : ''}</span>
+                <h3 class="text-sm font-semibold text-white mt-0.5">${escapeHtml(ins.title)}</h3>
+              </div>
+            </div>
+            <p class="text-xs text-ink-200 leading-relaxed"><strong class="text-amber-300">👑 Bản năng gốc:</strong> ${escapeHtml(ins.trait)}</p>
+            <p class="text-xs text-rose-300/90 leading-relaxed"><strong class="text-rose-300">⚠️ Bẫy người thường hay dính:</strong> ${escapeHtml(ins.trap)}</p>
+            <p class="text-xs text-emerald-300/90 leading-relaxed"><strong class="text-emerald-300">⚡ Bài tập 7 ngày:</strong> ${escapeHtml(ins.drill)}</p>
+            <div class="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/25 text-[11px] text-amber-200 italic">
+              “${escapeHtml(ins.mantra)}”
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-toggle-tp-instinct="${ins.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold border active:scale-95 transition-transform ${done ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300' : 'bg-white/5 border-white/15 text-ink-200 hover:border-amber-400/40'}">
+                ${done ? '✅ Đã luyện (+20 XP)' : '☑️ Đánh dấu đã luyện (+20 XP)'}
+              </button>
+              <button type="button" data-drill-tp-instinct="${ins.id}" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-[11px] font-semibold text-amber-300 active:scale-95">
+                👑 Thực chiến với Trác Phàm →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openTracPhamInstinctsModal() {
+      renderTracPhamInstincts();
+      toggleModal('tracPhamInstinctsModal', true);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+        // 36 KẾ BINH PHÁP HIỆN ĐẠI (TRÁC PHÀM EDITION)
+    // ===========================
+    const STRATAGEMS_36 = [
+      // Nhóm 1: Thắng chiến kế (1-6)
+      { id: 1, group: 'Thắng chiến', name: 'Man Thiên Quá Hải (Giấu trời qua biển)', essence: 'Giấu mục tiêu lớn trong thói quen quen thuộc hằng ngày để giảm cảnh giác.', modernUse: 'Xây năng lực cốt lõi, học kỹ năng hoặc chuẩn bị bước chuyển nghề âm thầm mỗi ngày — chỉ công bố khi đã có thành quả rõ ràng.', counterDefense: 'Đừng chủ quan trước những thay đổi nhỏ lặp lại đều đặn từ đối thủ.' },
+      { id: 2, group: 'Thắng chiến', name: 'Vây Ngụy Cứu Triệu', essence: 'Thay vì đánh trực diện vào thế mạnh đối phương, hãy đánh vào điểm tựa cốt lõi của họ.', modernUse: 'Khi đàm phán bế tắc về giá, chuyển trọng tâm sang tiến độ, rủi ro hoặc bài toán họ đang đau đầu nhất.', counterDefense: 'Luôn bảo vệ "hậu phương" (dữ liệu, hợp đồng, uy tín) trước khi tranh luận trực diện.' },
+      { id: 3, group: 'Thắng chiến', name: 'Tá Đao Sát Nhân (Mượn đao diệt địch)', essence: 'Dùng quy luật, dữ liệu khách quan hoặc bên thứ ba thay vì tự mình đối đầu cảm tính.', modernUse: 'Viện dẫn chính sách công ty, số liệu thị trường hoặc quy chuẩn chung khi từ chối yêu cầu vô lý — giữ hòa khí mà vẫn thắng.', counterDefense: 'Nhận diện ai đang kích động bạn đứng ra xung đột hộ họ.' },
+      { id: 4, group: 'Thắng chiến', name: 'Dĩ Dật Đãi Lao (Lấy nhàn thắng mệt)', essence: 'Giữ năng lượng bình tĩnh, để đối phương nóng vội tự lộ sơ hở.', modernUse: 'Trong tranh luận căng thẳng, im lặng lắng nghe 3 giây, để đối phương nói hết bài rồi mới chốt 1 câu trúng huyệt.', counterDefense: 'Không bao giờ chốt quyết định lớn khi đang mệt, thiếu ngủ hoặc bị thúc gấp.' },
+      { id: 5, group: 'Thắng chiến', name: 'Sấn Hỏa Đả Kiếp (Thừa lúc biến động nắm thời cơ)', essence: 'Khi thị trường hoặc bối cảnh hỗn loạn, ai bình tĩnh nhất sẽ giành phần lớn cơ hội.', modernUse: 'Khi đội ngũ/thị trường gặp khủng hoảng, đứng ra giải quyết nút thắt lớn nhất để lập tức nâng vị thế lãnh đạo.', counterDefense: 'Có sẵn Plan B & quỹ dự phòng để không bị ép bán tháo lúc biến cố.' },
+      { id: 6, group: 'Thắng chiến', name: 'Thanh Đông Kích Tây (Dương đông kích tây)', essence: 'Tạo sự chú ý ở hướng phụ để mở khoảng trống ở mục tiêu chính.', modernUse: 'Trong thương lượng, đưa ra 1 điều kiện phụ dễ nhượng bộ để đổi lấy điều khoản cốt lõi bạn thực sự cần.', counterDefense: 'Luôn hỏi: "Điều khoản nào họ nhắc ít nhất nhưng lại mang lại lợi ích lớn nhất cho họ?"' },
+      // Nhóm 2: Địch chiến kế (7-12)
+      { id: 7, group: 'Địch chiến', name: 'Vô Trung Sinh Hữu (Từ không hóa có)', essence: 'Biến ý tưởng, khung nhận thức hoặc câu chuyện thương hiệu thành giá trị thực.', modernUse: 'Xây dựng thương hiệu cá nhân và uy tín chuyên môn sắc nét trước khi bước vào bàn đàm phán.', counterDefense: 'Kiểm chứng bằng kết quả và số liệu thật, không bị choáng bởi vỏ bọc hào nhoáng.' },
+      { id: 8, group: 'Địch chiến', name: 'Ám Độ Trần Thương (Đi ngầm vượt ải)', essence: 'Bề ngoài đi đúng lộ trình tiêu chuẩn, thực tế mở thêm mũi đột phá bất ngờ.', modernUse: 'Vừa hoàn thành tốt việc hiện tại vừa âm thầm tích lũy dự án phụ/kỹ năng công nghệ tạo đột phá thu nhập.', counterDefense: 'Đừng chỉ nhìn động thái công khai của đối thủ; hãy theo dõi dòng tiền và nhân sự chủ chốt.' },
+      { id: 9, group: 'Địch chiến', name: 'Cách Ngạn Quan Hỏa (Đứng bờ bên kia xem lửa)', essence: 'Không nhảy vào xung đột không liên quan tới lợi ích cốt lõi của mình.', modernUse: 'Khi văn phòng hoặc mạng xã hội nổ ra drama, giữ trung lập tỉnh táo, tập trung làm tốt phần việc của mình.', counterDefense: 'Tránh bị kéo vào phe phái khi chưa thấy rõ bức tranh toàn cảnh.' },
+      { id: 10, group: 'Địch chiến', name: 'Tiếu Lý Tàng Đao (Trong cười giấu gươm)', essence: 'Bề ngoài cực kỳ lịch sự ấm áp nhưng bên trong nắm chắc nguyên tắc cứng.', modernUse: 'Giao tiếp EQ đỉnh cao: mỉm cười tôn trọng giữ thể diện cho đối phương, nhưng khóa chặt ranh giới lợi ích không nhượng bộ.', counterDefense: 'Cảnh giác với người đột ngột khen ngợi quá mức trước khi đưa ra yêu cầu khó.' },
+      { id: 11, group: 'Địch chiến', name: 'Lý Đại Đào Cương (Đổi nhỏ lấy lớn)', essence: 'Chấp nhận hy sinh phần lợi nhỏ trước mắt để bảo vệ đại cục dài hạn.', modernUse: 'Chủ động nhượng bộ một chi tiết nhỏ không ảnh hưởng lõi để chốt nhanh hợp đồng lớn và giữ thiện cảm lâu dài.', counterDefense: 'Tính kỹ tổng giá trị trước khi thấy "hời" ở một món quà nhỏ.' },
+      { id: 12, group: 'Địch chiến', name: 'Thuận Thủ Khiên Dương (Tiện tay dắt dê)', essence: 'Nhạy bén tận dụng ngay những cơ hội nhỏ phát sinh dọc đường.', modernUse: 'Ghi chép ngay ý tưởng hay, mối quan hệ chất lượng và bài học thực tế từ mọi cuộc gặp thường ngày.', counterDefense: 'Bịt kín các lỗ hổng nhỏ trong hợp đồng và quy trình trước khi người khác khai thác.' },
+      // Nhóm 3: Công chiến kế (13-18)
+      { id: 13, group: 'Công chiến', name: 'Đả Thảo Kinh Xà (Đập cỏ kinh rắn)', essence: 'Thả một phép thử nhỏ để quan sát phản ứng thật của đối phương.', modernUse: 'Đặt một câu hỏi thăm dò nhẹ hoặc đề xuất mốc kiểm tra nhỏ để xem đối tác có thực sự thiện chí hay đang né tránh.', counterDefense: 'Giữ nét mặt và giọng điệu bình tĩnh (Baseline ổn định) khi nghe câu hỏi thăm dò.' },
+      { id: 14, group: 'Công chiến', name: 'Tá Thi Hoàn Hồn (Mượn xác hoàn hồn)', essence: 'Thổi sức sống mới vào mô hình, sản phẩm hoặc mối quan hệ cũ bị bỏ quên.', modernUse: 'Kết hợp kiến thức nền kinh điển với công cụ AI/công nghệ mới để tạo giải pháp vượt trội.', counterDefense: 'Đánh giá giá trị thực tế hiện tại, không bị đánh lừa bởi hào quang quá khứ.' },
+      { id: 15, group: 'Công chiến', name: 'Điệu Hổ Ly Sơn (Dụ hổ rời núi)', essence: 'Kéo cuộc đàm phán ra khỏi vùng sân nhà lợi thế của đối phương.', modernUse: 'Chuyển cuộc trao đổi căng thẳng từ phòng họp đông người sang buổi cà phê 1-1 cởi mở để dễ tìm tiếng nói chung.', counterDefense: 'Chuẩn bị kỹ dữ liệu và khung nguyên tắc trước khi rời vùng quen thuộc.' },
+      { id: 16, group: 'Công chiến', name: 'Dục Cầm Cố Túng (Muốn bắt hãy thả)', essence: 'Không ép sát gây phản kháng; cho đối phương không gian để họ tự chủ động tìm đến.', modernUse: 'Trong giao tiếp và xây sức hút: đừng bám đuổi hay van nài — giữ giá trị bản thân, lịch sự rút nhịp để họ tự nhận ra giá trị của bạn.', counterDefense: 'Tỉnh táo trước chiến thuật "lúc nóng lúc lạnh" (push-pull) thiếu chân thành.' },
+      { id: 17, group: 'Công chiến', name: 'Pháo Chuyên Dẫn Ngọc (Ném gạch nhử ngọc)', essence: 'Chia sẻ giá trị thật trước để kích hoạt nguyên tắc Có đi có lại (Reciprocity).', modernUse: 'Tặng trước một góc nhìn sắc bén, một tài liệu hữu ích hoặc lời khuyên chất lượng để mở cửa hợp tác cấp cao.', counterDefense: 'Phân biệt giữa lòng tốt chân thành và món quà mồi đi kèm yêu cầu lớn.' },
+      { id: 18, group: 'Công chiến', name: 'Cầm Tặc Tiên Cầm Vương (Bắt giặc bắt vua trước)', essence: 'Nhắm thẳng vào người ra quyết định hoặc nút thắt gốc rễ thay vì mất sức ở ngọn.', modernUse: 'Trong dự án hoặc bán hàng, xác định đúng người nắm quyền chốt và giải quyết đúng nỗi đau lớn nhất của họ.', counterDefense: 'Xây dựng hệ thống vững vàng để không phụ thuộc 100% vào một điểm yếu duy nhất.' },
+      // Nhóm 4: Hỗn chiến kế (19-24)
+      { id: 19, group: 'Hỗn chiến', name: 'Phủ Để Trừu Tân (Rút củi đáy nồi)', essence: 'Triệt tiêu nguyên nhân gốc rễ thay vì dập lửa bề mặt.', modernUse: 'Khi bị cạnh tranh hoặc mất động lực, sửa tận gốc cấu trúc thời gian, kỹ năng lõi và mô hình tạo giá trị.', counterDefense: 'Kiểm soát chặt nguồn lực cốt lõi (tài chính, sức khỏe, kỹ năng độc quyền).' },
+      { id: 20, group: 'Hỗn chiến', name: 'Hỗn Thủy Mạc Ngư (Đục nước béo cò)', essence: 'Tận dụng giai đoạn chuyển giao xu hướng để bứt phá khi người khác còn hoang mang.', modernUse: 'Sớm làm chủ AI và tư duy hệ thống khi số đông còn đang tranh cãi — tạo khoảng cách năng lực vượt trội.', counterDefense: 'Giữ nguyên tắc Hiến pháp cá nhân khi thông tin nhiễu loạn.' },
+      { id: 21, group: 'Hỗn chiến', name: 'Kim Thiền Thoát Xác (Ve sầu thoát xác)', essence: 'Rút lui gọn gàng khỏi vị thế xấu mà vẫn giữ nguyên uy tín và thể diện.', modernUse: 'Chuyển hướng khỏi dự án/môi trường độc hại một cách chuyên nghiệp, bàn giao sạch sẽ không gây thù oán.', counterDefense: 'Quan sát dấu hiệu người khác đang âm thầm rút trách nhiệm để chuẩn bị phương án thay thế.' },
+      { id: 22, group: 'Hỗn chiến', name: 'Quan Môn Tróc Tặc (Đóng cửa bắt giặc)', essence: 'Khóa gọn phạm vi vấn đề để xử lý triệt để, không để lan rộng.', modernUse: 'Giải quyết dứt điểm một thói quen xấu hoặc một đầu việc tồn đọng bằng deadline khóa cứng và không gian tập trung.', counterDefense: 'Luôn giữ ít nhất 2 phương án thay thế (BATNA) để không bị dồn vào thế độc quyền.' },
+      { id: 23, group: 'Hỗn chiến', name: 'Viễn Giao Cận Công (Kết bạn xa, xử lý việc gần)', essence: 'Xây mạng lưới đồng minh rộng ở các lĩnh vực bổ trợ để tạo thế vững tại sân nhà.', modernUse: 'Kết nối với mentor và bạn giỏi ở ngành khác để lấy góc nhìn mới cho mục tiêu hiện tại của bạn.', counterDefense: 'Đừng cô lập bản thân; liên minh lành mạnh luôn mạnh hơn đi một mình.' },
+      { id: 24, group: 'Hỗn chiến', name: 'Giả Đạo Phạt Quắc (Mượn đường tiến bước)', essence: 'Tận dụng nền tảng, cộng đồng hoặc đòn bẩy có sẵn để đi nhanh hơn nhiều năm.', modernUse: 'Học hỏi từ môi trường giỏi, dùng nền tảng công nghệ sẵn có để nhân tốc độ phát triển mà đôi bên cùng có lợi.', counterDefense: 'Đọc kỹ điều khoản phụ thuộc nền tảng để luôn giữ quyền tự chủ dài hạn.' },
+      // Nhóm 5: Tịnh chiến kế (25-30)
+      { id: 25, group: 'Tịnh chiến', name: 'Thâu Lương Hoán Trụ (Đổi cột thay kèo)', essence: 'Từng bước thay đổi tiêu chuẩn cuộc chơi về khung có lợi cho bạn.', modernUse: 'Trong đàm phán, chuyển khung thảo luận từ "giá rẻ nhất" sang "hiệu quả tổng thể & độ an toàn dài hạn".', counterDefense: 'Kiểm tra kỹ xem tiêu chí đánh giá có bị ai âm thầm đánh tráo giữa chừng không.' },
+      { id: 26, group: 'Tịnh chiến', name: 'Chỉ Tang Mạ Hòe (Chỉ cây dâu mắng cây hòe)', essence: 'Nhắc nhở gián tiếp bằng nguyên tắc chung để giữ thể diện cho người nghe.', modernUse: 'Khi góp ý trong nhóm, nói về tiêu chuẩn quy trình chung thay vì chỉ trích cá nhân trước đám đông.', counterDefense: 'Giữ bình tĩnh và hỏi thẳng riêng tư nếu thấy mình đang bị ám chỉ vòng vo.' },
+      { id: 27, group: 'Tịnh chiến', name: 'Giả Si Bất Điên (Giả ngốc mà tỉnh)', essence: 'Che giấu sự sắc bén khi chưa cần thiết để quan sát toàn bộ cục diện.', modernUse: 'Vào môi trường mới, lắng nghe nhiều hơn nói, khiêm tốn học hỏi để đọc rõ luật ngầm trước khi thể hiện.', counterDefense: 'Đừng bao giờ đánh giá thấp người ít nói và quan sát kỹ.' },
+      { id: 28, group: 'Tịnh chiến', name: 'Thượng Ốc Trừu Thê (Lên gác rút thang)', essence: 'Tạo cơ chế cam kết đủ mạnh để chính mình (hoặc đội ngũ) không bỏ cuộc giữa chừng.', modernUse: 'Công bố mục tiêu học tập/rèn luyện rõ ràng và cắt nguồn gây xao nhãng để tự đẩy mình về đích.', counterDefense: 'Không ký cam kết không có đường lui khi chưa hiểu đủ rủi ro.' },
+      { id: 29, group: 'Tịnh chiến', name: 'Thụ Thượng Khai Hoa (Hoa nở trên cây)', essence: 'Trình bày thành quả một cách trực quan, có sức thuyết phục và thẩm mỹ cao.', modernUse: 'Đóng gói công việc bằng báo cáo rõ số liệu, giao diện đẹp và câu chuyện sắc gọn — giá trị tăng gấp nhiều lần.', counterDefense: 'Tách riêng phần trình bày hào nhoáng với chất lượng cốt lõi bên trong.' },
+      { id: 30, group: 'Tịnh chiến', name: 'Phản Khách Vi Chủ (Đổi khách thành chủ)', essence: 'Từng bước nắm quyền dẫn dắt cuộc trò chuyện và tiến độ hợp tác.', modernUse: 'Trong cuộc họp hay hẹn hò, chủ động chuẩn bị trước khung chương trình, câu hỏi hay và đề xuất rõ ràng — tạo khí chất dẫn dắt tự nhiên.', counterDefense: 'Nhận biết khi người khác đang khéo léo nắm quyền đặt lịch và đặt luật chơi của bạn.' },
+      // Nhóm 6: Bại chiến kế (31-36)
+      { id: 31, group: 'Bại chiến', name: 'Mỹ Nhân Kế (Sức hút & Đánh trúng cảm xúc)', essence: 'Sức hút cá nhân, phong thái ấm áp và sự thấu hiểu cảm xúc luôn mềm hóa mọi bức tường phòng thủ.', modernUse: 'Chăm chút ngoại hình gọn gàng, giọng nói trầm ấm, lắng nghe sâu và khen đúng điểm thật — tạo sức hút tự nhiên khiến người đối diện quý mến.', counterDefense: 'Tỉnh táo giữ lý trí khi đứng trước người quá hấp dẫn hoặc lời khen quá ngọt.' },
+      { id: 32, group: 'Bại chiến', name: 'Không Thành Kế (Khí chất vững vàng lúc yếu thế)', essence: 'Sự điềm tĩnh tuyệt đối tạo ra uy lực khiến đối thủ không dám liều lĩnh.', modernUse: 'Khi bị ép giá hoặc gặp câu hỏi hóc búa, giữ ánh mắt bình thản, mỉm cười chậm rãi — không để lộ sự hoảng loạn.', counterDefense: 'Kiểm chứng năng lực thực tế thay vì chỉ tin vào vẻ tự tin bề ngoài.' },
+      { id: 33, group: 'Bại chiến', name: 'Phản Gián Kế (Biến thông tin bất lợi thành lợi thế)', essence: 'Dùng chính lời phê bình hoặc tin đồn để phản chiếu sự minh bạch và bản lĩnh của bạn.', modernUse: 'Khi bị nói sai sau lưng, không cãi tay đôi mà công khai kết quả rõ ràng kèm thái độ điềm đạm — uy tín tự tăng gấp đôi.', counterDefense: 'Kiểm chứng thông tin từ ít nhất 2 nguồn độc lập trước khi tin lời đồn.' },
+      { id: 34, group: 'Bại chiến', name: 'Khổ Nhục Kế (Chân thành nhận lỗi để xoay cục diện)', essence: 'Sự thẳng thắn thừa nhận thiếu sót và chịu trách nhiệm tạo niềm tin cực mạnh.', modernUse: 'Khi mắc lỗi, nhận trách nhiệm nhanh gọn kèm giải pháp khắc phục ngay — đối phương sẽ nể phục thay vì trách móc.', counterDefense: 'Nhận diện những người cố tình đóng vai nạn nhân (guilt-trip) để né trách nhiệm.' },
+      { id: 35, group: 'Bại chiến', name: 'Liên Hoàn Kế (Xâu chuỗi nhiều nước đi)', essence: 'Không dựa vào 1 đòn đơn lẻ mà kết nối chuỗi hành động tạo hiệu ứng lãi kép.', modernUse: 'Kết hợp 3 bước: Đọc vị (Lắng nghe) → Định khung (Đặt câu hỏi) → Chốt đôi bên cùng thắng (Win-Win).', counterDefense: 'Phân tách từng yêu cầu riêng lẻ thay vì gật đầu cả gói cùng lúc.' },
+      { id: 36, group: 'Bại chiến', name: 'Tẩu Vi Thượng Sách (Biết lui đúng lúc là thượng sách)', essence: 'Rút lui khỏi cuộc chiến vô ích để bảo toàn vốn, thời gian và chọn bàn cờ xứng đáng hơn.', modernUse: 'Rời bỏ mối quan hệ độc hại, tranh cãi vô nghĩa hoặc kèo lỗ chi phí chìm — đó là đỉnh cao của trí tuệ, không phải yếu đuối.', counterDefense: 'Biết dừng đúng lúc trước khi cảm xúc ăn mòn thành quả dài hạn.' }
+    ];
+
+    let activeStratagemGroup = 'Tất cả';
+
+    function renderStratagems36() {
+      const filterEl = document.getElementById('stratagems36Filters');
+      const listEl = document.getElementById('stratagems36List');
+      const searchEl = document.getElementById('stratagems36Search');
+      if (!filterEl || !listEl) return;
+
+      const groups = ['Tất cả', 'Thắng chiến', 'Địch chiến', 'Công chiến', 'Hỗn chiến', 'Tịnh chiến', 'Bại chiến'];
+      filterEl.innerHTML = groups.map(g => `
+        <button type="button" data-strat-group="${g}" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors ${activeStratagemGroup === g ? 'bg-gold-500/20 border-gold-400/50 text-gold-300' : 'bg-ink-950 border-ink-800 text-ink-400 hover:text-white'}">${g}</button>
+      `).join('');
+
+      const q = normalizeViText(searchEl ? searchEl.value : '');
+      const items = STRATAGEMS_36.filter(s => {
+        if (activeStratagemGroup !== 'Tất cả' && s.group !== activeStratagemGroup) return false;
+        if (!q) return true;
+        return normalizeViText(`${s.id} ${s.name} ${s.essence} ${s.modernUse} ${s.counterDefense}`).includes(q);
+      });
+
+      listEl.innerHTML = items.length ? items.map(s => `
+        <div class="stratagem-card bg-ink-950/90 border border-ink-800 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-gold-400">Kế #${s.id} · ${s.group}</span>
+              <h3 class="text-sm font-semibold text-white mt-0.5">${escapeHtml(s.name)}</h3>
+            </div>
+            <button type="button" data-ask-strat-id="${s.id}" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-[10px] font-semibold text-amber-300 active:scale-95">👑 Hỏi Trác Phàm</button>
+          </div>
+          <p class="text-xs text-ink-300 leading-relaxed"><strong class="text-white">Cốt lõi:</strong> ${escapeHtml(s.essence)}</p>
+          <p class="text-xs text-emerald-300/90 leading-relaxed"><strong class="text-emerald-300">⚡ Ứng dụng hiện đại:</strong> ${escapeHtml(s.modernUse)}</p>
+          <p class="text-xs text-rose-300/90 leading-relaxed"><strong class="text-rose-300">🛡️ Phòng thủ khi bị dùng:</strong> ${escapeHtml(s.counterDefense)}</p>
+        </div>
+      `).join('') : '<div class="text-center text-xs text-ink-400 py-8">Không tìm thấy kế phù hợp. Thử từ khóa khác nhé!</div>';
+    }
+
+    function openStratagems36Modal(prefillQuery = '') {
+      const searchEl = document.getElementById('stratagems36Search');
+      if (searchEl) searchEl.value = prefillQuery || '';
+      activeStratagemGroup = 'Tất cả';
+      renderStratagems36();
+      toggleModal('stratagems36Modal', true);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // ===========================
+    // AI VOICE INPUT (MIC) & TTS READ-ALOUD (iOS SAFARI + DESKTOP)
+    // ===========================
+    let aiVoiceRec = null;
+    let aiVoiceListening = false;
+    let aiSpeakingIdx = -1;
+
+    function stopAiSpeech() {
+      try {
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      } catch (_) {}
+      aiSpeakingIdx = -1;
+    }
+
+    function speakAiText(rawText, msgIdx = -1) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt hiện tại chưa hỗ trợ đọc giọng nói (TTS).');
+        return;
+      }
+      if (msgIdx !== -1 && aiSpeakingIdx === msgIdx && window.speechSynthesis.speaking) {
+        stopAiSpeech();
+        showToast('🔇 Đã dừng đọc.');
+        return;
+      }
+      stopAiSpeech();
+      const clean = String(rawText || '')
+        .replace(/[#*_`>~]/g, ' ')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 1200);
+      if (!clean) return;
+      try {
+        const utt = new SpeechSynthesisUtterance(clean);
+        utt.lang = 'vi-VN';
+        utt.rate = 1.04;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const viVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith('vi'));
+        if (viVoice) utt.voice = viVoice;
+        aiSpeakingIdx = msgIdx;
+        utt.onend = () => { aiSpeakingIdx = -1; };
+        utt.onerror = () => { aiSpeakingIdx = -1; };
+        window.speechSynthesis.speak(utt);
+        if (msgIdx !== -1) showToast('🔊 Đang đọc phản hồi AI (chạm lại để dừng)...');
+      } catch (_) {
+        showToast('Không thể khởi động giọng đọc trên thiết bị này.');
+      }
+    }
+
+    function toggleAiVoiceInput() {
+      const btn = document.getElementById('aiVoiceMicBtn');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('🎙️ Trình duyệt/Canvas này không mở mic trực tiếp — hãy dùng phím Micro trên bàn phím iPhone!');
+        const inp = document.getElementById('chatInput');
+        if (inp) inp.focus();
+        return;
+      }
+      if (aiVoiceListening && aiVoiceRec) {
+        try { aiVoiceRec.stop(); } catch (_) {}
+        return;
+      }
+      try {
+        aiVoiceRec = new SpeechRec();
+        aiVoiceRec.lang = 'vi-VN';
+        aiVoiceRec.interimResults = true;
+        aiVoiceRec.continuous = false;
+        aiVoiceListening = true;
+        if (btn) btn.classList.add('ai-mic-active');
+        showToast('🎙️ Đang nghe tiếng Việt... Hãy nói điều bạn muốn hỏi!');
+
+        const inp = document.getElementById('chatInput');
+        const baseText = inp && inp.value.trim() ? inp.value.trim() + ' ' : '';
+
+        aiVoiceRec.onresult = (ev) => {
+          let transcript = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            transcript += ev.results[i][0].transcript;
+          }
+          if (inp) {
+            inp.value = baseText + transcript.trim();
+            inp.style.height = 'auto';
+            inp.style.height = Math.min(inp.scrollHeight, 116) + 'px';
+          }
+        };
+        aiVoiceRec.onerror = () => {
+          aiVoiceListening = false;
+          if (btn) btn.classList.remove('ai-mic-active');
+          showToast('🎙️ Không nhận được mic — bạn có thể bấm nút Micro trên bàn phím iPhone.');
+        };
+        aiVoiceRec.onend = () => {
+          aiVoiceListening = false;
+          if (btn) btn.classList.remove('ai-mic-active');
+          if (inp && inp.value.trim()) inp.focus();
+        };
+        aiVoiceRec.start();
+      } catch (_) {
+        aiVoiceListening = false;
+        if (btn) btn.classList.remove('ai-mic-active');
+        showToast('🎙️ Không thể bật mic trong môi trường hiện tại.');
+      }
+    }
+
+    // ===========================
+    // AI TỰ SINH NHIỆM VỤ, TÌNH HUỐNG, FLASHCARD & BOSS 3 VÒNG CÁ NHÂN HÓA
+    // ===========================
+    function generatePersonalizedAiChallenge() {
+      const snap = getVuaSnapshot();
+      const weakKey = snap.weakest.key;
+      const domain = state.activeDomain || 'Tất cả';
+      const nowId = Date.now();
+
+      const customBoss = {
+        id: 'boss_ai_' + nowId,
+        title: `Chiến dịch AI (${snap.weakest.label}): Đòn Thử Khung & Liên Hoàn Kế trong ${domain}`,
+        subtitle: `Sinh riêng cho Lv.${snap.rpg.level} · Kéo trụ cột yếu nhất (${snap.weakest.label}: ${snap.weakest.val}/100)`,
+        rounds: [
+          {
+            stepLabel: 'Vòng 1/3 · Đọc vị & Bắt Kế Ẩn',
+            prompt: `Trong bối cảnh ${domain}, đối phương vừa khen bạn rất khéo rồi bất ngờ đặt điều kiện bất lợi kèm mốc thời gian gấp ("Chốt ngay hôm nay kẻo mất cơ hội!"). Họ đang dùng kế gì và mục đích thật là gì?`,
+            options: [
+              { text: 'Họ đang dùng Tiếu Lý Tàng Đao + Tạo khan hiếm giả để tắt lý trí (Hệ thống 2) của bạn, buộc bạn ký/gật đầu trước khi kịp kiểm tra rủi ro.', score: 100, explain: 'Chuẩn Trác Phàm! Càng bị ép chốt gấp dưới lớp vỏ khen ngợi, càng phải chậm lại 1 nhịp kiểm tra lợi ích cốt lõi.' },
+              { text: 'Họ thật sự sốt ruột vì muốn giúp bạn không lỡ cơ hội tốt.', score: 20, explain: 'Cơ hội thật bền vững hiếm khi sụp đổ chỉ vì bạn xin 24 giờ đọc kỹ điều khoản.' },
+              { text: 'Họ chỉ lỡ lời nói nhanh do tính cách vội vàng.', score: 35, explain: 'Luôn kiểm chứng hành vi theo cụm lợi ích thay vì phỏng đoán vô hại.' }
+            ]
+          },
+          {
+            stepLabel: 'Vòng 2/3 · Mưu tính Đa Tầng (36 Kế Hiện Đại)',
+            prompt: 'Bạn muốn giữ nguyên mối quan hệ hợp tác lâu dài nhưng đổi hoàn toàn thế cờ từ bị động sang chủ động (Phản Khách Vi Chủ). Nước đi nào sắc bén nhất?',
+            options: [
+              { text: 'Phản ứng gay gắt vạch trần họ đang gài bẫy mình.', score: 30, explain: 'Mất kiểm soát cảm xúc và phá vỡ kênh hợp tác khi chưa cần thiết.' },
+              { text: 'Mỉm cười ghi nhận thiện chí, đặt 1 câu hỏi hiệu chỉnh về tiêu chí đầu ra và chốt lịch phản hồi do chính bạn kiểm soát ("Sáng mai 10h em gửi lại phương án tối ưu cho cả hai").', score: 100, explain: 'Đỉnh cao Phản Khách Vi Chủ + Dĩ Dật Đãi Lao! Bạn lấy lại toàn quyền kiểm soát thời gian mà vẫn giữ phong thái điềm tĩnh.' },
+              { text: 'Gật đầu đồng ý trước để giữ hòa khí rồi tính sau.', score: 15, explain: 'Tự đẩy mình vào thế kẹt và mất quyền thương lượng.' }
+            ]
+          },
+          {
+            stepLabel: 'Vòng 3/3 · Ngôn ngữ Sắc bén & Thiết kế Win-Win',
+            prompt: 'Chốt 1 câu thoại vừa ấm áp, bản lĩnh, vừa khiến đối phương tự nguyện hợp tác theo luật chơi minh bạch của bạn:',
+            options: [
+              { text: '"Cơ hội này rất thú vị, cảm ơn anh đã nghĩ tới em! Chính vì muốn làm tới nơi tới chốn để cả hai đều thắng lớn, em cần rà nhanh 3 mốc đầu ra và gửi anh phương án chốt vào 10h sáng mai — anh thấy khung giờ đó ổn chứ?"', score: 100, explain: 'Sắc bén, ấm áp, khí chất dẫn dắt tuyệt đối — biến đối thủ/đối tác thành đồng minh tôn trọng nguyên tắc của bạn!' },
+              { text: '"Thôi để em suy nghĩ thêm, có gì em báo sau..."', score: 35, explain: 'Thiếu khung thời gian rõ ràng làm giảm uy lực và sự chuyên nghiệp.' },
+              { text: '"Anh ép tiến độ vậy thì em chịu, không làm được đâu."', score: 40, explain: 'Từ chối được nhưng bỏ lỡ cơ hội dẫn dắt thỏa thuận có lợi hơn.' }
+            ]
+          }
+        ]
+      };
+
+      const customFc = {
+        id: 'fc_ai_' + nowId,
+        zone: 'voice',
+        zoneLabel: 'Ngôn từ & Khí chất',
+        svgType: 'eye_narrow',
+        source: `AI Cá nhân hóa · Trụ cột ${snap.weakest.label}`,
+        title: 'Đòn "Khen vọt + Ép chốt gấp" (Urgency & Flattery Trap)',
+        cue: 'Khen phẩm chất của bạn quá mức bình thường rồi lập tức gắn kèm một yêu cầu cần gật đầu ngay lập tức.',
+        meaning: 'Kích hoạt tâm lý thích được công nhận + nỗi sợ bỏ lỡ (FOMO) để bạn bỏ qua bước kiểm chứng rủi ro.',
+        baselineTrap: 'Phân biệt với sự hào hứng thật của bạn thân bằng cách thử xin thêm 24h: người thiện chí sẽ tôn trọng, người gài bẫy sẽ tỏ ra khó chịu ngay.',
+        counterMove: 'Mỉm cười cảm ơn lời khen, sau đó tách riêng phần quyết định: "Nguyên tắc của mình là luôn kiểm kỹ chi tiết trước khi cam kết — mai mình chốt nhé!"'
+      };
+
+      state.customBosses = state.customBosses || [];
+      state.customBosses.unshift(customBoss);
+      state.customFlashcards = state.customFlashcards || [];
+      state.customFlashcards.unshift(customFc);
+      saveState();
+      renderDashboard();
+      renderProfileRPG();
+      if (typeof renderFlashcards === 'function') renderFlashcards();
+      showToast('⚡ Đã sinh Boss 3 Vòng + Flashcard mới khớp hồ sơ của bạn!');
+
+      return {
+        text: `### ⚡ Đã sinh Gói Rèn luyện Cá nhân hóa (Trụ cột yếu nhất: ${snap.weakest.label} · ${snap.weakest.val}/100)\n\n` +
+          `1. **⚔️ Boss 3 Vòng mới:** *${customBoss.title}* (Đã nạp thẳng vào Đấu Boss 3 Vòng!)\n` +
+          `2. **🃏 Flashcard Đọc vị mới:** *${customFc.title}* (Đã nạp vào đầu bộ Flashcard!)\n` +
+          `3. **📜 Kế khuyên dùng kèm:** **Kế #30 Phản Khách Vi Chủ** + **Kế #4 Dĩ Dật Đãi Lao**.\n\nBấm nút bên dưới để vào đánh Boss hoặc lật thẻ ngay!`,
+        actions: [
+          { type: 'open_boss', payload: '', label: '⚔️ Vào Đấu Boss mới ngay' },
+          { type: 'open_flashcards', payload: '', label: '🃏 Lật Flashcard mới' },
+          { type: 'open_36_stratagems', payload: 'Phản Khách', label: '📜 Xem Kế #30' }
+        ]
+      };
+    }
+
+        // VUA AI OMNIBUS ENGINE (100% APP INTEGRATION)
     // ===========================
     function getVuaSnapshot() {
       const rpg = (typeof computeRpgProfile === 'function') ? computeRpgProfile() : { level: 1, xp: 0, realm: { name: 'Khởi Nguyên', title: 'Hành Giả' } };
@@ -9316,7 +10227,7 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
         `- Hành giả: ${state.playerName || 'Vua'} | Cảnh giới: ${snap.rpg.realm?.name || 'Khởi Nguyên'} (Lv.${snap.rpg.level}, ${snap.rpg.xp} XP, Chuỗi 🔥 ${state.habitStreak || 0} ngày)`,
         `- Lĩnh vực trọng tâm: ${state.activeDomain || 'Tất cả'} | Lộ trình 6 tháng: Ngày ${state.missionDay || 1}/180 (Chặng ${snap.phase?.month || 1}: ${snap.phase?.title || 'Nền tảng'})`,
         `- 6 Trụ cột năng lực: ${snap.pillars.map(p => `${p.label} ${p.val}/100`).join(', ')} (Mạnh nhất: ${snap.strongest.label} ${snap.strongest.val}; Cần bù nhất: ${snap.weakest.label} ${snap.weakest.val})`,
-        `- Tiến độ thực chiến: ${snap.lessonsDone} bài Tâm Pháp/Tư duy, ${snap.fcMastered} Flashcard Đọc vị, ${snap.solvedCount} Tình huống, ${snap.bossCount} Boss 3 Vòng, ${snap.usedLabs.length}/100 Lab đã dùng`,
+        `- Tiến độ thực chiến: ${snap.lessonsDone} bài Tâm Pháp/Tư duy, ${(state.masteredInstincts || []).length}/10 Bản năng Trác Phàm, ${(state.maHoang?.masteredIds || []).length} tâm pháp Điện Ma Hoàng, ${(state.maHoang?.plans || []).length} Bàn cờ 3 lớp, ${(state.maHoang?.profiles || []).length} hồ sơ đọc vị đối thủ, ${snap.fcMastered} Flashcard Đọc vị, ${snap.solvedCount} Tình huống, ${snap.bossCount} Boss 3 Vòng, ${snap.usedLabs.length}/100 Lab đã dùng`,
         `- Kỷ luật hôm nay: ${snap.doneHabits.length}/${snap.habits.length} xong` + (snap.pendingHabits.length ? ` (Chưa xong: ${snap.pendingHabits.slice(0, 3).map(h => h.text).join('; ')})` : ' (Đã hoàn thành 100%!)')
       ];
       if (snap.decisions.length) {
@@ -9654,12 +10565,112 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
         return { text: `🔄 Đang mở **Soi 6 Lăng kính**${issue ? ` cho: *"${issue}"*` : ''}.`, actions: [{ type: 'open_sixlens', payload: issue, label: '🔄 Mở Soi 6 Lăng kính' }] };
       }
 
+      // 6a. Manipulation Defense 12 command
+      if (norm.includes('thao tung tam ly') || norm.includes('pha don thao tung') || norm.includes('nhan dien thao tung') || norm.includes('gaslight') || norm === 'thao tung') {
+        const kw = norm.includes('gaslight') ? 'Gaslighting' : '';
+        setTimeout(() => openManipDefenseModal(kw), 150);
+        return {
+          text: `🛡️ **Đã mở Tường Lửa Nhận Thức — 12 Đòn Thao Túng Tâm Lý & Cách Phá:**\n` +
+            `- Bao gồm **Gaslighting**, **Bẫy Tội lỗi (Guilt-Trip)**, **Love Bombing – Rút lạnh**, **Khan hiếm giả**, **Định khung danh tính**, **DARVO**, **Chuyển cột gôn**, **Tam giác hóa**, **Im lặng trừng phạt** và **Lựa chọn giả**.\n\nChọn bất kỳ đòn nào để xem câu phản đòn EQ sắc bén hoặc bấm **👑 Luyện phá đòn với Trác Phàm** để thực chiến ngay!`,
+          actions: [
+            { type: 'open_manip_defense', payload: kw, label: '🛡️ Mở 12 Đòn Thao Túng' },
+            { type: 'open_lab', payload: 26, label: '🧪 Lab #26: Tường lửa Nhận thức' },
+            { type: 'open_tp_instincts', payload: '', label: '👑 10 Bản Năng Trác Phàm' }
+          ]
+        };
+      }
+
+      // 6b. Trác Phàm 10 Strategic Instincts command
+      if (norm.includes('ban nang trac pham') || norm.includes('ban nang muu luoc') || norm.includes('day ta ban nang') || norm.includes('10 ban nang')) {
+        setTimeout(() => openTracPhamInstinctsModal(), 150);
+        const doneCount = (state.masteredInstincts || []).length;
+        return {
+          text: `👑 **Đã mở Học viện 10 Bản Năng Mưu Lược Trác Phàm** (Tiến độ hiện tại: **${doneCount}/10**):\n` +
+            `- Từ **Lạnh đầu giữa bão**, **Soi thẳng lợi ích**, **Tính trước 3–5 nước**, **Tàng phong giấu mũi**, **Khóa khung dẫn nhịp**, **Cắt lỗ dứt khoát** cho tới **Mềm ngoài cứng trong** & **Đánh trúng huyệt gốc**.\n\nChọn 1 bản năng trong bảng rồi bấm **👑 Thực chiến với Trác Phàm** để ta ra tình huống ép ngươi phản xạ tại chỗ!`,
+          actions: [
+            { type: 'open_tp_instincts', payload: '', label: '👑 Mở 10 Bản Năng Trác Phàm' },
+            { type: 'open_36_stratagems', payload: '', label: '📜 Mở 36 Kế Hiện Đại' }
+          ]
+        };
+      }
+
+      // 7. 36 Stratagems commands
+      if (
+        norm.includes('dien ma hoang') || norm.includes('thuat de vuong') || norm.includes('ban co 3 lop') ||
+        norm.includes('don bay loi ich') || norm.includes('shit test') || norm.includes('day keo') ||
+        norm.includes('giu khung') || norm.includes('got loi') || norm.includes('ban dong doi') ||
+        norm.includes('lam gai theo') || norm.includes('thao tung tam ly')
+      ) {
+        let targetWing = 'psych';
+        if (norm.includes('de vuong') || norm.includes('dung nhan') || norm.includes('phe phai')) targetWing = 'emperor';
+        else if (norm.includes('ban co 3 lop') || norm.includes('ke trong ke')) targetWing = 'chess3';
+        else if (norm.includes('don bay') || norm.includes('ban dong doi') || norm.includes('dem tien')) targetWing = 'leverage';
+        else if (norm.includes('gai') || norm.includes('shit test') || norm.includes('day keo') || norm.includes('giu khung') || norm.includes('suc hut')) targetWing = 'attract';
+        else if (norm.includes('got loi') || norm.includes('an noi') || norm.includes('sac ben')) targetWing = 'rhetoric';
+        setTimeout(() => { if (typeof window.openMaHoangModal === 'function') window.openMaHoangModal(targetWing); }, 150);
+        return {
+          text: `🖤 **Đã mở Điện Ma Hoàng — Trác Phàm Toàn Thư (7 Trụ Cột Thực Chiến):**\n` +
+            `- **Đọc vị & Thao túng:** Máy quét Tam giác Lợi–Danh–Sợ + 6 đòn tâm lý cốt lõi.\n` +
+            `- **Bàn cờ 3 Lớp:** Thiết kế Kế trong kế (Mồi nhử → Đòn thật → Đường lui thu lưới).\n` +
+            `- **Đòn Bẩy Lợi Ích:** Máy tính Cán cân 5 trục + 4 thuật chia lợi lẻ nuốt quyền kiểm soát.\n` +
+            `- **Sức Hút & Khung · Gọt Lời · Thuật Đế Vương · Liên Hoàn 36 Kế · Phòng Luyện Phản Xạ 10 câu.**\n\nChọn bất kỳ đòn nào trong bảng để thực chiến hoặc bấm **👑 Hỏi Trác Phàm** ngay!`,
+          actions: [
+            { type: 'open_mahoang', payload: targetWing, label: '🖤 Mở Điện Ma Hoàng' },
+            { type: 'open_36_stratagems', payload: '', label: '📜 Kho 36 Kế' }
+          ]
+        };
+      }
+
+            if (/^(mở|mo|xem|tra)\s*36\s*(kế|ke)/i.test(trimmed) || norm.includes('36 ke') || norm.includes('tam thap luc ke')) {
+        const kw = trimmed.replace(/^(mở|mo|xem|tra)?\s*36\s*(kế|ke)\s*(hiện đại|hien dai)?[:\s-]*/i, '').trim();
+        setTimeout(() => openStratagems36Modal(kw), 150);
+        const top3 = STRATAGEMS_36.filter(s => !kw || normalizeViText(`${s.name} ${s.essence} ${s.modernUse}`).includes(normalizeViText(kw))).slice(0, 3);
+        return {
+          text: `📜 **Đã mở Kho 36 Kế Binh Pháp Hiện Đại**${kw ? ` (lọc theo "${kw}")` : ''}:\n` +
+            top3.map(s => `- **Kế #${s.id} — ${s.name}:** ${s.modernUse}`).join('\n') +
+            `\n\nChọn bất kỳ kế nào trong bảng để bấm **👑 Hỏi Trác Phàm** phân tích cách áp dụng thực chiến!`,
+          actions: [
+            { type: 'open_36_stratagems', payload: kw, label: '📜 Mở lại bảng 36 Kế' },
+            { type: 'open_boss', payload: '', label: '⚔️ Thực chiến Đấu Boss' }
+          ]
+        };
+      }
+
+      // 8. Generate personalized Boss & Challenge
+      if (norm.includes('sinh boss') || norm.includes('tao boss') || norm.includes('sinh nhiem vu') || norm.includes('tao nhiem vu ca nhan')) {
+        return generatePersonalizedAiChallenge();
+      }
+
       return null;
     }
 
     function executeAiActionChip(action, msgContent) {
       if (!action) return;
       switch (action.type) {
+        case 'open_manip_defense':
+          openManipDefenseModal(action.payload || '');
+          break;
+        case 'open_manip_defense':
+          openManipDefenseModal('');
+          break;
+        case 'open_mahoang':
+          if (typeof window.openMaHoangModal === 'function') window.openMaHoangModal(action.payload || '');
+          break;
+        case 'open_tp_instincts':
+          openTracPhamInstinctsModal();
+          break;
+        case 'open_36_stratagems':
+          openStratagems36Modal(action.payload || '');
+          break;
+        case 'gen_ai_challenge': {
+          const res = generatePersonalizedAiChallenge();
+          const activeP = PERSONAS.find(p => p.id === state.activePersona) || PERSONAS[0];
+          const room = ensurePersonaChat(activeP.id);
+          room.push({ role: 'assistant', personaId: activeP.id, content: res.text, actions: res.actions, time: formatTime() });
+          saveState();
+          renderAIWorkspace();
+          break;
+        }
         case 'open_lab':
           openVaultModule(Number(action.payload));
           break;
@@ -9749,6 +10760,20 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
     function handleAiOmnibusCmd(cmd) {
       const inp = document.getElementById('chatInput');
       switch (cmd) {
+        case 'open_tp_instincts':
+          openTracPhamInstinctsModal();
+          break;
+        case 'open_36_stratagems':
+          openStratagems36Modal('');
+          break;
+        case 'gen_ai_challenge':
+          sendChatMessage('Sinh Boss 3 Vòng & nhiệm vụ cá nhân hóa theo hồ sơ của tôi');
+          break;
+        case 'sharp_rhetoric':
+          state.activePersona = 'trac_pham';
+          saveState();
+          sendChatMessage('Luyện nghệ thuật ăn nói sắc bén, đọc vị đối thủ, giữ khung bản lĩnh và tạo sức hút tự nhiên theo phong cách Trác Phàm');
+          break;
         case 'scan_all':
           sendChatMessage('Quét toàn bộ tiến độ và hồ sơ Vua của tôi');
           break;
@@ -9824,6 +10849,12 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
       }
 
       if (persona.id === 'trac_pham') {
+        if (t.includes('đặc huấn') || t.includes('bản năng #')) {
+          return `### 👑 Bài Kiểm Tra Phản Xạ Bản Năng Trác Phàm\n\nTốt! Muốn thành bản năng thì không học suông — trả lời ngay tình huống này trong **30 giây**:\n\n**Bối cảnh (${state.activeDomain || 'Thực chiến'}):** Một người có vị thế ngang hoặc cao hơn bạn vừa khen bạn rất khéo trước mặt vài người khác, rồi bất ngờ đẩy cho bạn một phần việc nặng/rủi ro cao mà không có lợi ích tương xứng, kèm câu: *"Chỉ có cậu làm được việc này thôi, nhận giúp anh luôn hôm nay nhé!"*\n\n**Ta hỏi ngươi 3 câu ngắn — trả lời thẳng vào đây:**\n1. **Soi lợi ích:** Họ đang muốn né rủi ro gì và dùng đòn tâm lý nào với ngươi?\n2. **Chọn Kế:** Ngươi dùng **Mềm ngoài cứng trong** hay **Phản Khách Vi Chủ** để xoay thế cờ?\n3. **Chốt 1 câu thoại** giữ nguyên thể diện cho họ nhưng khóa cứng lợi ích của ngươi!\n\nGõ câu trả lời của ngươi vào đây — ta sẽ chấm điểm thẳng tay và gọt lại sắc gấp đôi!`;
+        }
+        if (t.includes('ăn nói') || t.includes('sắc bén') || t.includes('sức hút') || t.includes('gái') || t.includes('thao túng') || t.includes('36 kế')) {
+          return `### 👑 Chiến pháp Trác Phàm: Ăn nói Sắc bén × Sức hút Bản lĩnh × Đọc vị Nhân tâm\n\nMuốn lời nói có trọng lượng, đối thủ nể sợ mà người quý mến thì tự nguyện đồng hành, ngươi phải nắm 4 trục lõi này:\n- **1. Giữ Khung & Dục Cầm Cố Túng (Kế #16):** Tuyệt đối không chạy theo giải thích dài dòng hay cầu xin sự công nhận. Nói chậm hơn bình thường 15%, kết thúc câu bằng tông giọng đi xuống — bản lĩnh tự tạo sức hút không cần gồng.\n- **2. Đọc vị & Hóa giải Thao túng (Kế #10 & #13):** Ai khen quá đà hoặc thúc chốt gấp đều có động cơ ẩn. Thả 1 câu hỏi hiệu chỉnh Chris Voss (*"Điều gì ở điểm này khiến bạn phải chốt gấp hôm nay?"*) rồi im lặng 3 giây — họ tự lộ bài.\n- **3. Phản Khách Vi Chủ (Kế #30):** Luôn là người đặt khung lựa chọn (Phương án A hoặc B) và mốc thời gian. Người đặt câu hỏi luôn là người dẫn cuộc chơi.\n- **4. Thế Cờ Đôi Bên Cùng Thắng (Win-Win Leverage):** Đừng dùng mẹo vặt bán đứng người bên cạnh — kẻ cao tay nhất biến lợi ích của đối tác lẫn đối thủ gắn chặt với thành công của mình, để họ **tự nguyện** đẩy thuyền cho ngươi đi xa.\n\nDán 1 tình huống giao tiếp thật của ngươi vào đây, ta chọn đúng Kế trong **36 Kế Hiện Đại** và gọt 3 câu thoại sắc như dao cho ngươi dùng ngay!`;
+        }
         return `Nghe kỹ đây. Đừng để cảm xúc nhất thời làm mờ mắt ngươi.\n\nVới tình huống này, hãy soi ngay 3 điểm:\n1. Lợi ích cốt lõi: Mục tiêu thật sự ngươi muốn đạt được sau chuyện này là gì?\n2. Nhân tâm đối phương: Người liên quan đang sợ mất gì hoặc muốn lấy gì từ ngươi?\n3. Nước cờ dứt khoát: Nếu chuyện này có thể sửa sai được, chọn phương án có lợi nhất cho dài hạn rồi làm ngay — đừng đứng giữa ngã ba do dự.\n\nKể thêm bối cảnh cụ thể, ta sẽ giúp ngươi vạch nước đi chi tiết.`;
       }
 
@@ -9835,7 +10866,17 @@ zone thuộc [vocal, face, eyes, neck, hands, posture]; svgType thuộc [vocal_p
         return `Hay đấy! Nếu cách làm thông thường khiến bạn thấy chật chội, hãy dùng Tư duy Nguyên bản bóc nó ra:\n\n1. Bỏ qua việc "người khác hay làm thế nào". Bản chất gốc rễ của vấn đề này là gì?\n2. Lật ngược lại (Tư duy Ngược): Nếu phải làm ngược hoàn toàn số đông, ta có thể thử cách nào?\n3. Dung hợp: Bạn có thể ghép kỹ năng công nghệ + tâm lý vào bài toán này để tạo lợi thế riêng không?`;
       }
 
-      if (persona.id === 'vuong_lam') {
+      if (persona.id === 'trac_pham') {
+        return `### Phán Quyết Của Trác Phàm (Bàn Cờ 3 Bước)\n` +
+          `1. **Bóc trần bản chất (Tam giác Lợi – Danh – Sợ):** Đừng nghe lời hoa mỹ hay lời kích tướng của đối phương. Hỏi thẳng: *Họ đang thèm gì ở bạn, và họ sợ mất thứ gì nhất?*\n` +
+          `2. **Dựng Bàn Cờ 3 Lớp:**\n` +
+          `   - *Lớp Mặt (Mồi nhử):* Tỏ ra điềm tĩnh, nhường chút thể diện nhỏ cho họ chủ quan (#27 Giả Si Bất Điên).\n` +
+          `   - *Lớp Giữa (Đòn chính):* Nắm chặt dữ liệu, nguồn lực lõi và thời gian (#19 Phủ Để Trừu Tân / #06 Thanh Đông Kích Tây).\n` +
+          `   - *Lớp Đáy (Đường lui):* Luôn có phương án thay thế (BATNA) để rời bàn vẫn không lỗ (#36 Tẩu Vi Thượng Sách).\n` +
+          `3. **Câu thoại dùng ngay (Thép bọc nhung):** *"Góc nhìn của anh rất thú vị, tôi ghi nhận. Nhưng để cả hai bên cùng thắng chắc, ta chốt rõ 2 điều kiện gốc này trước rồi mới đi tiếp."*\n\nBấm **🖤 Điện Ma Hoàng** để mở đủ 7 trụ cột (Đọc vị, Bàn cờ 3 lớp, Đòn bẩy, Giữ khung, Gọt lời, Thuật Đế Vương & Phòng Luyện Phản Xạ)!`;
+      }
+
+            if (persona.id === 'vuong_lam') {
         return `Tâm loạn thì mưu hỏng. Mọi tiếng ồn bên ngoài chỉ có sức mạnh khi bạn cho phép nó bước vào trong.\n\nHỏi chính mình đúng một câu: "6 tháng nữa, việc này còn quan trọng không, và nó có đưa mình gần hơn tới người mình muốn trở thành không?"\nNếu có — âm thầm làm đến cùng. Nếu không — buông ngay, đừng ngoái lại.`;
       }
 
@@ -10200,6 +11241,7 @@ Người dùng viết: "${userQuestion.trim()}"`;
       sendBtn.disabled = false;
       sendBtn.classList.remove('opacity-60');
       renderAIWorkspace();
+      if (state.autoTts) speakAiText(replyText, activeRoom.length - 1);
     }
 
     // ===========================
@@ -10971,6 +12013,13 @@ Người dùng viết: "${userQuestion.trim()}"`;
           if (msg) copyTextToClipboard(msg.content);
           return;
         }
+        const sp = e.target.closest('[data-speak-chat-idx]');
+        if (sp) {
+          const idx = Number(sp.dataset.speakChatIdx);
+          const msg = ensurePersonaChat(state.activePersona)[idx];
+          if (msg) speakAiText(msg.content, idx);
+          return;
+        }
         const actBtn = e.target.closest('[data-ai-action-msg]');
         if (actBtn) {
           const msg = ensurePersonaChat(state.activePersona)[Number(actBtn.dataset.aiActionMsg)];
@@ -10985,6 +12034,132 @@ Người dùng viết: "${userQuestion.trim()}"`;
         omnibusRail.addEventListener('click', e => {
           const btn = e.target.closest('[data-ai-cmd]');
           if (btn) handleAiOmnibusCmd(btn.dataset.aiCmd);
+        });
+      }
+
+      // AI Voice Mic & Auto-TTS listeners
+      const voiceMicBtn = document.getElementById('aiVoiceMicBtn');
+      if (voiceMicBtn) voiceMicBtn.addEventListener('click', toggleAiVoiceInput);
+
+      const autoTtsEl = document.getElementById('autoTtsToggle');
+      if (autoTtsEl) {
+        autoTtsEl.addEventListener('change', e => {
+          state.autoTts = !!e.target.checked;
+          saveState();
+          if (!state.autoTts) stopAiSpeech();
+          showToast(state.autoTts ? '🔊 Đã bật tự động đọc phản hồi AI!' : '🔇 Đã tắt tự động đọc AI.');
+        });
+      }
+
+      // 36 Stratagems Modal listeners
+      const closeStratBtn = document.getElementById('closeStratagems36Btn');
+      if (closeStratBtn) closeStratBtn.addEventListener('click', () => toggleModal('stratagems36Modal', false));
+      const stratModal = document.getElementById('stratagems36Modal');
+      if (stratModal) {
+        stratModal.addEventListener('click', e => {
+          if (e.target === stratModal) toggleModal('stratagems36Modal', false);
+          const grpBtn = e.target.closest('[data-strat-group]');
+          if (grpBtn) {
+            activeStratagemGroup = grpBtn.dataset.stratGroup;
+            renderStratagems36();
+            return;
+          }
+          const askBtn = e.target.closest('[data-ask-strat-id]');
+          if (askBtn) {
+            const s = STRATAGEMS_36.find(x => x.id === Number(askBtn.dataset.askStratId));
+            if (s) {
+              toggleModal('stratagems36Modal', false);
+              state.activePersona = 'trac_pham';
+              saveState();
+              switchTab('ai');
+              sendChatMessage(`Hãy phân tích chi tiết cách áp dụng Kế #${s.id} (${s.name}) vào lĩnh vực ${state.activeDomain || 'cuộc sống hiện đại'} và cách phòng thủ nếu đối thủ dùng kế này với tôi.`);
+            }
+          }
+        });
+      }
+      const stratSearch = document.getElementById('stratagems36Search');
+      if (stratSearch) stratSearch.addEventListener('input', renderStratagems36);
+
+      // 12 Manipulation Defense Modal listeners
+      const closeManipBtn = document.getElementById('closeManipDefenseBtn');
+      if (closeManipBtn) closeManipBtn.addEventListener('click', () => toggleModal('manipulationDefenseModal', false));
+      const manipModal = document.getElementById('manipulationDefenseModal');
+      if (manipModal) {
+        manipModal.addEventListener('click', e => {
+          if (e.target === manipModal) toggleModal('manipulationDefenseModal', false);
+          const togBtn = e.target.closest('[data-toggle-manip-id]');
+          if (togBtn) {
+            const id = togBtn.dataset.toggleManipId;
+            state.masteredDefenses = state.masteredDefenses || [];
+            if (state.masteredDefenses.includes(id)) {
+              state.masteredDefenses = state.masteredDefenses.filter(x => x !== id);
+              showToast('Đã bỏ đánh dấu đòn tâm lý này.');
+            } else {
+              state.masteredDefenses.push(id);
+              showToast('🛡️ +15 XP! Đã tăng độ miễn nhiễm tâm lý.');
+            }
+            saveState();
+            renderManipDefense();
+            renderProfileRPG();
+            renderDashboard();
+            return;
+          }
+          const drillBtn = e.target.closest('[data-drill-manip-id]');
+          if (drillBtn) {
+            const d = MANIPULATION_DEFENSE_12.find(x => x.id === drillBtn.dataset.drillManipId);
+            if (d) {
+              toggleModal('manipulationDefenseModal', false);
+              state.activePersona = 'trac_pham';
+              saveState();
+              switchTab('ai');
+              sendChatMessage(`Hãy đặc huấn cách nhận diện và phá đòn "${d.name}" trong lĩnh vực ${state.activeDomain || 'đời sống hiện đại'}: giả lập 1 đối thủ dùng đúng đòn này với tôi để tôi luyện phản đòn EQ ngay!`);
+            }
+          }
+        });
+      }
+      const manipSearch = document.getElementById('manipDefenseSearch');
+      if (manipSearch) manipSearch.addEventListener('input', renderManipDefense);
+
+      // 10 Trác Phàm Strategic Instincts Modal & Archetype Tab shortcuts
+      const archTpBtn = document.getElementById('archOpenTpInstinctsBtn');
+      if (archTpBtn) archTpBtn.addEventListener('click', openTracPhamInstinctsModal);
+      const arch36Btn = document.getElementById('archOpen36StratBtn');
+      if (arch36Btn) arch36Btn.addEventListener('click', () => openStratagems36Modal(''));
+
+      const closeTpBtn = document.getElementById('closeTpInstinctsBtn');
+      if (closeTpBtn) closeTpBtn.addEventListener('click', () => toggleModal('tracPhamInstinctsModal', false));
+      const tpModal = document.getElementById('tracPhamInstinctsModal');
+      if (tpModal) {
+        tpModal.addEventListener('click', e => {
+          if (e.target === tpModal) toggleModal('tracPhamInstinctsModal', false);
+          const togBtn = e.target.closest('[data-toggle-tp-instinct]');
+          if (togBtn) {
+            const id = togBtn.dataset.toggleTpInstinct;
+            state.masteredInstincts = state.masteredInstincts || [];
+            if (state.masteredInstincts.includes(id)) {
+              state.masteredInstincts = state.masteredInstincts.filter(x => x !== id);
+              showToast('Đã bỏ đánh dấu bản năng này.');
+            } else {
+              state.masteredInstincts.push(id);
+              showToast('👑 +20 XP! Đã thẩm thấu thêm 1 Bản năng Trác Phàm.');
+            }
+            saveState();
+            renderTracPhamInstincts();
+            renderProfileRPG();
+            renderDashboard();
+            return;
+          }
+          const drillBtn = e.target.closest('[data-drill-tp-instinct]');
+          if (drillBtn) {
+            const ins = TRAC_PHAM_INSTINCTS.find(x => x.id === drillBtn.dataset.drillTpInstinct);
+            if (ins) {
+              toggleModal('tracPhamInstinctsModal', false);
+              state.activePersona = 'trac_pham';
+              saveState();
+              switchTab('ai');
+              sendChatMessage(`Hãy đặc huấn cho tôi Bản năng #${ins.num} (${ins.title}) trong lĩnh vực ${state.activeDomain || 'cuộc sống hiện đại'}: đặt cho tôi 1 tình huống hóc búa thực tế để kiểm tra phản xạ ngay bây giờ!`);
+            }
+          }
         });
       }
 
@@ -12115,5 +13290,1256 @@ Người dùng viết: "${userQuestion.trim()}"`;
       }
     });
   </script>
+
+  <!-- VUA OS v6: ĐIỆN MA HOÀNG — TRÁC PHÀM TOÀN THƯ (7 TRỤ CỘT + PHÒNG LUYỆN PHẢN XẠ) -->
+  <script>
+  (function () {
+    'use strict';
+
+    function ensureMhState() {
+      if (typeof state === 'undefined' || !state) return null;
+      if (!state.maHoang || typeof state.maHoang !== 'object') {
+        state.maHoang = {
+          activeWing: 'psych',
+          masteredIds: [],
+          profiles: [],
+          plans: [],
+          rhetoricIdx: 0,
+          rulerType: 'money',
+          leverage: { money: 60, info: 70, time: 65, batna: 55, ego: 75 },
+          quizBest: 0
+        };
+      }
+      if (!Array.isArray(state.maHoang.masteredIds)) state.maHoang.masteredIds = [];
+      if (!Array.isArray(state.maHoang.profiles)) state.maHoang.profiles = [];
+      if (!Array.isArray(state.maHoang.plans)) state.maHoang.plans = [];
+      if (!Array.isArray(state.maHoang.formulas)) state.maHoang.formulas = [];
+      if (!Array.isArray(state.maHoang.behaviors)) state.maHoang.behaviors = [];
+      if (!state.maHoang.leverage) state.maHoang.leverage = { money: 60, info: 70, time: 65, batna: 55, ego: 75 };
+      return state.maHoang;
+    }
+
+    function persistMh() {
+      if (typeof saveState === 'function') saveState();
+      if (typeof renderProfileRPG === 'function') renderProfileRPG();
+      if (typeof renderDashboard === 'function') renderDashboard();
+      if (typeof updateAiSyncTelemetry === 'function') updateAiSyncTelemetry();
+    }
+
+    function esc(str) {
+      if (typeof escapeHtml === 'function') return escapeHtml(str);
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function toast(msg) {
+      if (typeof showToast === 'function') { showToast(msg); return; }
+      const t = document.getElementById('toast');
+      if (t) {
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window._mhToastTimer);
+        window._mhToastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      }
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast('📋 Đã sao chép câu thoại!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('📋 Đã sao chép!'); } catch (e) {}
+      ta.remove();
+    }
+
+    function askTracPham(promptText) {
+      closeMaHoangModal();
+      if (typeof openPersonaChat === 'function') {
+        openPersonaChat('trac_pham', promptText);
+      } else {
+        const inp = document.getElementById('chatInput');
+        if (inp) { inp.value = promptText; inp.focus(); }
+        toast('👑 Đã nạp câu hỏi vào ô chat Quân sư Trác Phàm!');
+      }
+    }
+
+    function toggleMastered(id) {
+      const mh = ensureMhState();
+      if (!mh) return;
+      const set = new Set(mh.masteredIds);
+      if (set.has(id)) {
+        set.delete(id);
+        toast('Đã bỏ đánh dấu luyện.');
+      } else {
+        set.add(id);
+        toast('🖤 +20 XP Ma Hoàng · Đã khắc sâu tâm pháp!');
+      }
+      mh.masteredIds = Array.from(set);
+      persistMh();
+      renderMaHoangBody();
+    }
+
+    // =========================================================================
+    // DỮ LIỆU ĐẦY ĐỦ 7 TRỤ CỘT + 10 CÂU HỎI PHẢN XẠ ACTIVE RECALL
+    // =========================================================================
+    const PSYCH_MOVES = [
+      {
+        id: 'pm_1',
+        name: 'Định Khung Thực Tại (Frame Control & False Dichotomy)',
+        core: 'Ai định nghĩa luật chơi, người đó thắng. Thay vì cãi đúng–sai, đưa 2 lựa chọn đều dẫn về lợi ích của bạn.',
+        exec: 'Gạt bỏ câu hỏi "Có/Không", thay bằng câu hỏi chọn phương án A hoặc B đều có lợi cho thế cờ của bạn.',
+        script: 'Anh muốn chốt luôn phương án A hôm nay để giữ mức ưu đãi này, hay để tuần sau áp bảng giá mới?',
+        defense: 'Khi bị ép chọn A hoặc B, phá khung ngay: "Cả hai hướng đó chưa phù hợp, tôi đề xuất phương án C."'
+      },
+      {
+        id: 'pm_2',
+        name: 'Hiệu Ứng Neo & Cánh Cửa Trước Mặt (Anchoring + Door-in-the-Face)',
+        core: 'Muốn lấy 3, hãy mở miệng đòi 10 bằng lý lẽ đanh thép. Khi họ từ chối, bạn "nhượng bộ" xuống 3 — tâm lý có qua có lại ép họ gật đầu và còn tưởng mình hời.',
+        exec: 'Luôn là người phát giá hoặc đặt mốc chuẩn đầu tiên với luận cứ rõ ràng; bước lùi phải trông như bạn đang "chiếu cố riêng" cho họ.',
+        script: 'Mức chuẩn bên tôi là 100 triệu trong 3 tuần. Nhưng vì mối quan hệ lâu dài với anh, tôi gánh bớt rủi ro chốt riêng anh mức 70 triệu nếu ký trong hôm nay.',
+        defense: 'Cười nhẹ lờ đi con số neo đầu tiên và đặt lại mốc mới bằng dữ liệu thị trường độc lập.'
+      },
+      {
+        id: 'pm_3',
+        name: 'Bẫy Chi Phí Chìm & Hiệu Ứng Ben Franklin',
+        core: 'Đừng đòi hỏi việc lớn ngay. Hãy nhờ đối phương giúp một việc nhỏ; khi họ đã bỏ công sức/thể diện vì bạn, não họ tự hợp lý hóa rằng "mình rất coi trọng người này".',
+        exec: 'Xin ý kiến chuyên môn, nhờ họ sửa một chi tiết nhỏ hoặc đầu tư thời gian vào dự án chung trước khi đưa đề nghị lớn.',
+        script: 'Chỗ này chuyên môn anh cực sắc, anh góp ý giúp tôi 2 dòng này nhé — có góc nhìn của anh thì bản này mới đủ tầm.',
+        defense: 'Đánh giá mọi quyết định theo giá trị tương lai, tuyệt đối cắt lỗ dứt khoát bất kể đã bỏ ra bao nhiêu công sức trước đó.'
+      },
+      {
+        id: 'pm_4',
+        name: 'Phần Thưởng Gián Đoạn (Intermittent Reinforcement)',
+        core: 'Khen thưởng liên tục gây nhờn và mất giá trị. Sự đan xen giữa chuẩn mực lạnh lùng và công nhận bất ngờ đúng lúc tạo vòng lặp dopamine khiến đối phương luôn khao khát sự thừa nhận từ bạn.',
+        exec: 'Giữ tiêu chuẩn cao, ít khen xã giao; chỉ thưởng/khen sâu sắc khi họ thật sự vượt ngưỡng mong đợi.',
+        script: 'Bình thường tôi ít khen, nhưng nước xử lý hôm nay của cậu thật sự ra dáng người làm việc lớn.',
+        defense: 'Không để giá trị bản thân phụ thuộc vào cảm xúc nắng mưa của người khác; đo bằng tiêu chuẩn nội tại.'
+      },
+      {
+        id: 'pm_5',
+        name: 'Gieo Ý Tưởng (Inception — Để Họ Tự Nghĩ Ra)',
+        core: 'Người ta chống lại ý tưởng bị áp đặt, nhưng bảo vệ đến chết ý tưởng họ tin là do chính mình nghĩ ra.',
+        exec: 'Dùng 2–3 câu hỏi gợi mở nối tiếp để đối phương tự thốt ra giải pháp bạn muốn, rồi lập tức ghi nhận công lao của họ.',
+        script: 'Nếu tiến độ cứ trễ kiểu này thì bên chịu áp lực đầu tiên là phòng mình. Theo anh, mình có nên tự chốt lại đầu mối từ hôm nay không?',
+        defense: 'Trước khi gật đầu với "ý tưởng của chính mình", lùi lại 5 giây hỏi: "Ai vừa dẫn dắt câu hỏi này và họ được lợi gì?"'
+      },
+      {
+        id: 'pm_6',
+        name: 'Thả Mồi Thử Phản Ứng (Controlled Bait & Baseline)',
+        core: 'Quan sát 5 phút đầu để nắm đường cơ sở (tốc độ nói, nhịp thở, ánh mắt). Sau đó tung một tin thử hoặc lợi ích nhỏ xem ai vội nhảy ra, ai vội thanh minh.',
+        exec: 'Kẻ thanh minh khi chưa bị hỏi là kẻ có tật; kẻ nổi nóng bất thường khi chạm chủ đề X là kẻ đang lộ tử huyệt ở X.',
+        script: 'Nghe bảo đợt tới công ty rà soát lại toàn bộ khâu nhà cung cấp cũ đấy... anh thấy khâu nào dễ bị soi nhất?',
+        defense: 'Giữ nhịp thở và sắc mặt phẳng lặng (Poker Face), không bao giờ thanh minh thừa lời.'
+      }
+    ];
+
+    const PLAN_TEMPLATES = [
+      {
+        title: 'Tranh Dự Án Lớn Trước Đối Thủ Công Sở',
+        goal: 'Nắm quyền trưởng dự án mà sếp và team đều tâm phục khẩu phục',
+        layer1: 'Chủ động nhường phần trình bày bề nổi và việc hành chính rườm rà cho đối thủ để họ chủ quan nghĩ mình không tranh giành.',
+        layer2: 'Âm thầm nắm chặt dữ liệu khách hàng lõi + bản dự toán rủi ro 3 kịch bản; gửi trực tiếp bản giải pháp chốt hạ vào thời điểm đối thủ bị sếp chất vấn.',
+        layer3: 'Nếu sếp vẫn giao đối thủ làm trưởng, đề nghị làm "Phụ trách kiểm soát rủi ro & KPI" — thắng thì có công cố vấn, đối thủ vỡ trận thì mình lên thay sạch sẽ.',
+        strat: 'Kế #01 Man Thiên Quá Hải + Kế #30 Phản Khách Vi Chủ'
+      },
+      {
+        title: 'Chốt Deal Giá Cao Với Khách Hàng Ép Giá',
+        goal: 'Bán đúng giá kỳ vọng và biến khách thành người tự chốt nhanh',
+        layer1: 'Đưa gói Premium giá cao hơn 35% kèm đầy đủ hạng mục để neo tâm lý khách vào chuẩn cao.',
+        layer2: 'Rút gọn thành gói Tiêu chuẩn đúng mức giá mục tiêu, nhấn mạnh giới hạn suất triển khai trong tuần để kích hoạt sự khan hiếm.',
+        layer3: 'Nếu khách vẫn lưỡng lự, tách một gói Dùng thử có trả phí nhỏ (chi phí chìm) để họ bước chân vào hệ sinh thái trước.',
+        strat: 'Kế #17 Phao Chuyên Dẫn Ngọc + Kế #16 Dục Cầm Cố Túng'
+      },
+      {
+        title: 'Phản Công Kẻ Đâm Sau Lưng Tung Tin Đồn',
+        goal: 'Làm kẻ đó tự lộ mặt trước tập thể mà mình vẫn giữ hình ảnh điềm đạm',
+        layer1: 'Tỏ ra hoàn toàn bình thản, vẫn niềm nở hợp tác như chưa nghe thấy gì (Giả si bất điên).',
+        layer2: 'Thả 2 mảnh thông tin khác nhau (mồi thử) cho các đầu mối nghi ngờ để xác định chính xác nguồn rò rỉ, đồng thời ghi chép bằng chứng văn bản.',
+        layer3: 'Trong cuộc họp chung, đặt câu hỏi dữ liệu thật lịch sự khiến đối phương tự mâu thuẫn; sau đó đứng ra hòa giải để gom trọn uy tín.',
+        strat: 'Kế #13 Đả Thảo Kinh Xà + Kế #03 Tá Đao Sát Nhân'
+      },
+      {
+        title: 'Tách Nhóm Lập Đế Chế Riêng An Toàn',
+        goal: 'Chuyển giao từ người làm thuê / đối tác nhỏ sang tự chủ hoàn toàn không bị đánh úp',
+        layer1: 'Vẫn hoàn thành xuất sắc KPI hiện tại để giữ uy tín và không gây bất kỳ nghi ngờ nào.',
+        layer2: 'Âm thầm chuẩn hóa năng lực lõi, danh sách đối tác độc lập và quỹ dự phòng tối thiểu 6–12 tháng.',
+        layer3: 'Khi rời đi, bàn giao trọn vẹn sạch sẽ giữ quan hệ tốt đẹp — biến sếp cũ thành đối tác hoặc khách hàng đầu tiên.',
+        strat: 'Kế #08 Ám Độ Trần Thương + Kế #21 Kim Thiền Thoát Xác'
+      }
+    ];
+
+    const LEVERAGE_ARTS = [
+      {
+        id: 'lv_1',
+        title: '1. Chia Lợi Nhìn Thấy — Nuốt Cấu Trúc Kiểm Soát',
+        rule: 'Cho đối phương cầm phần lợi ngắn hạn rực rỡ (tiền mặt lẻ, chức danh đẹp, lời khen trước đám đông). Giữ trọn trong tay nguồn hàng, dữ liệu khách hàng, mối quan hệ lõi và quyền phân phối.',
+        result: 'Họ hả hê đếm tiền lẻ và khen bạn hào phóng, còn bạn nắm toàn bộ máy in tiền và quyền bật/tắt cuộc chơi.'
+      },
+      {
+        id: 'lv_2',
+        title: '2. Bất Đối Xứng Thông Tin (Chia Mảnh Bản Đồ)',
+        rule: 'Không bao giờ để một người nắm trọn toàn cảnh bàn cờ. A nắm khâu A, B nắm khâu B — chỉ duy nhất bạn là trục ghép nối ở giữa.',
+        result: 'Không ai có thể tự tách ra thay thế bạn; mọi bên đều phụ thuộc vào bạn để mảnh việc của họ có giá trị.'
+      },
+      {
+        id: 'lv_3',
+        title: '3. Đẩy Đao Không Dính Máu & Thu Dọn Tàn Cuộc',
+        rule: 'Khi hai thế lực xung đột lợi ích, không đứng ra chửi bới. Để họ tự va chạm theo đúng quy luật lợi ích, rồi bạn bước vào làm người hòa giải hoặc người cứu vớt.',
+        result: 'Vừa loại được rủi ro, vừa thu gom tài nguyên, vừa được cả hai phía mang ơn vì bạn là người giữ ổn định.'
+      },
+      {
+        id: 'lv_4',
+        title: '4. Biến Thiệt Hại Thành "Lựa Chọn Tự Nguyện"',
+        rule: 'Trước khi đưa điều khoản bất lợi cho đối phương, hãy phân tích sắc bén một kịch bản tệ gấp đôi nếu không có bạn xử lý, rồi đưa giải pháp "cứu vớt" của bạn.',
+        result: 'Họ chấp nhận nhường 30% biên lợi nhuận mà vẫn cảm ơn rối rít vì tin bạn vừa giúp họ không mất trắng 100%.'
+      }
+    ];
+
+    const ATTRACTION_PILLARS = [
+      { title: '1. Giữ Khung Tâm Lý (Frame Control)', desc: 'Có mục tiêu, lịch trình và nguyên tắc riêng. Không xin lỗi vô cớ, không chạy theo cảm xúc nắng mưa của đối phương.' },
+      { title: '2. Cơ Chế Đẩy – Kéo (Push–Pull)', desc: 'Kéo lại bằng ánh mắt sâu và lời khen cực tinh tế; ngay khi không khí nóng nhất, đẩy nhẹ bằng câu trêu đùa hoặc chủ động kết thúc trước khi nhạt.' },
+      { title: '3. Khan Hiếm & Nhịp Bất Định', desc: 'Không túc trực 24/7. Lúc xuất hiện thì trọn vẹn chất lượng; lúc chìm vào sự nghiệp thì dứt khoát. Khoảng trống khiến đối phương tự nghĩ về bạn.' },
+      { title: '4. Kích Hoạt Đầu Tư Ngược (Investment)', desc: 'Đừng chỉ cho đi một chiều. Để cô ấy đầu tư ngược lại: chọn đồ giúp bạn, chờ bạn xong việc, nấu ăn, kể chuyện sâu kín. Càng đầu tư càng khó dứt.' },
+      { title: '5. An Toàn Quyết Đoán × Tự Chủ Khó Nắm Bắt', desc: 'Đủ bản lĩnh để cô ấy dựa vào (bạn chọn quán, xử lý rắc rối gọn), nhưng đủ tự chủ để cô ấy luôn cảm nhận giá trị cao của bạn.' }
+    ];
+
+    const SHIT_TESTS = [
+      {
+        id: 'st_1',
+        test: '"Anh chắc nói mấy câu ngọt thế này với nhiều cô rồi đúng không?"',
+        weak: '"Không hề, anh thề anh chỉ nói với mình em thôi!" (Vội thanh minh → mất khung, tụt giá trị)',
+        tracPham: '"Nhiều lắm, nhưng em là người đầu tiên nghe mà không tin đấy. Xem ra em tỉnh táo hơn anh tưởng." (Cười nhẹ, thừa nhận kiểu đùa + đẩy ngược khen tinh tế)'
+      },
+      {
+        id: 'st_2',
+        test: '"Hôm nay em hơi bận rồi, để hôm khác đi chơi nhé."',
+        weak: '"Thế khi nào em rảnh? Mai hay thứ 7? Anh đợi em nhé." (Đuổi theo xin lịch → lộ sự thiếu lựa chọn)',
+        tracPham: '"Ok em, cứ xử lý xong việc đi. Khi nào rảnh hẳn thì báo anh, nếu trùng lịch trống anh sắp xếp." (Gọn, lịch sự, trả bóng về phía cô ấy)'
+      },
+      {
+        id: 'st_3',
+        test: '"Nhắn tin mãi chẳng thấy trả lời, anh bận việc gì mà ghê thế?"',
+        weak: '"Anh xin lỗi, nãy họp sếp mắng quá không cầm máy được..." (Giải thích như báo cáo cấp trên)',
+        tracPham: '"Anh đang tập trung dứt điểm dự án nên không ôm điện thoại. Nhớ anh rồi à?" (Vừa khẳng định kỷ luật sự nghiệp, vừa kéo nhẹ bằng sự tự tin)'
+      },
+      {
+        id: 'st_4',
+        test: '"Anh chẳng quan tâm em như trước nữa..."',
+        weak: '"Anh có mà! Em muốn anh làm gì anh làm hết!" (Đầu hàng cảm xúc → bị dắt mũi lâu dài)',
+        tracPham: '"Anh vẫn để ý, chỉ là anh chọn thể hiện bằng việc làm hơn là nói nhiều. Hôm nay có chuyện gì làm em mệt à, kể anh nghe." (Giữ khung vững + vẫn đủ ấm áp chạm gốc)'
+      },
+      {
+        id: 'st_5',
+        test: '"Người yêu cũ của em hồi trước lúc nào cũng chiều em kiểu này..."',
+        weak: '"Thế để anh làm y hệt cho em vui" hoặc nổi cáu ghen tuông.',
+        tracPham: '"Nghe cũng chu đáo đấy, nhưng anh có cách riêng của anh. Nếu em thích kiểu cũ thì hai ta khó hợp rồi." (Lạnh đầu, đặt ranh giới sắc như dao)'
+      },
+      {
+        id: 'st_6',
+        test: '"Cô kia nhìn xinh hơn em phải không?"',
+        weak: '"Không, em xinh nhất trên đời!" (Sáo rỗng, ai cũng biết là nịnh)',
+        tracPham: '"Cũng có nét đấy, nhưng gu anh không phải kiểu nhìn cái chán ngay. Em thắng ở cái thần thái khó đoán hơn." (Đẩy nhẹ rồi kéo cực sâu)'
+      },
+      {
+        id: 'st_7',
+        test: '"Cuối tuần anh rảnh không, qua chở em đi chỗ này mua đồ giúp em nhé?" (Thử biến bạn thành tài xế miễn phí)',
+        weak: '"Ừ mấy giờ anh qua đón!" (Tự biến mình thành phương án tiện lợi)',
+        tracPham: '"Cuối tuần anh kín lịch mất rồi. Nhưng nếu tối thứ 6 em đãi anh ly cà phê thì anh xem xếp lại lịch giúp." (Luôn có trao đổi giá trị ngang hàng)'
+      },
+      {
+        id: 'st_8',
+        test: '"Em nghĩ mình chỉ nên làm bạn thôi..."',
+        weak: '"Tại sao? Anh sai ở đâu để anh sửa?" (Cầu xin → đóng đinh thất bại)',
+        tracPham: '"Anh tôn trọng quyết định của em. Anh có đủ bạn rồi nên mình dừng ở đây cho gọn nhé, chúc em vui." (Cắt lỗ dứt khoát — giữ trọn phẩm giá & kích hoạt hiệu ứng mất mát)'
+      },
+      {
+        id: 'st_9',
+        test: '"Sao anh tự tin thế, anh nghĩ ai cũng thích anh à?"',
+        weak: '"Đâu có, anh bình thường thôi mà..." (Tự hạ bản thân → mất khí chất)',
+        tracPham: '"Không phải ai cũng thích, nhưng người có gu tốt thường khó bỏ qua lắm. Em thuộc nhóm nào?" (Đùa tự tin + lật ngược bắt cô ấy tự chứng minh)'
+      },
+      {
+        id: 'st_10',
+        test: '"Đã xem tin nhắn mà không trả lời ngay là sao?!"',
+        weak: '"Xin lỗi em nhé, anh lỡ tay chạm vào..." (Sợ sệt trước cơn giận vô lý)',
+        tracPham: '"Anh đọc xong còn đang suy nghĩ câu trả lời xứng đáng với em chứ không nhắn qua loa. Đừng nóng thế, xấu đi đấy." (Bình tĩnh chuyển từ thế bị cáo sang người dẫn dắt)'
+      }
+    ];
+
+    const RHETORIC_WEAPONS = [
+      { name: '1. Khoảng Lặng 3–5 Giây', tip: 'Nghe xong câu nói dối hoặc đòi hỏi vô lý, im lặng nhìn thẳng mắt 4 giây. Kẻ yếu tâm lý sẽ tự hoảng mà nói hớ hoặc tự hạ điều kiện.' },
+      { name: '2. Hỏi Ngược Tước Vũ Khí', tip: 'Ai đặt câu hỏi, người đó cầm quyền điều khiển. Đổi thế thủ thành thế công bằng: "Cụ thể chỗ nào chưa ổn?" / "Nếu anh ở vị trí tôi, anh chốt thế nào?"' },
+      { name: '3. Khen Để Trói (Labeling)', tip: 'Gắn nhãn danh dự đúng hành động bạn muốn: "Tôi biết anh là người trọng chữ tín, chắc chắn không vì chút việc nhỏ mà mất uy tín lớn."' },
+      { name: '4. Thép Bọc Nhung', tip: 'Công thức 3 nhịp: [Công nhận cái tôi họ] + [Nhát dao sự thật/dữ liệu] + [Đề xuất hướng có lợi cho mình].' },
+      { name: '5. Nhịp Chậm 20% & Hạ Tông Cuối Câu', tip: 'Nói chậm chứng tỏ không sợ bị cắt lời. Hạ tông cuối câu biến lời nói thành mệnh lệnh ngầm (lên tông cuối câu nghe giống đang xin phép).' }
+    ];
+
+    const RHETORIC_FORGE = [
+      {
+        scene: 'Bị đồng nghiệp khen khéo để đẩy việc gấp sang mình',
+        soft: 'Cảm ơn cậu tin tưởng nhé, nhưng lịch hôm nay mình kín hết cho phần X rồi. Cậu làm trước khung chính, chiều 3h mình rảnh 10 phút xem góp ý phụ cậu.',
+        steady: 'Cảm ơn cậu đánh giá cao. Phần việc của mình đã khóa deadline với sếp hôm nay nên mình không thể nhận thêm. Cậu báo trưởng nhóm điều phối lại cho kịp tiến độ nhé.',
+        tracPham: 'Cậu nhìn ra điểm mạnh của tôi là rất tinh, nhưng việc nào thuộc trách nhiệm ai thì người đó làm mới đúng luật. Tôi không nhận việc làm hộ; nếu muốn đổi hạng mục thì mang bảng phân công lên chốt cùng sếp.'
+      },
+      {
+        scene: 'Đối tác ép giảm giá sâu ngay phút chót',
+        soft: 'Bên mình cũng rất muốn đồng hành lâu dài cùng anh. Mức giá này đã sát chi phí rồi, hay mình giữ nguyên giá và bên em tặng thêm phần hỗ trợ bảo hành nhé?',
+        steady: 'Nếu giảm giá 20% theo đề xuất của anh, mình sẽ phải cắt hạng mục B và C để đảm bảo chất lượng không giảm. Anh muốn giữ trọn gói hay rút gọn phạm vi?',
+        tracPham: '(Im lặng 4 giây, nhìn thẳng) Giá tôi báo là giá của kết quả chắc thắng, không phải giá mặc cả ngoài chợ. Anh chọn người rẻ hơn tôi rất tôn trọng, nhưng khi sự cố xảy ra, chi phí sửa sai sẽ gấp ba phần chênh hôm nay.'
+      },
+      {
+        scene: 'Phát hiện đối phương nói dối hoặc vòng vo trốn trách nhiệm',
+        soft: 'Có vẻ thông tin hai bên đang hơi lệch nhau một chút, mình mở lại tin nhắn/email hôm trước đối chiếu cho rõ khỏi hiểu lầm nhé.',
+        steady: 'Tôi muốn chốt lại đúng dữ liệu: hôm thứ Ba anh xác nhận mốc X, hôm nay tiến độ đang ở Y. Nguyên nhân cụ thể đang tắc ở đâu để mình xử lý thẳng?',
+        tracPham: '(Ngắt nhẹ, nói chậm) Đừng kể thêm lý do nữa, tôi chỉ cần một câu trả lời đúng sự thật: anh làm được trước 5h chiều nay hay tôi chuyển giao cho người khác ngay bây giờ?'
+      },
+      {
+        scene: 'Bị cà khịa, hạ thấp uy tín trước đám đông',
+        soft: 'Haha cảm ơn anh quan tâm quá, chắc hôm nào phải mời anh cà phê học hỏi thêm mới được.',
+        steady: 'Góc nhìn của anh khá thú vị, nhưng tôi quen đánh giá bằng kết quả thực tế cuối quý hơn là lời nhận xét bên lề.',
+        tracPham: '(Mỉm cười lạnh, nhìn thẳng mắt 3 giây) Câu đó anh nói vui hay anh đang thật sự lo lắng? Cứ nói rõ ý anh xem nào, ở đây toàn người lớn cả.'
+      },
+      {
+        scene: 'Đòi nợ hoặc đòi quyền lợi bị dây dưa lâu ngày',
+        soft: 'Đợt này mình cũng đang cần xoay chút việc cá nhân, cậu xem thu xếp gửi lại mình trong tuần này được không nhé?',
+        steady: 'Khoản X đã quá hạn 10 ngày so với thỏa thuận. Tôi gửi sẵn số tài khoản ở đây, anh xác nhận giúp tôi mốc ngày giờ chuyển khoản cụ thể nhé.',
+        tracPham: 'Tôi biết anh là người rất coi trọng chữ tín trong giới này nên tôi mới chờ đến hôm nay. Mình chốt gọn trong 18h tối nay để giữ đẹp mối quan hệ lâu dài, đừng để chuyện nhỏ làm mất giá trị lớn của anh.'
+      },
+      {
+        scene: 'Phá bẫy cảm giác tội lỗi ("Trước giờ tôi giúp cậu bao nhiêu...")',
+        soft: 'Mình luôn nhớ và biết ơn lần trước cậu giúp mình. Tiếc là việc hôm nay vượt quá khả năng mình thật sự không kham nổi.',
+        steady: 'Tôi rất trân trọng sự hỗ trợ trước đây của anh và luôn sẵn sàng đáp lại trong phạm vi phù hợp. Còn yêu cầu hôm nay đi ngược nguyên tắc của tôi nên tôi xin phép từ chối.',
+        tracPham: 'Ân tình trước đây tôi ghi nhận rõ ràng và không quên. Nhưng giúp nhau là tự nguyện, không phải cái cớ để ép tôi làm việc bất hợp lý hôm nay. Tách bạch hai chuyện ra thì mình mới đi đường dài được.'
+      },
+      {
+        scene: 'Muốn từ chối lời mời / kèo nhậu vô bổ mà không mất lòng',
+        soft: 'Cảm ơn anh em nhớ tới nhé, tối nay mình lỡ có hẹn việc nhà mất rồi, để dịp khác mình bù sau nha!',
+        steady: 'Tối nay tôi khóa lịch cho dự án cá nhân quan trọng nên xin phép vắng mặt. Chúc anh em buổi tối vui vẻ.',
+        tracPham: 'Tôi không đi mấy kèo xã giao không mục tiêu nữa. Khi nào có việc lớn cần bàn nghiêm túc thì gọi tôi, tôi có mặt ngay.'
+      },
+      {
+        scene: 'Đàm phán tăng lương / tăng quyền hạn với cấp trên',
+        soft: 'Em rất thích môi trường hiện tại và muốn gắn bó lâu dài. Nhờ sếp xem xét giúp em lộ trình điều chỉnh thu nhập tương xứng với kết quả quý vừa rồi ạ.',
+        steady: 'Trong 6 tháng qua, mảng em phụ trách đã tăng hiệu suất X% và tiết kiệm Y chi phí. Em đề xuất điều chỉnh mức đãi ngộ lên Z kể từ tháng tới để em tiếp tục đẩy mục tiêu Q3.',
+        tracPham: 'Đây là con số giá trị thực tế tôi đã tạo ra và đây là 2 mục tiêu lớn tôi cam kết mang về quý tới. Mức đề xuất của tôi là Z — anh xem phương án nào phù hợp để mình chốt trước thứ Sáu này.'
+      }
+    ];
+
+    const RULER_TYPES = {
+      money: {
+        label: '💰 Kẻ Tham Tiền',
+        nature: 'Dễ đoán nhất, hành động thẳng theo lợi ích vật chất. Trung thành với ví tiền chứ không trung thành với khẩu hiệu.',
+        assign: 'Giao tuyến đầu bán hàng, khai phá thị trường, việc đo lường thẳng bằng doanh số/KPI.',
+        reward: 'Thưởng tiền mặt minh bạch theo kết quả; chia bậc thang thưởng rõ ràng.',
+        control: 'Giữ chặt nguồn chi và cơ chế duyệt thưởng; luôn để họ "đói vừa đủ" để còn động lực chạy.',
+        danger: 'Tuyệt đối KHÔNG giao giữ kho, quản trị dữ liệu nhạy cảm hay nắm trọn nguồn khách không giám sát.'
+      },
+      fame: {
+        label: '🏆 Kẻ Háo Danh',
+        nature: 'Sợ mất mặt hơn sợ mất tiền; sẵn sàng làm việc gấp đôi nếu được vinh danh trước đám đông.',
+        assign: 'Làm gương mặt đại diện, trưởng ban tổ chức, diễn giả, đầu mối ngoại giao.',
+        reward: 'Ban danh hiệu đẹp, khen công khai trước tập thể, đặt tên họ lên thành tích bề nổi.',
+        control: 'Cho họ danh vị cao nhưng tách quyền ký duyệt tài chính và quyền quyết sách lõi về tay bạn.',
+        danger: 'Tuyệt đối KHÔNG làm họ bẽ mặt công khai — kẻ háo danh bị sỉ nhục trước đám đông sẽ phản đòn cực đoan.'
+      },
+      loyal: {
+        label: '🛡️ Kẻ Trung Thành Ít Mưu',
+        nature: 'Chắc chắn, tuân thủ kỷ luật, không đâm sau lưng nhưng thiếu đột phá trước biến cố phức tạp.',
+        assign: 'Giữ kho, giám sát nội bộ, vận hành quy trình cốt lõi, bảo mật thông tin.',
+        reward: 'Sự ổn định, an toàn dài hạn, quan tâm chân thành đến gia đình và đời sống của họ.',
+        control: 'Viết quy trình rõ ràng từng bước để họ làm chuẩn xác, không đẩy họ vào bàn đàm phán quá ranh ma.',
+        danger: 'Đừng bạc đãi khi họ gặp biến cố cá nhân — mất lòng nhóm này là mất toàn bộ hậu phương.'
+      },
+      arrogant: {
+        label: '⚔️ Kẻ Tài Năng Ngạo Mạn',
+        nature: 'Giải quyết được bài toán cực khó nhưng dễ kiêu binh, coi thường quy tắc và muốn leo lên đầu chủ.',
+        assign: 'Giao bài toán khó nhất, dự án mũi nhọn cần sức công phá mà người thường bó tay.',
+        reward: 'Trao quyền tự chủ chuyên môn, tôn trọng trí tuệ của họ và trả thù lao xứng tầm cao thủ.',
+        control: 'Luôn đặt 1 đối trọng ngang tầm hoặc nắm giữ mảnh ghép lõi để họ hiểu: thiếu hệ thống của bạn, họ không thể tự thành đại sự.',
+        danger: 'Tuyệt đối KHÔNG để họ độc quyền toàn bộ chuỗi giá trị đến mức "không thể thay thế".'
+      }
+    };
+
+    const COMBO_36 = [
+      {
+        title: 'Combo 1: Đàm Phán Chốt Hợp Đồng Lớn',
+        chain: '#17 Phao Chuyên Dẫn Ngọc → #29 Thụ Thượng Khai Hoa → #16 Dục Cầm Cố Túng',
+        steps: '1) Tặng bản phân tích mẫu cực chất để mở lòng → 2) Phô bày uy tín/case thành công để nâng tầm vị thế → 3) Không ép ký, cho họ cảm giác tự do lựa chọn để họ tự chốt nhanh hơn.'
+      },
+      {
+        title: 'Combo 2: Lật Ngược Thế Yếu Khi Bị Chèn Ép',
+        chain: '#27 Giả Si Bất Điên → #08 Ám Độ Trần Thương → #02 Vây Ngụy Cứu Triệu',
+        steps: '1) Giả vờ vô hại để đối thủ chủ quan → 2) Âm thầm xây giải pháp/quan hệ thay thế → 3) Đánh thẳng vào nỗi đau lớn nhất của bên nắm quyền để xoay ngược thế cờ.'
+      },
+      {
+        title: 'Combo 3: Thu Phục Đối Thủ Mạnh Thành Đồng Minh',
+        chain: '#23 Viễn Giao Cận Công → #15 Điệu Hổ Ly Sơn → #30 Phản Khách Vi Chủ',
+        steps: '1) Kết nối lợi ích chung trước để hạ đối đầu → 2) Đưa họ vào sân chơi/dự án do bạn thiết kế luật → 3) Nắm trục điều phối để họ tự nguyện chạy theo nhịp của bạn.'
+      },
+      {
+        title: 'Combo 4: Bắt Bài Kẻ Đâm Sau Lưng Trong Tổ Chức',
+        chain: '#13 Đả Thảo Kinh Xà → #33 Phản Gián Kế → #26 Chỉ Tang Mạ Hòe',
+        steps: '1) Thả thông tin thử xem ai rò rỉ → 2) Bơm tin mồi ngược lại để kẻ đó tự hành động lộ mặt → 3) Xử lý một mắt xích nhỏ công khai để răn đe thẳng kẻ cầm đầu.'
+      },
+      {
+        title: 'Combo 5: Thoát Bẫy Kèo Sập Bảo Toàn Vốn',
+        chain: '#32 Không Thành Kế → #21 Kim Thiền Thoát Xác → #36 Tẩu Vi Thượng Sách',
+        steps: '1) Giữ bề ngoài cực kỳ điềm tĩnh để không kích hoạt hoảng loạn → 2) Lặng lẽ rút tài sản/dữ liệu/người ra ngoài an toàn → 3) Cắt lỗ dứt khoát không tiếc chi phí chìm.'
+      },
+      {
+        title: 'Combo 6: Xây Đế Chế Quyền Lực Bền Vững',
+        chain: '#01 Man Thiên Quá Hải → #19 Phủ Để Trừu Tân → #25 Thâu Lương Hoán Trụ',
+        steps: '1) Tích lũy thực lực đều đặn không phô trương → 2) Từng bước cắt sự phụ thuộc vào bên ngoài → 3) Giữ vỏ bọc hài hòa nhưng thay toàn bộ lõi vận hành bằng chuẩn của mình.'
+      }
+    ];
+
+    const REFLEX_QUIZ = [
+      {
+        q: '1. Trước khi kết luận một người đang nói dối qua ánh mắt hay cử chỉ, Trác Phàm luôn làm gì đầu tiên?',
+        opts: ['Quan sát 5–10 phút bình thường để lập Đường cơ sở (Baseline)', 'Nhìn thẳng vào mắt xem họ có liếc sang trái không', 'Hỏi dồn dập thật nhanh để họ hoảng'],
+        ans: 0,
+        explain: 'Không có Baseline thì mọi phán đoán cử chỉ đều là đoán mò. Giá trị nằm ở ĐỘ LỆCH đột ngột so với trạng thái bình thường.'
+      },
+      {
+        q: '2. Bạn muốn chốt mức giá 30 triệu với khách hàng hay mặc cả. Đòn Neo & Cánh cửa trước mặt yêu cầu bạn mở đầu thế nào?',
+        opts: ['Báo thẳng 30 triệu và thề không giảm một xu', 'Báo gói 45–50 triệu đầy đủ luận cứ trước, rồi "chiếu cố" lùi xuống 30 triệu', 'Hỏi khách "Anh định trả em bao nhiêu?"'],
+        ans: 1,
+        explain: 'Neo mốc cao trước khiến mức 30 triệu trở nên cực hời và kích hoạt tâm lý có qua có lại (Reciprocity).'
+      },
+      {
+        q: '3. Khi muốn giữ chân ai đó hoặc khiến đối tác gắn bó sâu, đòn Chi phí chìm (Ben Franklin) hoạt động theo nguyên tắc nào?',
+        opts: ['Làm hết mọi thứ miễn phí cho họ ngay ngày đầu', 'Nhờ họ hỗ trợ/đầu tư một việc nhỏ trước để não họ tự nâng giá trị của bạn', 'Tặng quà thật đắt tiền liên tục'],
+        ans: 1,
+        explain: 'Con người luôn trân trọng và khó dứt khỏi thứ họ đã tự bỏ công sức, thời gian và thể diện vào đó.'
+      },
+      {
+        q: '4. Trong Bàn Cờ 3 Lớp (Kế trong kế), vai trò thật sự của Lớp 1 (Lớp Mặt) là gì?',
+        opts: ['Đòn chí mạng duy nhất dồn hết toàn bộ vốn liếng', 'Mồi nhử cố tình để địch nhìn thấy & phá được nhằm tạo cảm giác tự mãn', 'Lối rút lui cuối cùng khi thua'],
+        ans: 1,
+        explain: 'Lớp Mặt thu hút toàn bộ sự chú ý và nguồn lực của địch để Lớp Giữa (đòn thật) đánh trúng đích mà không gặp cản trở.'
+      },
+      {
+        q: '5. Nghệ thuật "chia lợi mà vẫn nắm trịch" của Trác Phàm là phân bổ thế nào?',
+        opts: ['Chia đôi quyền kiểm soát lõi cho công bằng', 'Cho đối phương phần lợi nhìn thấy ngay (tiền lẻ, danh đẹp), giữ cấu trúc & dữ liệu lõi cho mình', 'Ôm hết cả danh lẫn lợi không chia ai'],
+        ans: 1,
+        explain: 'Họ cầm lợi ích nhìn thấy trước mắt nên mãn nguyện chạy việc, còn bạn nắm toàn bộ máy in tiền và trục điều phối.'
+      },
+      {
+        q: '6. Khi cô ấy buông đòn thử khung: "Anh chắc nói câu này với chục cô rồi chứ gì?", phản ứng GIỮ KHUNG chuẩn nhất là?',
+        opts: ['Vội thanh minh: "Không, anh thề chỉ nói với mình em!"', 'Nổi nóng tự ái rồi im lặng', 'Cười nhẹ đùa ngược + đẩy kéo: "Nhiều lắm, nhưng em là người đầu tiên tỉnh táo soi lại đấy."'],
+        ans: 2,
+        explain: 'Thanh minh hay nổi nóng đều là sập khung. Hài hước tự tin biến lời thử thành cơ hội tăng sức hút.'
+      },
+      {
+        q: '7. Bị công kích bất ngờ giữa cuộc họp khi chưa có slide chi tiết, vũ khí ngôn ngữ nào lập tức đảo ngược thế cờ?',
+        opts: ['Im lặng 3 giây nhìn thẳng rồi Hỏi ngược cụ thể dữ liệu & giải pháp của họ', 'Giải thích dồn dập mọi lý do khách quan', 'Chửi ngược lại lỗi cũ của họ'],
+        ans: 0,
+        explain: 'Ai đặt câu hỏi, người đó cầm quyền điều khiển. Hỏi ngược chuyển bạn từ Bị cáo thành Giám khảo.'
+      },
+      {
+        q: '8. Theo Thuật Đế Vương, với kiểu người "Háo Danh", cách dụng nhân sắc bén nhất là gì?',
+        opts: ['Chê bai công khai để họ bớt kiêu', 'Ban danh hiệu đẹp & vinh danh công khai, nhưng giữ quyền duyệt tiền và quyết sách lõi về tay mình', 'Chỉ trả tiền mặt âm thầm, không nhắc tên họ'],
+        ans: 1,
+        explain: 'Người háo danh sẵn sàng cống hiến gấp đôi vì thể diện; cho họ sân khấu bề nổi còn bạn nắm thực quyền.'
+      },
+      {
+        q: '9. Nguyên tắc sắt của "Ân – Uy Tịnh Thi" trong quản trị đội ngũ là gì?',
+        opts: ['Chỉ khen ngợi ấm áp, không bao giờ phạt ai', 'Phạt nhanh–lạnh–công khai để lập kỷ cương; thưởng đúng lúc họ ngặt nghèo nhất để khắc cốt ghi tâm', 'Lúc nào cũng lạnh lùng phạt nặng để ai cũng sợ'],
+        ans: 1,
+        explain: 'Chỉ Ân thì dưới nhờn; chỉ Uy thì dưới oán. Phạt lập luật, thưởng lúc nguy nan mới thu phục nhân tâm tuyệt đối.'
+      },
+      {
+        q: '10. Kèo đang sập, mất thêm vốn chỉ tổ chết chìm. Kế nào trong 36 Kế kết hợp cùng #21 Kim Thiền Thoát Xác để bảo toàn lực lượng?',
+        opts: ['#05 Sấn Hỏa Đả Kiếp', '#36 Tẩu Vi Thượng Sách (Cắt lỗ rút lui dứt khoát)', '#28 Thượng Ốc Trừu Thê'],
+        ans: 1,
+        explain: 'Kẻ mạnh nhất không phải kẻ liều mạng gỡ gạc, mà là kẻ giữ được vỏ bọc bình tĩnh rút vốn sạch sẽ chờ ván thắng mới.'
+      }
+    ];
+
+
+    const CODEX_20_BEHAVIORS = [
+      '01. Quan sát hoàn cảnh trước khi hành động.',
+      '02. Không vội bộc lộ ý định thật.',
+      '03. Đánh giá năng lực của những người xung quanh.',
+      '04. Tìm hiểu lợi ích và động cơ của đối phương.',
+      '05. Không dễ bị khiêu khích.',
+      '06. Phân tích nhiều kịch bản trước khi quyết định.',
+      '07. Biết tận dụng kiến thức và kinh nghiệm cũ.',
+      '08. Không nhất thiết trực tiếp giải quyết mọi việc.',
+      '09. Biết thương lượng và trao đổi lợi ích.',
+      '10. Nhìn ra mâu thuẫn giữa các bên.',
+      '11. Dám thay đổi kế hoạch khi cần.',
+      '12. Biết giữ kín những thông tin quan trọng.',
+      '13. Không dễ bị uy quyền làm cho mất bình tĩnh.',
+      '14. Đánh giá người khác bằng năng lực và hành động.',
+      '15. Biết sử dụng thế mạnh của đồng đội.',
+      '16. Có khả năng đưa ra quyết định khó.',
+      '17. Sẵn sàng chịu rủi ro khi cần thiết.',
+      '18. Có khả năng thích nghi trong môi trường mới.',
+      '19. Bảo vệ những người đã trở nên quan trọng với mình.',
+      '20. Không ngừng điều chỉnh cách nhìn về quyền lực và trách nhiệm.'
+    ];
+
+    const CODEX_8_MANIP_FORMS = [
+      { form: 'Định hướng nhận thức', sign: 'Khiến người khác nhìn vấn đề theo một góc độ nhất định có lợi cho người dẫn dắt.', realLife: 'Đặt lại khung thảo luận ("Vấn đề không phải chi phí bao nhiêu, mà là trễ 1 tháng mất bao nhiêu cơ hội").' },
+      { form: 'Che giấu ý đồ', sign: 'Không bộc lộ toàn bộ suy nghĩ và kế hoạch cuối cùng quá sớm.', realLife: 'Giữ kín mục tiêu thương lượng tối thiểu (Walk-away point) cho đến khi đối phương ra hết bài.' },
+      { form: 'Điều tiết thông tin', sign: 'Chọn lọc thông tin được tiết lộ theo từng giai đoạn và từng đối tượng.', realLife: 'Chỉ cung cấp dữ liệu vừa đủ theo nguyên tắc Need-to-Know thay vì phơi hết ruột gan.' },
+      { form: 'Khai thác lợi ích', sign: 'Hiểu chính xác điều đối phương khao khát đạt được hoặc sợ mất nhất.', realLife: 'Thiết kế đề xuất chạm đúng "nút bấm lợi ích" của họ để đôi bên cùng gật đầu.' },
+      { form: 'Tạo thế lựa chọn', sign: 'Sắp xếp tình huống để các phương án A hay B đều phục vụ mục tiêu chính.', realLife: 'Đưa 2 phương án hợp tác đều nằm trong biên an toàn của bạn thay vì hỏi "Có làm không?".' },
+      { form: 'Tâm lý quyền lực', sign: 'Sử dụng vị thế, thành tích thực và danh tiếng để tạo sức ảnh hưởng tự nhiên.', realLife: 'Nói ít, giữ phong thái điềm tĩnh, dùng kết quả thực tế làm uy tín thay vì khoe khoang.' },
+      { form: 'Đánh lạc hướng', sign: 'Khiến đối thủ tập trung vào vấn đề phụ bề nổi thay vì mục tiêu thực sự.', realLife: 'Thảo luận chi tiết nhỏ để đối thủ dồn sức tranh cãi trong khi bạn chốt điều khoản lõi.' },
+      { form: 'Khai thác mâu thuẫn', sign: 'Nhận diện những lợi ích không đồng nhất giữa các bên để xoay chuyển cục diện.', realLife: 'Đứng làm cầu nối trung gian cân bằng lợi ích giữa hai phe đang bế tắc.' }
+    ];
+
+    const CODEX_COMPREHENSION_QS = [
+      {
+        q: 'Câu 1: Tại sao một người thông minh (IQ cao) nhưng không hiểu tâm lý con người vẫn có thể thua Trác Phàm trong một cuộc đấu trí?',
+        hint: 'Người chỉ giỏi logic thuần túy giả định đối thủ sẽ hành động hợp lý, trong khi Trác Phàm đọc được nỗi sợ, lòng tự trọng, tham vọng và điểm mù cảm xúc của họ để dẫn dắt lựa chọn.'
+      },
+      {
+        q: 'Câu 2: Khác biệt cốt lõi giữa Đọc vị tâm lý và Thao túng tâm lý ngoài đời thật là gì?',
+        hint: 'Đọc vị là năng lực quan sát để thấu hiểu động cơ, bảo vệ bản thân và giao tiếp trúng huyệt (Win-Win). Thao túng là can thiệp, bẻ cong thông tin để kiểm soát hoặc lợi dụng người khác làm công cụ.'
+      },
+      {
+        q: 'Câu 3: Tại sao người có tư duy chiến lược cần biết khi nào KHÔNG nên chiến đấu hoặc tranh luận?',
+        hint: 'Mọi cuộc đối đầu trực diện đều tiêu hao nguồn lực, tạo thêm kẻ thù và mở cơ hội cho bên thứ ba hưởng lợi (Ngư ông đắc lợi). Thắng không mang lại lợi ích dài hạn thì chính là thua.'
+      }
+    ];
+
+    let quizState = { idx: 0, score: 0, picked: null, finished: false };
+
+    // =========================================================================
+    // MODAL ĐIỆN MA HOÀNG
+    // =========================================================================
+    function injectModalHtml() {
+      if (document.getElementById('maHoangMasterModal')) return;
+      const modal = document.createElement('div');
+      modal.id = 'maHoangMasterModal';
+      modal.className = 'fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-end sm:items-center justify-center p-0 sm:p-4';
+      modal.innerHTML = `
+        <div class="liquid-sheet rounded-t-[34px] sm:rounded-3xl max-w-[480px] w-full max-h-[90dvh] flex flex-col overflow-hidden ios-sheet-anim">
+          <div class="p-4 sm:p-5 border-b border-white/10 space-y-2.5 shrink-0">
+            <div data-sheet-grabber class="w-11 h-1.5 bg-white/25 rounded-full mx-auto sm:hidden cursor-grab"></div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">VUA v6 · Trác Phàm Toàn Thư</div>
+                <h2 class="text-lg font-bold text-white truncate">🖤 Điện Ma Hoàng (7 Thuật + Dojo)</h2>
+              </div>
+              <button id="closeMaHoangBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-ink-200 hover:text-white active:scale-90 shrink-0" aria-label="Đóng">✕</button>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-ink-300">Đồng bộ XP trực tiếp vào Tu Vi VUA</span>
+              <span id="mhProgressBadge" class="font-mono font-semibold text-amber-300">0 tâm pháp · +0 XP</span>
+            </div>
+            <div id="mhWingTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar ios-chip-rail pb-0.5"></div>
+          </div>
+          <div id="mhWingBody" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      document.getElementById('closeMaHoangBtn').addEventListener('click', closeMaHoangModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeMaHoangModal(); });
+    }
+
+    function openMaHoangModal(wing) {
+      injectModalHtml();
+      const mh = ensureMhState();
+      if (mh && wing) {
+        mh.activeWing = wing;
+        persistMh();
+      }
+      const modal = document.getElementById('maHoangMasterModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderMaHoangTabs();
+      renderMaHoangBody();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeMaHoangModal() {
+      const modal = document.getElementById('maHoangMasterModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const WINGS = [
+      { id: 'psych', label: '🧠 Thao Túng & Đọc Vị' },
+      { id: 'chess3', label: '♟️ Bàn Cờ 3 Lớp' },
+      { id: 'leverage', label: '💰 Đòn Bẩy Lợi Ích' },
+      { id: 'attract', label: '🔥 Sức Hút & Khung' },
+      { id: 'rhetoric', label: '🗣️ Gọt Lời Sắc Bén' },
+      { id: 'emperor', label: '👑 Thuật Đế Vương' },
+      { id: 'combo36', label: '📜 Liên Hoàn 36 Kế' },
+      { id: 'codex10', label: '📖 Toàn Thư 10 Chương' },
+      { id: 'quiz', label: '⚡ Luyện Phản Xạ' }
+    ];
+
+    function renderMaHoangTabs() {
+      const wrap = document.getElementById('mhWingTabs');
+      const mh = ensureMhState();
+      if (!wrap || !mh) return;
+      wrap.innerHTML = WINGS.map(w => {
+        const act = mh.activeWing === w.id;
+        return `<button type="button" data-mh-wing="${w.id}" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-all active:scale-95 ${
+          act ? 'bg-gold-500 text-ink-950 border-gold-400' : 'bg-ink-950 border-ink-800 text-ink-300 hover:text-white'
+        }">${w.label}</button>`;
+      }).join('');
+
+      wrap.querySelectorAll('[data-mh-wing]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mh.activeWing = btn.getAttribute('data-mh-wing');
+          persistMh();
+          renderMaHoangTabs();
+          renderMaHoangBody();
+        });
+      });
+    }
+
+    function updateProgressBadge() {
+      const el = document.getElementById('mhProgressBadge');
+      const mh = ensureMhState();
+      if (!el || !mh) return;
+      const mCount = mh.masteredIds.length;
+      const pCount = mh.plans.length;
+      const profCount = mh.profiles.length;
+      const qBest = Number(mh.quizBest || 0);
+      const bCount = (mh.behaviors || []).length;
+      const fCount = (mh.formulas || []).length;
+      const xp = mCount * 20 + pCount * 25 + profCount * 15 + qBest * 10 + bCount * 10 + fCount * 20;
+      el.textContent = `${mCount} tâm pháp · ${pCount} bàn cờ · +${xp} XP`;
+    }
+
+    function renderMaHoangBody() {
+      const body = document.getElementById('mhWingBody');
+      const mh = ensureMhState();
+      if (!body || !mh) return;
+      updateProgressBadge();
+      const wing = mh.activeWing;
+      const mastered = new Set(mh.masteredIds);
+
+      if (wing === 'psych') {
+        body.innerHTML = `
+          <form id="mhProfileForm" class="mh-card border-amber-400/35 rounded-2xl p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-amber-300">👁️ Máy Quét Tam Giác Lợi – Danh – Sợ (Đọc Vị Đối Thủ)</div>
+            <input id="mhProfName" type="text" required placeholder="Tên / Vai trò đối thủ (VD: Đối tác A, Sếp phòng B...)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-xs text-white" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="mhProfWant" type="text" required placeholder="1. Thứ họ thèm khát nhất?" class="bg-ink-900 border border-ink-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+              <input id="mhProfFear" type="text" required placeholder="2. Thứ họ sợ mất nhất?" class="bg-ink-900 border border-ink-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+              <input id="mhProfTell" type="text" placeholder="3. Độ lệch / Khe hở ngôn ngữ" class="bg-ink-900 border border-ink-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+            </div>
+            <button type="submit" class="w-full py-2 rounded-xl bg-gold-500 text-ink-950 text-xs font-bold active:scale-95">Lưu Hồ Sơ Đọc Vị (+15 XP)</button>
+          </form>
+          ${mh.profiles.length ? `
+            <div class="space-y-2">
+              <div class="text-[11px] uppercase tracking-wider text-ink-400 font-semibold">Hồ sơ đã soi (${mh.profiles.length})</div>
+              ${mh.profiles.map((p, idx) => `
+                <div class="mh-card rounded-xl p-3 space-y-1 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-gold-300">🎯 ${esc(p.name)}</strong>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-ask-prof="${idx}" class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold">👑 Hỏi Trác Phàm</button>
+                      <button type="button" data-del-prof="${idx}" class="px-2 py-0.5 rounded-lg bg-white/5 text-ink-400 hover:text-rose-400 text-[10px]">Xóa</button>
+                    </div>
+                  </div>
+                  <div class="text-ink-200"><span class="text-emerald-300">Thèm:</span> ${esc(p.want)} · <span class="text-rose-300">Sợ:</span> ${esc(p.fear)}</div>
+                  ${p.tell ? `<div class="text-ink-400 text-[11px]">Dấu hiệu lệch: ${esc(p.tell)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold pt-1">6 Đòn Tâm Lý & Thao Túng Cốt Lõi</div>
+          ${PSYCH_MOVES.map(m => {
+            const done = mastered.has(m.id);
+            return `
+              <div class="mh-card ${done ? 'mh-card-mastered' : ''} rounded-2xl p-3.5 space-y-2 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <strong class="text-white text-[13px]">${esc(m.name)}</strong>
+                  ${done ? '<span class="text-[10px] text-emerald-300 font-semibold shrink-0">ĐÃ NẮM ✓</span>' : ''}
+                </div>
+                <p class="text-ink-200 leading-relaxed"><strong class="text-amber-300">Cơ chế:</strong> ${esc(m.core)}</p>
+                <p class="text-ink-300 leading-relaxed"><strong class="text-sky-300">Thực chiến:</strong> ${esc(m.exec)}</p>
+                <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-100 italic">"${esc(m.script)}"</div>
+                <p class="text-rose-300/90 text-[11px]"><strong class="text-rose-300">Phá giải:</strong> ${esc(m.defense)}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <button type="button" data-copy="${esc(m.script)}" class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-ink-200 text-[11px]">📋 Copy câu mẫu</button>
+                  <button type="button" data-master="${m.id}" class="px-2.5 py-1.5 rounded-lg ${done ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-gold-500/15 text-gold-300 border-gold-400/35'} border text-[11px] font-semibold">${done ? '✓ Đã thuộc' : '+ Đánh dấu đã luyện'}</button>
+                  <button type="button" data-ask="Dạy tôi áp dụng thực chiến đòn '${esc(m.name)}' theo phong cách Trác Phàm kèm 2 kịch bản đời thực" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-semibold">👑 Hỏi Trác Phàm</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+
+        document.getElementById('mhProfileForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('mhProfName').value.trim();
+          const want = document.getElementById('mhProfWant').value.trim();
+          const fear = document.getElementById('mhProfFear').value.trim();
+          const tell = document.getElementById('mhProfTell').value.trim();
+          if (!name || !want || !fear) return;
+          mh.profiles.unshift({ name, want, fear, tell, date: new Date().toLocaleDateString('vi-VN') });
+          persistMh();
+          toast('👁️ Đã lưu hồ sơ đọc vị đối thủ (+15 XP)!');
+          renderMaHoangBody();
+        });
+        body.querySelectorAll('[data-ask-prof]').forEach(b => b.addEventListener('click', () => {
+          const p = mh.profiles[Number(b.getAttribute('data-ask-prof'))];
+          askTracPham(`Phân tích điểm huyệt và bày kế đối phó với "${p.name}": Họ thèm "${p.want}", sợ mất "${p.fear}", dấu hiệu quan sát: "${p.tell || 'chưa rõ'}". Hãy cho tôi chiến lược + 2 câu thoại sắc bén.`);
+        }));
+        body.querySelectorAll('[data-del-prof]').forEach(b => b.addEventListener('click', () => {
+          mh.profiles.splice(Number(b.getAttribute('data-del-prof')), 1);
+          persistMh();
+          renderMaHoangBody();
+        }));
+      }
+
+      else if (wing === 'chess3') {
+        body.innerHTML = `
+          <div class="space-y-2">
+            <div class="text-[11px] text-ink-300">Nạp nhanh bản thiết kế Kế Trong Kế (1 chạm):</div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar ios-chip-rail pb-1">
+              ${PLAN_TEMPLATES.map((tpl, i) => `<button type="button" data-load-tpl="${i}" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-200 text-[11px] font-medium">⚡ ${esc(tpl.title)}</button>`).join('')}
+            </div>
+          </div>
+          <form id="mhPlanForm" class="mh-card border-gold-400/35 rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="font-bold text-gold-300">♟️ Thiết Kế Bàn Cờ 3 Lớp (Tư Duy Ngược Từ Kết Cục)</div>
+            <input id="mhPlanTitle" type="text" required placeholder="Tên ván cờ (VD: Đàm phán tăng lương / Giành hợp đồng X)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <input id="mhPlanGoal" type="text" required placeholder="Kết cục muốn cầm trên tay (Tư duy ngược)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <textarea id="mhPlanL1" rows="2" required placeholder="Lớp 1 — Lớp Mặt (Mồi nhử cố tình để địch nhìn thấy & phá được)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white"></textarea>
+            <textarea id="mhPlanL2" rows="2" required placeholder="Lớp 2 — Lớp Giữa (Đòn thật triển khai khi địch dồn lực vào Lớp 1)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white"></textarea>
+            <textarea id="mhPlanL3" rows="2" required placeholder="Lớp 3 — Lớp Đáy (Đường lui & Thu lưới dù thành hay bại vẫn không lỗ)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white"></textarea>
+            <input id="mhPlanStrat" type="text" placeholder="Ghép 36 Kế (VD: #06 Thanh Đông Kích Tây + #21 Kim Thiền Thoát Xác)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 text-ink-950 font-bold active:scale-95">Lưu Bàn Cờ 3 Lớp (+25 XP)</button>
+          </form>
+          <div class="space-y-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-ink-400 font-semibold">Kho Bàn Cờ Của Bạn (${mh.plans.length})</div>
+            ${mh.plans.length ? mh.plans.map((pl, idx) => `
+              <div class="mh-card rounded-2xl p-3.5 space-y-1.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <strong class="text-white">${esc(pl.title)}</strong>
+                  <div class="flex gap-1.5 shrink-0">
+                    <button type="button" data-ask-plan="${idx}" class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold">👑 Chấm kế</button>
+                    <button type="button" data-del-plan="${idx}" class="px-2 py-0.5 rounded-lg bg-white/5 text-ink-400 hover:text-rose-400 text-[10px]">Xóa</button>
+                  </div>
+                </div>
+                <div class="text-gold-300">🎯 Kết cục: ${esc(pl.goal)}</div>
+                <div class="text-ink-300">1️⃣ <strong>Lớp Mặt:</strong> ${esc(pl.layer1)}</div>
+                <div class="text-emerald-300">2️⃣ <strong>Lớp Giữa:</strong> ${esc(pl.layer2)}</div>
+                <div class="text-sky-300">3️⃣ <strong>Lớp Đáy:</strong> ${esc(pl.layer3)}</div>
+                ${pl.strat ? `<div class="text-[11px] text-amber-300/90">📜 ${esc(pl.strat)}</div>` : ''}
+              </div>
+            `).join('') : '<div class="text-xs text-ink-400 text-center py-4">Chưa có bàn cờ nào. Bấm một mẫu ở trên hoặc tự lập ván cờ đầu tiên!</div>'}
+          </div>
+        `;
+
+        body.querySelectorAll('[data-load-tpl]').forEach(b => b.addEventListener('click', () => {
+          const tpl = PLAN_TEMPLATES[Number(b.getAttribute('data-load-tpl'))];
+          document.getElementById('mhPlanTitle').value = tpl.title;
+          document.getElementById('mhPlanGoal').value = tpl.goal;
+          document.getElementById('mhPlanL1').value = tpl.layer1;
+          document.getElementById('mhPlanL2').value = tpl.layer2;
+          document.getElementById('mhPlanL3').value = tpl.layer3;
+          document.getElementById('mhPlanStrat').value = tpl.strat;
+          toast('⚡ Đã nạp bản thiết kế mẫu 3 lớp!');
+        }));
+        document.getElementById('mhPlanForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          mh.plans.unshift({
+            title: document.getElementById('mhPlanTitle').value.trim(),
+            goal: document.getElementById('mhPlanGoal').value.trim(),
+            layer1: document.getElementById('mhPlanL1').value.trim(),
+            layer2: document.getElementById('mhPlanL2').value.trim(),
+            layer3: document.getElementById('mhPlanL3').value.trim(),
+            strat: document.getElementById('mhPlanStrat').value.trim()
+          });
+          persistMh();
+          toast('♟️ Đã lưu Bàn Cờ 3 Lớp (+25 XP)!');
+          renderMaHoangBody();
+        });
+        body.querySelectorAll('[data-ask-plan]').forEach(b => b.addEventListener('click', () => {
+          const pl = mh.plans[Number(b.getAttribute('data-ask-plan'))];
+          askTracPham(`Hãy chấm điểm, soi lỗ hổng và nâng cấp Bàn Cờ 3 Lớp sau của tôi:\n- Ván cờ: ${pl.title}\n- Kết cục: ${pl.goal}\n- Lớp 1 (Mồi): ${pl.layer1}\n- Lớp 2 (Đòn thật): ${pl.layer2}\n- Lớp 3 (Đường lui): ${pl.layer3}`);
+        }));
+        body.querySelectorAll('[data-del-plan]').forEach(b => b.addEventListener('click', () => {
+          mh.plans.splice(Number(b.getAttribute('data-del-plan')), 1);
+          persistMh();
+          renderMaHoangBody();
+        }));
+      }
+
+      else if (wing === 'leverage') {
+        const lv = mh.leverage;
+        const avg = Math.round((lv.money + lv.info + lv.time + lv.batna + lv.ego) / 5);
+        const statusText = avg >= 70
+          ? '🟢 THƯỢNG PHONG — Ép khung thẳng tay, giữ quyền kiểm soát lõi và để họ tự chốt.'
+          : avg >= 45
+          ? '🟡 NGANG CƠ — Không đánh trực diện; tạo bất đối xứng thông tin & neo kịch bản xấu trước.'
+          : '🔴 BỊ ĐỘNG — Tuyệt đối không chốt vội; kéo dài thời gian (#04 Dĩ Dật Đãi Lao) và xây ngay phương án thay thế (BATNA).';
+
+        body.innerHTML = `
+          <div class="mh-card border-gold-400/35 rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between">
+              <strong class="text-gold-300">⚖️ Máy Tính Cán Cân Thế Cờ (5 Đòn Bẩy)</strong>
+              <span class="font-mono font-bold text-amber-300">${avg}/100</span>
+            </div>
+            ${[
+              ['money', 'Tiền / Nguồn lực bạn nắm'],
+              ['info', 'Thông tin & Bí mật bạn biết'],
+              ['time', 'Độ kiên nhẫn (Ai ít vội hơn thắng)'],
+              ['batna', 'Phương án thay thế (Rời bàn không lỗ)'],
+              ['ego', 'Độ lạnh đầu (Không bị sĩ diện dắt)']
+            ].map(([k, lbl]) => `
+              <div class="space-y-0.5">
+                <div class="flex justify-between text-[11px]"><span class="text-ink-300">${lbl}</span><strong class="text-white">${lv[k]}%</strong></div>
+                <input type="range" min="0" max="100" step="5" value="${lv[k]}" data-lv-key="${k}" class="w-full" />
+              </div>
+            `).join('')}
+            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 text-ink-100 leading-relaxed">${statusText}</div>
+          </div>
+          ${LEVERAGE_ARTS.map(a => {
+            const done = mastered.has(a.id);
+            return `
+              <div class="mh-card ${done ? 'mh-card-mastered' : ''} rounded-2xl p-3.5 space-y-2 text-xs">
+                <strong class="text-white text-[13px]">${esc(a.title)}</strong>
+                <p class="text-ink-200 leading-relaxed"><strong class="text-amber-300">Thuật vận hành:</strong> ${esc(a.rule)}</p>
+                <p class="text-emerald-300/90 leading-relaxed"><strong class="text-emerald-300">Kết cục:</strong> ${esc(a.result)}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-master="${a.id}" class="px-2.5 py-1.5 rounded-lg bg-gold-500/15 border border-gold-400/35 text-gold-300 text-[11px] font-semibold">${done ? '✓ Đã khắc cốt' : '+ Đánh dấu đã nắm'}</button>
+                  <button type="button" data-ask="Lấy ví dụ thực tế cách dùng chiến lược '${esc(a.title)}' trong kinh doanh/công việc để đôi bên cùng thỏa mãn mà tôi vẫn nắm quyền kiểm soát lõi" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-semibold">👑 Hỏi Trác Phàm</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+
+        body.querySelectorAll('[data-lv-key]').forEach(rng => {
+          rng.addEventListener('change', () => {
+            mh.leverage[rng.getAttribute('data-lv-key')] = Number(rng.value);
+            persistMh();
+            renderMaHoangBody();
+          });
+        });
+      }
+
+      else if (wing === 'attract') {
+        body.innerHTML = `
+          <div class="mh-card border-rose-400/35 rounded-2xl p-3.5 space-y-2 text-xs">
+            <div class="font-bold text-rose-300">🔥 5 Trụ Cột Sức Hút & Giữ Khung Tâm Lý</div>
+            ${ATTRACTION_PILLARS.map(p => `<div class="text-ink-200 leading-relaxed"><strong class="text-white">${esc(p.title)}:</strong> ${esc(p.desc)}</div>`).join('')}
+          </div>
+          <div class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold pt-1">⚡ Phòng Luyện 10 Đòn Thử Khung (Shit-Test Dojo)</div>
+          ${SHIT_TESTS.map(s => {
+            const done = mastered.has(s.id);
+            return `
+              <div class="mh-card ${done ? 'mh-card-mastered' : ''} rounded-2xl p-3.5 space-y-2 text-xs">
+                <div class="font-semibold text-rose-200">👩 Cô ấy thử khung: ${esc(s.test)}</div>
+                <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-[11px]">❌ <strong>Mất khung:</strong> ${esc(s.weak)}</div>
+                <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 leading-relaxed">👑 <strong>Giữ khung Trác Phàm:</strong> ${esc(s.tracPham)}</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-copy="${esc(s.tracPham)}" class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-ink-200 text-[11px]">📋 Copy câu đáp</button>
+                  <button type="button" data-master="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-gold-500/15 border border-gold-400/35 text-gold-300 text-[11px] font-semibold">${done ? '✓ Đã thuộc phản xạ' : '+ Thuộc đòn này'}</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      }
+
+      else if (wing === 'rhetoric') {
+        const idx = mh.rhetoricIdx || 0;
+        const cur = RHETORIC_FORGE[idx] || RHETORIC_FORGE[0];
+        body.innerHTML = `
+          <div class="mh-card border-gold-400/35 rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="font-bold text-gold-300">🗣️ Bộ Sinh 3 Sắc Thái Câu Thoại Thực Chiến (${RHETORIC_FORGE.length} tình huống)</div>
+            <select id="mhRhetoricSelect" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-xs text-white">
+              ${RHETORIC_FORGE.map((r, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${i + 1}. ${esc(r.scene)}</option>`).join('')}
+            </select>
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+                <div class="flex justify-between"><strong class="text-emerald-300">🟢 Mềm mỏng giữ hòa khí</strong><button type="button" data-copy="${esc(cur.soft)}" class="text-[10px] text-emerald-200 underline">Copy</button></div>
+                <p class="text-ink-100 leading-relaxed">"${esc(cur.soft)}"</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1">
+                <div class="flex justify-between"><strong class="text-amber-300">🟡 Ổn kiện Lý Trường Thọ</strong><button type="button" data-copy="${esc(cur.steady)}" class="text-[10px] text-amber-200 underline">Copy</button></div>
+                <p class="text-ink-100 leading-relaxed">"${esc(cur.steady)}"</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/35 space-y-1">
+                <div class="flex justify-between"><strong class="text-rose-300">🔴 Lạnh lùng Sắc bén Trác Phàm</strong><button type="button" data-copy="${esc(cur.tracPham)}" class="text-[10px] text-rose-200 underline">Copy</button></div>
+                <p class="text-white leading-relaxed">"${esc(cur.tracPham)}"</p>
+              </div>
+            </div>
+            <button type="button" data-ask="Tôi muốn gọt lại một câu nói cho tình huống thật của tôi theo 3 sắc thái (Mềm mỏng / Ổn kiện / Sắc bén Trác Phàm). Hãy hỏi tôi bối cảnh ngay!" class="w-full py-2 rounded-xl bg-gold-500 text-ink-950 font-bold active:scale-95">👑 Nhờ Trác Phàm Gọt Câu Riêng Của Tôi</button>
+          </div>
+          <div class="mh-card rounded-2xl p-3.5 space-y-2 text-xs">
+            <div class="font-bold text-white">⚡ 5 Vũ Khí Ngôn Ngữ Sắc Như Dao</div>
+            ${RHETORIC_WEAPONS.map(w => `<div class="text-ink-200 leading-relaxed"><strong class="text-gold-300">${esc(w.name)}:</strong> ${esc(w.tip)}</div>`).join('')}
+          </div>
+        `;
+
+        document.getElementById('mhRhetoricSelect')?.addEventListener('change', (e) => {
+          mh.rhetoricIdx = Number(e.target.value);
+          persistMh();
+          renderMaHoangBody();
+        });
+      }
+
+      else if (wing === 'emperor') {
+        const rKey = mh.rulerType || 'money';
+        const cur = RULER_TYPES[rKey] || RULER_TYPES.money;
+        body.innerHTML = `
+          <div class="mh-card border-gold-400/40 rounded-2xl p-3.5 space-y-3 text-xs">
+            <div class="font-bold text-gold-300">👑 Ma Trận Dụng Nhân 4 Kiểu Người (Không Ép Cá Leo Cây)</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${Object.keys(RULER_TYPES).map(k => `
+                <button type="button" data-ruler-key="${k}" class="py-2 px-2.5 rounded-xl border text-[11px] font-semibold transition-all ${
+                  k === rKey ? 'bg-gold-500 text-ink-950 border-gold-400' : 'bg-ink-900 text-ink-200 border-ink-800'
+                }">${RULER_TYPES[k].label}</button>
+              `).join('')}
+            </div>
+            <div class="p-3 rounded-xl bg-ink-900 border border-ink-800 space-y-1.5 leading-relaxed">
+              <div><strong class="text-amber-300">Bản tính:</strong> <span class="text-ink-200">${esc(cur.nature)}</span></div>
+              <div><strong class="text-emerald-300">Giao việc:</strong> <span class="text-ink-200">${esc(cur.assign)}</span></div>
+              <div><strong class="text-sky-300">Cách thưởng:</strong> <span class="text-ink-200">${esc(cur.reward)}</span></div>
+              <div><strong class="text-violet-300">Cách kìm cương:</strong> <span class="text-ink-200">${esc(cur.control)}</span></div>
+              <div class="text-rose-300"><strong>⚠️ Tử huyệt tránh:</strong> ${esc(cur.danger)}</div>
+            </div>
+          </div>
+          <div class="mh-card rounded-2xl p-3.5 space-y-2 text-xs leading-relaxed">
+            <div class="font-bold text-white">⚖️ Tam Pháp Đế Vương Khống Chế Đại Cục</div>
+            <div class="text-ink-200"><strong class="text-gold-300">1. Ân – Uy Tịnh Thi:</strong> Phạt phải <em>nhanh, lạnh, công khai</em> để lập kỷ cương; thưởng phải <em>đúng lúc họ ngặt nghèo nhất</em> để khắc cốt ghi tâm.</div>
+            <div class="text-ink-200"><strong class="text-gold-300">2. Cân Bằng Phe Phái (Chia Để Trị):</strong> Tuyệt đối không để một cá nhân hay nhóm độc quyền toàn bộ chuỗi giá trị. Luôn giữ 2–3 mũi cạnh tranh hướng về trục của bạn.</div>
+            <div class="text-ink-200"><strong class="text-gold-300">3. Giữ Đáy Thực Lực & Bài Tẩy:</strong> Đừng bao giờ để ai đo hết tài chính, cảm xúc thật và con bài cuối của mình. Không đo được đáy, đối thủ mặc định phải dè chừng.</div>
+            <button type="button" data-ask="Hãy huấn luyện tôi Thuật Đế Vương của Trác Phàm qua một tình huống quản trị đội nhóm/phe phái khó nhằn để tôi tập ra quyết định ngay bây giờ" class="w-full mt-1 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-semibold">👑 Tập Trận Đế Vương Cùng Trác Phàm</button>
+          </div>
+        `;
+
+        body.querySelectorAll('[data-ruler-key]').forEach(b => b.addEventListener('click', () => {
+          mh.rulerType = b.getAttribute('data-ruler-key');
+          persistMh();
+          renderMaHoangBody();
+        }));
+      }
+
+      else if (wing === 'combo36') {
+        body.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mh-card border-gold-400/35 rounded-2xl p-3 text-xs">
+            <span class="text-ink-200">Muốn tra cứu toàn bộ 36 kế riêng lẻ?</span>
+            <button id="mhJump36Btn" type="button" class="px-3 py-1.5 rounded-xl bg-gold-500 text-ink-950 font-bold shrink-0">📜 Mở Kho 36 Kế</button>
+          </div>
+          ${COMBO_36.map((c, idx) => {
+            const id = 'cb_' + idx;
+            const done = mastered.has(id);
+            return `
+              <div class="mh-card ${done ? 'mh-card-mastered' : ''} rounded-2xl p-3.5 space-y-2 text-xs">
+                <strong class="text-white text-[13px]">${esc(c.title)}</strong>
+                <div class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 font-semibold">${esc(c.chain)}</div>
+                <p class="text-ink-200 leading-relaxed">${esc(c.steps)}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-master="${id}" class="px-2.5 py-1.5 rounded-lg bg-gold-500/15 border border-gold-400/35 text-gold-300 text-[11px] font-semibold">${done ? '✓ Đã thuộc combo' : '+ Lưu đã luyện'}</button>
+                  <button type="button" data-ask="Mô phỏng một tình huống thực chiến cụ thể để tôi luyện '${esc(c.title)}' (${esc(c.chain)}) từng bước một" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-semibold">👑 Thực chiến combo này</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+
+        document.getElementById('mhJump36Btn')?.addEventListener('click', () => {
+          closeMaHoangModal();
+          if (typeof openStratagems36Modal === 'function') openStratagems36Modal('');
+        });
+      }
+
+      else if (wing === 'codex10') {
+        const checkedSet = new Set(mh.behaviors || []);
+        const formulas = mh.formulas || [];
+        body.innerHTML = `
+          <div class="mh-card border-gold-400/45 rounded-2xl p-3.5 space-y-2 text-xs leading-relaxed">
+            <div class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Tổng Kết Chân Dung & 5 Trụ Cột</div>
+            <p class="text-ink-100">Điểm đáng giá nhất ở Trác Phàm không chỉ là nghĩ ra mưu kế, mà là <strong class="text-gold-300">kết nối Thông tin + Động cơ + Thời cơ + Nguồn lực + Hệ quả</strong> thành một bức tranh tổng thể trước khi hành động.</p>
+            <div class="grid grid-cols-1 gap-1.5 pt-1 text-[11px]">
+              <div class="p-2 rounded-xl bg-white/5"><strong class="text-gold-300">01. Trí tuệ chiến lược:</strong> Nhìn toàn cục, tính toán dài hạn, dự đoán hệ quả.</div>
+              <div class="p-2 rounded-xl bg-white/5"><strong class="text-gold-300">02. Trí tuệ tâm lý:</strong> Nhận diện động cơ, cảm xúc và lợi ích ẩn.</div>
+              <div class="p-2 rounded-xl bg-white/5"><strong class="text-gold-300">03. Nghệ thuật giao tiếp:</strong> Nói đúng trọng tâm, lập luận sắc và đàm phán.</div>
+              <div class="p-2 rounded-xl bg-white/5"><strong class="text-gold-300">04. Tư duy quyền mưu:</strong> Hiểu tương quan lợi ích, thế lực và nguồn lực.</div>
+              <div class="p-2 rounded-xl bg-white/5"><strong class="text-gold-300">05. Bản lĩnh cá nhân:</strong> Kiểm soát cảm xúc, quyết đoán và thích nghi.</div>
+            </div>
+          </div>
+
+          <form id="mhFormulaForm" class="mh-card border-amber-400/40 rounded-2xl p-3.5 space-y-2 text-xs">
+            <div class="font-bold text-amber-300">🧭 Công Thức Tư Duy 5 Bước Phong Cách Trác Phàm (Áp Dụng Thực Tế)</div>
+            <input id="mhFTitle" type="text" required placeholder="Tên tình huống thực tế của bạn (VD: Đàm phán lương / Xử lý xung đột)" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <input id="mhFS1" type="text" required placeholder="Bước 1 — Quan sát: Dữ kiện thực tế đang xảy ra là gì?" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <input id="mhFS2" type="text" required placeholder="Bước 2 — Phân tích: Lợi ích, nỗi sợ & các bên liên quan?" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <input id="mhFS3" type="text" required placeholder="Bước 3 — Dự đoán: Kết quả & hệ quả bậc 2 có thể xảy ra?" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <input id="mhFS4" type="text" required placeholder="Bước 4 — Lập phương án: Lựa chọn chính + Plan B dự phòng?" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <input id="mhFS5" type="text" required placeholder="Bước 5 — Hành động & Điều chỉnh: Bước làm ngay trong 24h?" class="w-full bg-ink-900 border border-ink-800 rounded-xl px-3 py-2 text-white" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 text-ink-950 font-bold active:scale-95">Lưu Phác Đồ Tư Duy 5 Bước (+20 XP)</button>
+          </form>
+
+          ${formulas.length ? `
+            <div class="space-y-2">
+              <div class="text-[11px] uppercase tracking-wider text-ink-400 font-semibold">Phác đồ 5 bước đã lưu (${formulas.length})</div>
+              ${formulas.map((fm, idx) => `
+                <div class="mh-card rounded-xl p-3 space-y-1 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-gold-300">📌 ${esc(fm.title)}</strong>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-ask-fm="${idx}" class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold">👑 AI phản biện</button>
+                      <button type="button" data-del-fm="${idx}" class="px-2 py-0.5 rounded-lg bg-white/5 text-ink-400 hover:text-rose-400 text-[10px]">Xóa</button>
+                    </div>
+                  </div>
+                  <div class="text-ink-300 text-[11px]">1. Quan sát: ${esc(fm.s1)} · 2. Lợi ích: ${esc(fm.s2)}</div>
+                  <div class="text-emerald-300 text-[11px]">4. Phương án: ${esc(fm.s4)} → 5. Hành động: ${esc(fm.s5)}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="mh-card rounded-2xl p-3.5 space-y-2 text-xs leading-relaxed">
+            <div class="font-bold text-white">🔍 8 Biểu Hiện Tâm Lý & Cách Ứng Dụng / Phòng Vệ Ngoài Đời</div>
+            ${CODEX_8_MANIP_FORMS.map(item => `
+              <div class="p-2.5 rounded-xl bg-ink-900/90 border border-ink-800 space-y-1">
+                <div class="font-semibold text-amber-300">${esc(item.form)}</div>
+                <div class="text-ink-300 text-[11px]"><strong>Biểu hiện:</strong> ${esc(item.sign)}</div>
+                <div class="text-emerald-300 text-[11px]"><strong>Ứng dụng thực tế:</strong> ${esc(item.realLife)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mh-card rounded-2xl p-3.5 space-y-2 text-xs leading-relaxed">
+            <div class="font-bold text-white">⚖️ Ranh Giới Thực Chiến: Nên Học vs Không Nên Bắt Chước</div>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1 text-emerald-200">
+                <div class="font-bold text-emerald-300">✅ NÊN HỌC</div>
+                <div>• Bình tĩnh & Đọc hiểu tâm lý</div>
+                <div>• Tư duy dài hạn & Dự phòng</div>
+                <div>• Nói đúng trọng tâm</div>
+                <div>• Phân tích lợi ích & Đàm phán</div>
+                <div>• Có bản lĩnh & Có nguyên tắc</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-1 text-rose-200">
+                <div class="font-bold text-rose-300">⛔ KHÔNG NÊN BẮT CHƯỚC</div>
+                <div>• Vô cảm & Lợi dụng điểm yếu</div>
+                <div>• Mưu mô hại người</div>
+                <div>• Nói dối để kiểm soát</div>
+                <div>• Ích kỷ & Ép buộc người khác</div>
+                <div>• Đa nghi, kiêu ngạo, bất chấp</div>
+              </div>
+            </div>
+            <p class="text-[11px] text-ink-300 italic pt-1">Ngoài đời thực, con người có quyền tự quyết và thông tin luôn thiếu — phán đoán sắc bén phải đi cùng sự kiểm chứng và khiêm tốn.</p>
+          </div>
+
+          <div class="mh-card rounded-2xl p-3.5 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <strong class="text-white">📋 Checklist 20 Hành Vi Đặc Trưng Của Trác Phàm</strong>
+              <span class="font-mono text-gold-300 text-[11px]">${checkedSet.size}/20 (+10 XP/mục)</span>
+            </div>
+            <div class="space-y-1.5">
+              ${CODEX_20_BEHAVIORS.map((bText, bi) => {
+                const bid = 'bh_' + bi;
+                const isOn = checkedSet.has(bid);
+                return `
+                  <button type="button" data-bh-id="${bid}" class="w-full text-left p-2.5 rounded-xl border text-[11px] flex items-center gap-2 transition-all ${
+                    isOn ? 'bg-amber-500/15 border-amber-400/45 text-amber-100' : 'bg-ink-900/70 border-ink-800 text-ink-300'
+                  }">
+                    <span class="shrink-0">${isOn ? '✅' : '⬜'}</span>
+                    <span>${esc(bText)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="mh-card border-sky-400/35 rounded-2xl p-3.5 space-y-2.5 text-xs leading-relaxed">
+            <div class="font-bold text-sky-300">🎓 3 Câu Hỏi Sát Hạch Mức Độ Hiểu (Tự Kiểm Tra)</div>
+            ${CODEX_COMPREHENSION_QS.map((cq, qi) => `
+              <div class="p-2.5 rounded-xl bg-ink-900/90 border border-ink-800 space-y-1.5">
+                <div class="font-semibold text-white">${esc(cq.q)}</div>
+                <details class="text-[11px] text-amber-200">
+                  <summary class="cursor-pointer text-gold-300 font-semibold">Xem gợi ý giải mã Trác Phàm ▾</summary>
+                  <p class="mt-1.5 text-ink-200 leading-relaxed">${esc(cq.hint)}</p>
+                </details>
+                <button type="button" data-ask="Hãy chấm câu trả lời của tôi cho câu hỏi này theo chuẩn Trác Phàm: ${esc(cq.q)}" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold">👑 Trả lời & Nhờ Trác Phàm chấm</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('mhFormulaForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          mh.formulas.unshift({
+            title: document.getElementById('mhFTitle').value.trim(),
+            s1: document.getElementById('mhFS1').value.trim(),
+            s2: document.getElementById('mhFS2').value.trim(),
+            s3: document.getElementById('mhFS3').value.trim(),
+            s4: document.getElementById('mhFS4').value.trim(),
+            s5: document.getElementById('mhFS5').value.trim()
+          });
+          persistMh();
+          toast('🧭 Đã lưu Phác Đồ Tư Duy 5 Bước (+20 XP)!');
+          renderMaHoangBody();
+        });
+        body.querySelectorAll('[data-ask-fm]').forEach(b => b.addEventListener('click', () => {
+          const fm = mh.formulas[Number(b.getAttribute('data-ask-fm'))];
+          askTracPham(`Hãy phản biện và tối ưu Phác Đồ Tư Duy 5 Bước Trác Phàm này của tôi:\n- Tình huống: ${fm.title}\n- Quan sát: ${fm.s1}\n- Lợi ích/Động cơ: ${fm.s2}\n- Dự đoán: ${fm.s3}\n- Phương án: ${fm.s4}\n- Hành động: ${fm.s5}`);
+        }));
+        body.querySelectorAll('[data-del-fm]').forEach(b => b.addEventListener('click', () => {
+          mh.formulas.splice(Number(b.getAttribute('data-del-fm')), 1);
+          persistMh();
+          renderMaHoangBody();
+        }));
+        body.querySelectorAll('[data-bh-id]').forEach(b => b.addEventListener('click', () => {
+          const id = b.getAttribute('data-bh-id');
+          const s = new Set(mh.behaviors || []);
+          if (s.has(id)) s.delete(id);
+          else { s.add(id); toast('✅ +10 XP · Đã rèn thêm 1 hành vi Trác Phàm!'); }
+          mh.behaviors = Array.from(s);
+          persistMh();
+          renderMaHoangBody();
+        }));
+      }
+
+      else if (wing === 'quiz') {
+        if (quizState.finished) {
+          const pct = Math.round((quizState.score / REFLEX_QUIZ.length) * 100);
+          const rank = pct >= 90 ? '👑 Ma Hoàng Đắc Đạo' : pct >= 70 ? '⚔️ Quân Sư Thực Chiến' : '🧠 Cần Luyện Thêm Nhịp Lạnh';
+          body.innerHTML = `
+            <div class="mh-card border-gold-400/45 rounded-2xl p-5 text-center space-y-3">
+              <div class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Kết Quả Sát Hạch Ma Hoàng</div>
+              <div class="text-3xl font-bold text-white">${quizState.score} / ${REFLEX_QUIZ.length} <span class="text-base text-gold-300">(${pct}%)</span></div>
+              <div class="text-sm font-semibold text-amber-300">${rank}</div>
+              <p class="text-xs text-ink-300">Kỷ lục cao nhất của bạn: <strong class="text-white">${mh.quizBest || 0}/${REFLEX_QUIZ.length}</strong> (+${(mh.quizBest || 0) * 10} XP đã cộng vào Tu Vi).</p>
+              <div class="flex gap-2 justify-center pt-1">
+                <button id="mhQuizRestartBtn" type="button" class="px-4 py-2 rounded-xl bg-gold-500 text-ink-950 text-xs font-bold active:scale-95">🔄 Luyện lại ngay</button>
+                <button type="button" data-ask="Tôi vừa đạt ${quizState.score}/10 bài sát hạch phản xạ Trác Phàm. Hãy đặt cho tôi 1 bài kiểm tra tình huống khó hơn để lên trình ngay!" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold">👑 Thi cấp cao với AI</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('mhQuizRestartBtn')?.addEventListener('click', () => {
+            quizState = { idx: 0, score: 0, picked: null, finished: false };
+            renderMaHoangBody();
+          });
+        } else {
+          const item = REFLEX_QUIZ[quizState.idx];
+          const picked = quizState.picked;
+          body.innerHTML = `
+            <div class="mh-card border-gold-400/35 rounded-2xl p-4 space-y-3 text-xs">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-amber-300 font-semibold">⚡ Active Recall · Câu ${quizState.idx + 1}/${REFLEX_QUIZ.length}</span>
+                <span class="font-mono text-emerald-300">Đúng: ${quizState.score} · Kỷ lục: ${mh.quizBest || 0}</span>
+              </div>
+              <div class="w-full h-1.5 bg-ink-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gold-400 transition-all" style="width:${Math.round(((quizState.idx + (picked !== null ? 1 : 0)) / REFLEX_QUIZ.length) * 100)}%"></div>
+              </div>
+              <div class="text-sm font-semibold text-white leading-snug">${esc(item.q)}</div>
+              <div class="space-y-2">
+                ${item.opts.map((opt, oi) => {
+                  let cls = 'bg-ink-900 border-ink-800 text-ink-100 hover:border-gold-400/50';
+                  if (picked !== null) {
+                    if (oi === item.ans) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold';
+                    else if (oi === picked) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                    else cls = 'bg-ink-900/50 border-ink-800/60 text-ink-400';
+                  }
+                  return `<button type="button" data-q-opt="${oi}" ${picked !== null ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border transition-all ${cls}">${esc(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${picked !== null ? `
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-100 leading-relaxed">
+                  <strong>👑 Trác Phàm giải mã:</strong> ${esc(item.explain)}
+                </div>
+                <button id="mhQuizNextBtn" type="button" class="w-full py-2.5 rounded-xl bg-gold-500 text-ink-950 font-bold active:scale-95">
+                  ${quizState.idx + 1 < REFLEX_QUIZ.length ? 'Câu tiếp theo →' : 'Xem kết quả & Nhận XP →'}
+                </button>
+              ` : ''}
+            </div>
+          `;
+          body.querySelectorAll('[data-q-opt]').forEach(b => b.addEventListener('click', () => {
+            if (quizState.picked !== null) return;
+            const choice = Number(b.getAttribute('data-q-opt'));
+            quizState.picked = choice;
+            if (choice === item.ans) quizState.score += 1;
+            renderMaHoangBody();
+          }));
+          document.getElementById('mhQuizNextBtn')?.addEventListener('click', () => {
+            if (quizState.idx + 1 < REFLEX_QUIZ.length) {
+              quizState.idx += 1;
+              quizState.picked = null;
+            } else {
+              quizState.finished = true;
+              if (quizState.score > (mh.quizBest || 0)) {
+                mh.quizBest = quizState.score;
+                persistMh();
+                toast(`👑 Kỷ lục mới ${quizState.score}/10 · Đã cộng XP vào Tu Vi!`);
+              }
+            }
+            renderMaHoangBody();
+          });
+        }
+      }
+
+      body.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(b.getAttribute('data-copy'))));
+      body.querySelectorAll('[data-master]').forEach(b => b.addEventListener('click', () => toggleMastered(b.getAttribute('data-master'))));
+      body.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => askTracPham(b.getAttribute('data-ask'))));
+    }
+
+    function mountButtons() {
+      const dashSos = document.getElementById('dashRoyalSosBtn');
+      if (dashSos && !document.getElementById('dashOpenMaHoangBtn')) {
+        const btn = document.createElement('button');
+        btn.id = 'dashOpenMaHoangBtn';
+        btn.type = 'button';
+        btn.className = 'col-span-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500/25 via-gold-500/20 to-rose-500/20 hover:from-amber-500/35 border border-gold-400/50 text-gold-200 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95';
+        btn.innerHTML = '<span>🖤 Điện Ma Hoàng · Trác Phàm Toàn Thư (7 Thuật + Dojo)</span>';
+        btn.addEventListener('click', () => openMaHoangModal());
+        dashSos.parentElement.appendChild(btn);
+      }
+
+      const archTp = document.getElementById('archOpenTpInstinctsBtn');
+      if (archTp && !document.getElementById('archOpenMaHoangBtn')) {
+        const btn = document.createElement('button');
+        btn.id = 'archOpenMaHoangBtn';
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-gold-500 text-ink-950 text-xs font-bold active:scale-95';
+        btn.textContent = '🖤 7 Thuật Ma Hoàng';
+        btn.addEventListener('click', () => openMaHoangModal());
+        archTp.parentElement.prepend(btn);
+      }
+
+      const rail = document.getElementById('aiOmnibusRail');
+      if (rail && !document.getElementById('aiChipMaHoangBtn')) {
+        const chip = document.createElement('button');
+        chip.id = 'aiChipMaHoangBtn';
+        chip.type = 'button';
+        chip.className = 'ai-cmd-chip shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold border-gold-400/60 text-gold-300';
+        chip.textContent = '🖤 Điện Ma Hoàng (7 Thuật)';
+        chip.addEventListener('click', () => openMaHoangModal());
+        rail.prepend(chip);
+      }
+    }
+
+    window.openMaHoangModal = openMaHoangModal;
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => { injectModalHtml(); mountButtons(); });
+    } else {
+      injectModalHtml();
+      mountButtons();
+    }
+  })();
+  </script>
+
 </body>
 </html>
